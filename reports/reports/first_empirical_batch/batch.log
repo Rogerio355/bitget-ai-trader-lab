@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/scripts/run_first_empirical_batch.py", line 40, in <module>
+    main()
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/scripts/run_first_empirical_batch.py", line 27, in main
+    manifest = run_first_empirical_batch(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/research/first_batch.py", line 263, in run_first_empirical_batch
+    mkt, q_mkt = client.fetch_candles(
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/data/bitget_client.py", line 217, in fetch_candles
+    page = self._get_with_retry(endpoint, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/data/bitget_client.py", line 108, in _get_with_retry
+    payload = self._http_get(url, dict(params))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/data/bitget_client.py", line 59, in _default_http_get
+    response.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.bitget.com/api/v2/mix/market/history-candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=15m&startTime=1735689600000&endTime=1767225600000&limit=200'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
