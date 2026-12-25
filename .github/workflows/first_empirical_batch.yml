@@ -21,7 +21,7 @@ on:
       - batch_triggers/first_empirical_batch.txt
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   first-batch:
@@ -46,6 +46,7 @@ jobs:
           START: ${{ inputs.start || '2025-01-01' }}
           END: ${{ inputs.end || '2026-01-01' }}
         run: |
+          set -o pipefail
           python scripts/run_first_empirical_batch.py --start "$START" --end "$END" \
             --output-dir reports/first_empirical_batch --cache-dir data_cache 2>&1 | tee batch.log
 
@@ -66,3 +67,22 @@ jobs:
           name: first-empirical-batch-data-cache
           path: data_cache/
           retention-days: 30
+
+      - name: Publish small reports to a results branch (no raw cache, no secrets)
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/reports
+          cp -r reports/first_empirical_batch /tmp/pub/reports/ 2>/dev/null || true
+          cp batch.log /tmp/pub/reports/first_empirical_batch/ 2>/dev/null || true
+          mkdir -p /tmp/pub/reports/first_empirical_batch
+          cp batch.log /tmp/pub/reports/first_empirical_batch/batch.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-1-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r /tmp/pub/reports ./reports
+          git add reports
+          git commit -m "results: lote empirico 1 run ${RUN_ID} (public data only)"
+          git push origin "results/lote-1-run-${RUN_ID}"
