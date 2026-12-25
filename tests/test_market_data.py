@@ -259,6 +259,7 @@ def test_bitget_public_client_pagination_backoff_funding_contracts_and_cache(
         max_retries=2,
         backoff_base_seconds=0.25,
         page_limit=2,
+        request_interval_seconds=0.0,
         cache=cache,
     )
 
