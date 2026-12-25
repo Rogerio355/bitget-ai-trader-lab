@@ -83,6 +83,7 @@ class BitgetPublicClient:
         backoff_base_seconds: float = 0.5,
         page_limit: int = 200,
         cache: MarketDataCache | None = None,
+        request_interval_seconds: float = 0.12,
     ) -> None:
         if LIVE_TRADING_ENABLED:
             raise RuntimeError("Live trading is permanently disabled in bitget-ai-trader-lab.")
@@ -99,6 +100,7 @@ class BitgetPublicClient:
         self.backoff_base_seconds = backoff_base_seconds
         self.page_limit = page_limit
         self.cache = cache
+        self.request_interval_seconds = request_interval_seconds
 
     def _get_with_retry(self, endpoint: str, params: dict[str, Any]) -> Any:
         url = f"{self.base_url}{endpoint}"
@@ -203,23 +205,23 @@ class BitgetPublicClient:
         endpoint = MARK_CANDLES_ENDPOINT if is_mark_price else CANDLES_ENDPOINT
         step_ms = timeframe_to_ms(timeframe)
         raw_collected: list[dict[str, Any]] = []
-        cursor_end = end_ms
-
-        while cursor_end > start_ms:
+        # Forward window chunking: each request spans at most `page_limit` bars, so the
+        # [startTime, endTime] range is always small (Bitget rejects wide ranges with HTTP 400)
+        # and the result is independent of the API's row ordering.
+        chunk_ms = step_ms * self.page_limit
+        chunk_start = start_ms
+        while chunk_start < end_ms:
+            chunk_end = min(chunk_start + chunk_ms - 1, end_ms - 1)
             params = {
                 "symbol": symbol.upper(),
                 "productType": self.product_type,
                 "granularity": BITGET_NATIVE_GRANULARITIES[timeframe],
-                "startTime": str(start_ms),
-                "endTime": str(cursor_end),
+                "startTime": str(chunk_start),
+                "endTime": str(chunk_end),
                 "limit": str(self.page_limit),
             }
             page = self._get_with_retry(endpoint, params)
-            if not page:
-                break
-
-            min_ts_in_page: int | None = None
-            for row in page:
+            for row in page or []:
                 try:
                     ts = int(row[0])
                     parsed = {
@@ -233,18 +235,11 @@ class BitgetPublicClient:
                 except (IndexError, TypeError, ValueError):
                     raw_collected.append({"timestamp_ms": -1})
                     continue
-
-                if min_ts_in_page is None or ts < min_ts_in_page:
-                    min_ts_in_page = ts
                 if start_ms <= ts < end_ms:
                     raw_collected.append(parsed)
-
-            if len(page) < self.page_limit or min_ts_in_page is None:
-                break
-            next_cursor = min_ts_in_page - step_ms
-            if next_cursor >= cursor_end:
-                break
-            cursor_end = next_cursor
+            chunk_start += chunk_ms
+            if self.request_interval_seconds > 0:
+                self._sleep(self.request_interval_seconds)
 
         bars, report = normalize_and_validate_candles(
             raw_collected, symbol=symbol.upper(), timeframe=timeframe
@@ -314,9 +309,7 @@ class BitgetPublicClient:
 
         events = tuple(events_by_ts[ts] for ts in sorted(events_by_ts))
         if self.cache is not None:
-            self.cache.save_funding(
-                symbol=symbol, start_ms=start_ms, end_ms=end_ms, events=events
-            )
+            self.cache.save_funding(symbol=symbol, start_ms=start_ms, end_ms=end_ms, events=events)
         return events
 
     def fetch_contracts(
