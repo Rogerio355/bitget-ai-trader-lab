@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local market data caches & heavy artifacts
+data_cache/
+.cache/
+*.parquet
+*.sqlite
+*.db
+
+# Secrets & environment files (strictly prohibited in repo)
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credentials*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
