@@ -1,0 +1,35 @@
+[
+  {
+    "lot_size": 0.0001,
+    "maintenance_margin_rate": 0.005,
+    "maker_fee_rate": 0.0002,
+    "max_leverage": 200.0,
+    "min_notional_usdt": 5.0,
+    "min_qty": 0.0001,
+    "symbol": "BTCUSDT",
+    "taker_fee_rate": 0.0006,
+    "tick_size": 0.1
+  },
+  {
+    "lot_size": 0.01,
+    "maintenance_margin_rate": 0.005,
+    "maker_fee_rate": 0.0002,
+    "max_leverage": 150.0,
+    "min_notional_usdt": 5.0,
+    "min_qty": 0.01,
+    "symbol": "ETHUSDT",
+    "taker_fee_rate": 0.0006,
+    "tick_size": 0.01
+  },
+  {
+    "lot_size": 0.1,
+    "maintenance_margin_rate": 0.005,
+    "maker_fee_rate": 0.0002,
+    "max_leverage": 100.0,
+    "min_notional_usdt": 5.0,
+    "min_qty": 0.1,
+    "symbol": "SOLUSDT",
+    "taker_fee_rate": 0.0006,
+    "tick_size": 0.001
+  }
+]

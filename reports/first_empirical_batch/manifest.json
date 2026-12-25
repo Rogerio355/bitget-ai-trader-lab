@@ -1,0 +1,74 @@
+{
+  "accounting_ok_planned_eq_exec_fail_disc": true,
+  "accounting_totals": {
+    "discarded": 864,
+    "executed": 2385,
+    "failed": 0,
+    "planned": 3249
+  },
+  "cache_file_sha256": {
+    "candles/BTCUSDT/BTCUSDT_15m_mark_1735689600000_1767225600000.json": "6300320756fece41576465e816c44c0c0c160ea7927470d6b8fe75634baa8ff0",
+    "candles/BTCUSDT/BTCUSDT_15m_market_1735689600000_1767225600000.json": "58ad313613cf9530597492ae29e8a848a7060490876b038186fabcf1380f0ac4",
+    "candles/BTCUSDT/BTCUSDT_1H_mark_1735689600000_1767225600000.json": "97fe5cf1c87a4901fce2fa85e0ab2d23d4da932ebb5297d197381b921f2d236d",
+    "candles/BTCUSDT/BTCUSDT_1H_market_1735689600000_1767225600000.json": "4f668c1a6726c3e9158cd128188d37b59161511b92a23a45a6cc6e1e6023b569",
+    "candles/BTCUSDT/BTCUSDT_4H_mark_1735689600000_1767225600000.json": "94983d58ece25270b58ea560567eea0b97c178df838f4b89c4b6a964c47c5851",
+    "candles/BTCUSDT/BTCUSDT_4H_market_1735689600000_1767225600000.json": "9b5301b6c2de2cce74cad022248623a6e99605669075a78ef17aba45e775e4eb",
+    "candles/ETHUSDT/ETHUSDT_15m_mark_1735689600000_1767225600000.json": "36e61e00574225797d8df6c6b60e804a9722af69f02651e7070c84179b823784",
+    "candles/ETHUSDT/ETHUSDT_15m_market_1735689600000_1767225600000.json": "d2fe395eab55d28c32e4f89d32a2fea97512d720c1294ab5fde14d03dd0f199c",
+    "candles/ETHUSDT/ETHUSDT_1H_mark_1735689600000_1767225600000.json": "c35d69c9e3a073466f305cda07adf22d5dcbcb59484673ee0723cc0fd7f29f15",
+    "candles/ETHUSDT/ETHUSDT_1H_market_1735689600000_1767225600000.json": "77c0b4fd0cbccc17925531112ed27d98200f2c90662945f7f18a887624557b68",
+    "candles/ETHUSDT/ETHUSDT_4H_mark_1735689600000_1767225600000.json": "7a04deb4dbc6f89089984ef7705729ca76447e64be74acf25a1e63c43fd61773",
+    "candles/ETHUSDT/ETHUSDT_4H_market_1735689600000_1767225600000.json": "42b484130e01ba86bf5d1f4cae9cc46ab0671081239c07b599a1d894918cef69",
+    "candles/SOLUSDT/SOLUSDT_15m_mark_1735689600000_1767225600000.json": "a29ebe0d93b7a52d83a5db18cefe9b1f48f1035e2825b081ac1ae868910b4eeb",
+    "candles/SOLUSDT/SOLUSDT_15m_market_1735689600000_1767225600000.json": "f6db37f5a349953c6f73bf626e1b42ec823b1e677b54d81015e6b2311a22e783",
+    "candles/SOLUSDT/SOLUSDT_1H_mark_1735689600000_1767225600000.json": "f5cf0a79bdfbc9da6f50746c51c90cade8ba3a0479a99761b973862c26c53434",
+    "candles/SOLUSDT/SOLUSDT_1H_market_1735689600000_1767225600000.json": "dfd11f7003d3b8c469bdbeed186cdf0432b734d18612dced99065ae366ea9594",
+    "candles/SOLUSDT/SOLUSDT_4H_mark_1735689600000_1767225600000.json": "3496ef6783c918d28e4efbcaee78bd9ddc0dd6d6cccb063a424143bfb951c990",
+    "candles/SOLUSDT/SOLUSDT_4H_market_1735689600000_1767225600000.json": "a2d784c601bc80199823f9c686fc77103667f29809b76ec6921ce17e4b02ce1e",
+    "contracts/USDT-FUTURES_contracts.json": "0fd9d03ef133a6e2ae73cfd8f2fa8e9b81907a792f61ef24b3b388da41a26bc5",
+    "funding/BTCUSDT/BTCUSDT_funding_1735689600000_1767225600000.json": "8c902381778d1d21ba51ab136a6a85f3c9806f1b3ba4fa8dc14dd0bca8a43a7c",
+    "funding/ETHUSDT/ETHUSDT_funding_1735689600000_1767225600000.json": "c093ec69bb94addacb47548cfdfb119e47f1b3d46dce9c82f18aba6d5116f41e",
+    "funding/SOLUSDT/SOLUSDT_funding_1735689600000_1767225600000.json": "b83e0e5aeecae44fb4b98717ce9df6553c62206bbacf6e01a8872812110fb68e"
+  },
+  "data_source": "bitget_public_v2_real",
+  "git_commit_sha": "f04d640f09815fe59c487750aefc252ba9a76ac2",
+  "holdout_unlocked": false,
+  "live_trading_enabled": false,
+  "min_trades": 30,
+  "mtf_pairs_ltf_htf": [
+    [
+      "15m",
+      "1H"
+    ],
+    [
+      "1H",
+      "4H"
+    ]
+  ],
+  "parameters_hash_all_batches": "db2d33eb85b8f558",
+  "phase_a_candidates_executed": 2385,
+  "phase_a_eligible": 269,
+  "phase_a_insufficient_evidence": 351,
+  "phase_a_profile": "research_unconstrained",
+  "phase_b_profile": "reference_baseline",
+  "split": "60/20/20 cronol\u00f3gico; apenas treino+valida\u00e7\u00e3o usados; holdout selado",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "timeframe_ms": {
+    "15m": 900000,
+    "1H": 3600000,
+    "4H": 14400000
+  },
+  "timeframes": [
+    "15m",
+    "1H",
+    "4H"
+  ],
+  "window_utc": {
+    "end_exclusive": "2026-01-01T00:00:00Z",
+    "start": "2025-01-01T00:00:00Z"
+  }
+}
