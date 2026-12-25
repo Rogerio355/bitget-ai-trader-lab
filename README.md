@@ -11,7 +11,7 @@ Laboratório **novo, autônomo e totalmente isolado** de pesquisa quantitativa, 
 
 ## Status Atual de Implementação (Honestidade de Pesquisa)
 
-- **Etapa atual:** **Etapa 4 — Padrões quantitativos de candles e price action `C01`–`C51` (`bitget_lab.candles`), incluindo `C24`/`C25` rigorosos e prova de causalidade.**
+- **Etapa atual:** **Etapa 5 — Motor de execução simulada causal (`bitget_lab.engine`) e camada de risco/sizing por distância do stop + custos (`bitget_lab.risk`).**
 - **Estratégias declarativamente registradas e validadas (`bitget_lab.catalog.StrategyRegistry`):** **122 de 122 templates** (`1.562` configurações-base = `117 × 11` *single-TF* + `5 × 55` pares ordenados `HTF > LTF`)
   - `S01`–`S66`: 66 templates *single-timeframe* (médias EMA/SMA/HMA, osciladores, bandas, canais, volatilidade, volume e tendência).
   - `S67`–`S71`: 5 templates *multi-timeframe* (`HTF > LTF`, usando apenas barras HTF efetivamente fechadas).
@@ -76,8 +76,8 @@ bitget-ai-trader-lab/
 2. **Etapa 2 (Concluída):** Modelos declarativos, `StrategyRegistry` validado dos 122 IDs (`S01`–`S71`, `C01`–`C51`), regra `2H` a partir de `1H`, contagem das `1.562` configurações-base e múltiplos perfis de conta (`reference_baseline` e `research_unconstrained`).
 3. **Etapa 3 (Concluída):** 22 indicadores técnicos puros e causais (`EMA`, `SMA`, `WMA`, `HMA`, `MACD`, `RSI`, `Estocástico`, `Stoch RSI`, `CCI`, `Williams %R`, `ROC`, `Bollinger`, `Keltner`, `Donchian`, `ATR`, `ADX/DI`, `Supertrend`, `Ichimoku` causal, `Parabolic SAR`, `OBV`, `MFI`, `VWAP móvel` e `volume spike`) com testes sintéticos e prova de causalidade.
 4. **Etapa 4 (Concluída):** Padrões quantitativos de candles `C01`–`C51` (incluindo `C24` e `C25` sem renomear `C24` como engolfo, variantes *gap-agnostic*/*strict_gap*, proxies OHLC causais para SFP/Wyckoff e prova de causalidade sem *look-ahead*).
-5. **Etapa 5 (Próxima):** Motor de execução simulada e máquina de estados de ordens *stop* pendentes (política conservadora quando *stop* e alvo tocam na mesma barra).
-6. **Etapa 6:** Coleta de dados históricos públicos da Bitget (candles, *mark price*, *funding*, especificações de contratos), agregação `2H` UTC e cache local.
+5. **Etapa 5 (Concluída):** Motor de execução simulada, máquina de estados de ordens pendentes, política conservadora (*stop-first* + flag de ambiguidade), custos/*funding*/liquidação por *mark price* (ou proxy OHLC documentado) e camada de risco/sizing nos perfis `reference_baseline` e `research_unconstrained`.
+6. **Etapa 6 (Próxima):** Coleta de dados históricos públicos da Bitget (candles, *mark price*, *funding*, especificações de contratos), agregação `2H` UTC e cache local.
 7. **Etapa 7:** Execução em lotes dos *backtests baseline* com geração de relatórios CSV/JSON reproduzíveis.
 8. **Etapa 8:** Divisão cronológica treino/validação/teste, *walk-forward*, otimização em estágios e ranking robusto.
 9. **Etapa 9:** Modo *paper trading* (somente leitura) sem envio de ordens reais.
