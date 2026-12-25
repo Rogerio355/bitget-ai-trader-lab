@@ -1,0 +1,13 @@
+candidate,profile_id,method,adverse_rate_per_8h_pct,base_net_usdt,adverse_funding_cost_usdt,stressed_net_usdt,stressed_net_pct,stressed_pf,stressed_dd_pct,survives_positive_net
+BTCUSDT|4H|S59|LONG_AND_SHORT,reference_baseline,conservative_both_sides_pay_8h,0.01,5.9095,0.43826,5.471223,27.3561,2.4599,2.873,True
+BTCUSDT|4H|S59|LONG_AND_SHORT,reference_baseline,conservative_both_sides_pay_8h,0.03,5.9095,1.314779,4.594704,22.9735,2.1435,3.0441,True
+BTCUSDT|4H|S59|LONG_AND_SHORT,research_unconstrained,conservative_both_sides_pay_8h,0.01,2040.3608,162.062247,1878.298555,18.783,2.1222,4.5381,True
+BTCUSDT|4H|S59|LONG_AND_SHORT,research_unconstrained,conservative_both_sides_pay_8h,0.03,2040.3608,486.18674,1554.174062,15.5417,1.8784,5.0584,True
+BTCUSDT|4H|S04|LONG_AND_SHORT,reference_baseline,conservative_both_sides_pay_8h,0.01,5.4073,0.369106,5.03821,25.191,2.0068,5.9112,True
+BTCUSDT|4H|S04|LONG_AND_SHORT,reference_baseline,conservative_both_sides_pay_8h,0.03,5.4073,1.107319,4.299997,21.5,1.8061,6.3279,True
+BTCUSDT|4H|S04|LONG_AND_SHORT,research_unconstrained,conservative_both_sides_pay_8h,0.01,1863.0536,136.464865,1726.58873,17.2659,1.8817,4.0835,True
+BTCUSDT|4H|S04|LONG_AND_SHORT,research_unconstrained,conservative_both_sides_pay_8h,0.03,1863.0536,409.394595,1453.659,14.5366,1.7,4.3505,True
+BTCUSDT|4H|C44|LONG,reference_baseline,engine_native_adverse_funding,0.01,6.2469,0.3798,5.8671,29.3354,1.8637,11.6524,True
+BTCUSDT|4H|C44|LONG,reference_baseline,engine_native_adverse_funding,0.03,6.2469,1.0712,5.0242,25.1211,1.7481,12.0969,True
+BTCUSDT|4H|C44|LONG,research_unconstrained,engine_native_adverse_funding,0.01,1971.8744,125.0063,1831.8122,18.3181,1.8372,8.6877,True
+BTCUSDT|4H|C44|LONG,research_unconstrained,engine_native_adverse_funding,0.03,1971.8744,370.7269,1555.7285,15.5573,1.6927,9.0159,True

@@ -1,0 +1,7 @@
+arm_id,filter,train_trades,train_net_pct,train_dd_pct,val_trades,val_net_pct,val_pf,val_dd_pct,val_score,delta_score_vs_baseline,added_net_value,cal80_unc_trades,cal80_unc_net_usdt,cal80_unc_net_pct,cal80_unc_pf,cal80_unc_exp_r,cal80_unc_dd_pct,cal80_unc_dd_below_25,cal80_ref20_trades,cal80_ref20_net_usdt,cal80_ref20_dd_pct
+A_baseline,NONE,462,53.6726,27.2883,145,1.3066,1.0144,14.7031,-7.7352,0.0,False,608,5851.24,58.51,1.1287,0.0925,27.29,False,353,3.9272,39.64
+iso_trend_ema200,trend_ema200,216,8.348,27.2195,86,5.6894,1.1126,13.3019,16.0291,23.7643,True,303,1658.54,16.59,1.0851,0.0654,27.22,False,198,4.0696,26.11
+iso_rsi_momentum,rsi_momentum,262,31.8151,25.9692,85,-0.9563,0.9816,14.8486,-10.5955,-2.8602,False,348,3289.32,32.89,1.1391,0.0962,25.97,False,229,3.4352,23.47
+iso_adx_regime,adx_regime,160,-3.8146,23.4109,57,5.1984,1.1501,6.2268,8.8786,16.6138,True,217,115.57,1.16,1.0085,0.0191,23.41,True,134,2.5104,22.4
+iso_volume_confirm,volume_confirm,81,40.023,11.9294,18,4.7233,1.4557,3.1456,-7.8241,-0.0888,False,99,4663.61,46.64,1.7932,0.4004,11.93,True,52,6.8427,10.37
+iso_atr_activity,atr_activity,196,36.3246,19.7574,78,1.4277,1.0292,8.2093,-4.8403,2.8949,True,274,3824.12,38.24,1.1904,0.1324,19.76,True,147,3.8514,24.1
