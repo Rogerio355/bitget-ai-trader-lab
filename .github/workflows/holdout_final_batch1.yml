@@ -1,0 +1,78 @@
+name: Final Holdout 20% Evaluation Batch 1 (Single-Use, Real Public Bitget Data)
+
+# Somente dados públicos de leitura (zero API keys). LIVE_TRADING_ENABLED permanece False.
+# Desbloqueia o holdout de 20% UMA ÚNICA VEZ com parâmetros 100% congelados para os 5 candidatos.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Início UTC inclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2025-01-01"
+      end:
+        description: "Fim UTC exclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2026-01-01"
+  push:
+    branches:
+      - feat/holdout-final-lote-1
+    paths:
+      - batch_triggers/holdout_final_batch1.txt
+
+permissions:
+  contents: write
+
+jobs:
+  holdout-final-batch1:
+    name: Final Holdout 20% Single-Use (public data)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run single-use final holdout evaluation (5 frozen candidates)
+        env:
+          START: ${{ inputs.start || '2025-01-01' }}
+          END: ${{ inputs.end || '2026-01-01' }}
+        run: |
+          set -o pipefail
+          python scripts/run_holdout_batch1.py --start "$START" --end "$END" \
+            --output-dir reports/holdout_final_lote_1 --cache-dir data_cache 2>&1 | tee holdout.log
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: holdout-final-lote-1-reports
+          path: |
+            reports/holdout_final_lote_1/
+            holdout.log
+          retention-days: 30
+
+      - name: Publish reports to results branch (no raw cache, no secrets)
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/holdout_final_lote_1
+          cp -r reports/holdout_final_lote_1/* /tmp/pub/holdout_final_lote_1/ 2>/dev/null || true
+          cp holdout.log /tmp/pub/holdout_final_lote_1/holdout.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/holdout-final-lote-1-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/holdout_final_lote_1
+          cp -r /tmp/pub/holdout_final_lote_1/* reports/holdout_final_lote_1/
+          git add reports/holdout_final_lote_1
+          git commit -m "results: holdout final lote 1 run ${RUN_ID} (public data only)"
+          git push origin "results/holdout-final-lote-1-run-${RUN_ID}"
