@@ -1,0 +1,148 @@
+name: Research Manual Smoke (On-Demand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Research smoke mode to execute (offline deterministic synthetic smoke)"
+        required: true
+        default: "baseline_smoke"
+        type: choice
+        options:
+          - baseline_smoke
+          - paper_smoke
+      profile_id:
+        description: "Account profile ID from configs/reference_baseline.json"
+        required: true
+        default: "reference_baseline"
+        type: choice
+        options:
+          - reference_baseline
+          - research_unconstrained
+      timeframe:
+        description: "Candle timeframe"
+        required: true
+        default: "1H"
+        type: choice
+        options:
+          - 15m
+          - 1H
+          - 2H
+          - 4H
+
+permissions:
+  contents: read
+
+jobs:
+  research-smoke:
+    name: On-Demand Research Smoke (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run deterministic read-only research smoke
+        env:
+          RESEARCH_MODE: ${{ inputs.mode }}
+          PROFILE_ID: ${{ inputs.profile_id }}
+          TIMEFRAME: ${{ inputs.timeframe }}
+        run: |
+          python - << 'EOF'
+          import math
+          import os
+          from pathlib import Path
+
+          from bitget_lab import LIVE_TRADING_ENABLED
+          from bitget_lab.catalog import load_lab_config
+          from bitget_lab.data import ONE_HOUR_MS, aggregate_1h_to_2h
+          from bitget_lab.engine import OHLCVBar
+          from bitget_lab.paper import PaperTradingConfig, PaperTradingSession
+          from bitget_lab.risk import ContractSpec
+          from bitget_lab.strategies import BaselineBatchConfig, BaselineBatchRunner
+
+          assert LIVE_TRADING_ENABLED is False, "Live trading must remain permanently disabled."
+
+          mode = os.environ["RESEARCH_MODE"]
+          profile_id = os.environ["PROFILE_ID"]
+          tf = os.environ["TIMEFRAME"]
+          out_dir = Path("reports/manual_smoke")
+          out_dir.mkdir(parents=True, exist_ok=True)
+
+          profile = load_lab_config().get_profile(profile_id)
+          contract = ContractSpec(
+              symbol="SOLUSDT",
+              tick_size=0.01,
+              lot_size=0.01,
+              min_qty=0.01,
+              min_notional_usdt=5.0,
+              max_leverage=20.0,
+          )
+
+          base_ts = 1_767_225_600_000
+          bars_1h = []
+          px = 100.0
+          for i in range(260):
+              ts = base_ts + i * ONE_HOUR_MS
+              o = px
+              c = max(10.0, px + 2.2 * math.sin(i * 0.25) + 0.8 * math.cos(i * 0.1))
+              h = max(o, c) + 0.9
+              lo = max(1.0, min(o, c) - 0.9)
+              bars_1h.append(OHLCVBar(ts, ts + ONE_HOUR_MS, o, h, lo, c, 1200.0))
+              px = c
+
+          bars = aggregate_1h_to_2h(bars_1h)[0] if tf == "2H" else tuple(bars_1h)
+
+          if mode == "baseline_smoke":
+              runner = BaselineBatchRunner()
+              cfg = BaselineBatchConfig(
+                  strategy_ids=("S11", "S38", "C24"),
+                  side_modes=("LONG", "SHORT"),
+                  timeframe=tf,
+                  data_source="manual_workflow_synthetic_smoke",
+                  run_id=f"manual_{profile_id}_{tf}",
+              )
+              report, exported = runner.run_batch(
+                  config=cfg,
+                  contract=contract,
+                  profile=profile,
+                  bars=bars,
+                  output_dir=out_dir,
+              )
+              print("Baseline smoke counts:", report.counts.model_dump())
+              print("Exported artifacts:", exported)
+          else:
+              p_cfg = PaperTradingConfig(
+                  session_id=f"paper_{profile_id}_{tf}",
+                  strategy_id="S11",
+                  side_mode="LONG_AND_SHORT",
+                  symbol="SOLUSDT",
+                  timeframe=tf,
+                  profile_id=profile_id,
+              )
+              session = PaperTradingSession(config=p_cfg, contract=contract, profile=profile)
+              now_ms = bars[-1].close_timestamp_ms
+              session.step(bars, now_utc_ms=now_ms)
+              snap_path, sha = session.save(out_dir / f"{p_cfg.session_id}_snapshot.json")
+              rec_path = session.export_reconciliation_report(out_dir)
+              print("Paper snapshot:", snap_path, "sha256:", sha[:16])
+              print("Paper reconciliation:", rec_path)
+          EOF
+
+      - name: Upload research smoke artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-smoke-${{ inputs.mode }}-${{ inputs.profile_id }}-${{ inputs.timeframe }}
+          path: reports/manual_smoke/
+          retention-days: 14
