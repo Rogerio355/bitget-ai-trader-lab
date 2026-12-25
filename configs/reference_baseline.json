@@ -1,0 +1,33 @@
+{
+  "project": "bitget-ai-trader-lab",
+  "mode": "research_backtest_only",
+  "live_trading_enabled": false,
+  "account_reference": {
+    "capital_usdt": 20.0,
+    "initial_leverage": 10,
+    "reference_margin_per_position_usdt": 2.0,
+    "indicative_notional_per_position_usdt": 20.0,
+    "max_simultaneous_positions": 2,
+    "sizing_mode": "risk_and_stop_distance_after_costs"
+  },
+  "timeframes": [
+    "1m",
+    "3m",
+    "5m",
+    "15m",
+    "30m",
+    "1H",
+    "2H",
+    "4H",
+    "6H",
+    "12H",
+    "1D"
+  ],
+  "execution_defaults": {
+    "signal_on_closed_candle": true,
+    "no_lookahead": true,
+    "htf_requires_closed_bar": true,
+    "same_bar_stop_target_policy": "conservative_stop_first",
+    "timezone": "UTC"
+  }
+}
