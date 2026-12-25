@@ -1,0 +1,13 @@
+candidate,profile_id,mode,simulations_count,trades_sampled,dd_pct_mean,dd_pct_p50,dd_pct_p90,dd_pct_p95,dd_pct_p99,dd_pct_worst,breach_prob_dd_25pct,ruin_prob_pct,net_return_p05_usdt,net_return_p50_usdt
+BTCUSDT|4H|S59|LONG_AND_SHORT,reference_baseline,resample_with_replacement,1000,33,4.4457,4.1238,7.0335,8.049,10.0178,13.5033,0.0,0.0,2.4609,5.9397
+BTCUSDT|4H|S59|LONG_AND_SHORT,reference_baseline,permutation,1000,33,4.2885,4.0273,5.9897,6.8479,8.5232,11.2737,0.0,0.0,5.9095,5.9095
+BTCUSDT|4H|S59|LONG_AND_SHORT,research_unconstrained,resample_with_replacement,1000,38,3.9011,3.6185,5.9684,6.898,9.6052,11.5842,0.0,0.0,650.6242,2099.2886
+BTCUSDT|4H|S59|LONG_AND_SHORT,research_unconstrained,permutation,1000,38,3.6909,3.5315,5.1059,5.6321,6.6684,9.814,0.0,0.0,2040.3608,2040.3608
+BTCUSDT|4H|S04|LONG_AND_SHORT,reference_baseline,resample_with_replacement,1000,53,5.7052,5.215,9.2266,10.5857,12.8106,16.9827,0.0,0.0,0.9386,5.3665
+BTCUSDT|4H|S04|LONG_AND_SHORT,reference_baseline,permutation,1000,53,5.34,5.0633,7.455,8.1951,9.8817,13.1278,0.0,0.0,5.4073,5.4073
+BTCUSDT|4H|S04|LONG_AND_SHORT,research_unconstrained,resample_with_replacement,1000,61,4.1087,3.7632,6.2732,7.1977,9.4752,13.8625,0.0,0.0,366.7825,1842.6433
+BTCUSDT|4H|S04|LONG_AND_SHORT,research_unconstrained,permutation,1000,61,3.9323,3.7013,5.5136,6.1586,7.383,9.8495,0.0,0.0,1863.0536,1863.0536
+BTCUSDT|4H|C44|LONG,reference_baseline,resample_with_replacement,1000,40,7.4343,6.7236,11.8397,14.2007,17.4177,24.3893,0.0,0.0,1.2072,6.3675
+BTCUSDT|4H|C44|LONG,reference_baseline,permutation,1000,40,7.102,6.8296,9.7488,11.0036,13.3102,17.2047,0.0,0.0,6.2469,6.2469
+BTCUSDT|4H|C44|LONG,research_unconstrained,resample_with_replacement,1000,44,4.752,4.3005,7.3054,8.6363,11.5074,19.6726,0.0,0.0,466.8126,1952.5698
+BTCUSDT|4H|C44|LONG,research_unconstrained,permutation,1000,44,4.4672,4.2484,6.1307,6.8383,8.5183,10.9686,0.0,0.0,1971.8744,1971.8744

@@ -1,0 +1,72 @@
+{
+  "btc_4h_split": {
+    "calibration_bars": 1751,
+    "holdout_bars": 438,
+    "holdout_is_untouched": true,
+    "holdout_unlock_count": 0,
+    "total_bars": 2189
+  },
+  "c24_optimizer_counts": {
+    "discarded": 0,
+    "executed": 7,
+    "failed": 0,
+    "planned": 7
+  },
+  "c24_selected_filter_arm": "iso_trend_ema200",
+  "funding_probe_summary": [
+    {
+      "events_30d": 90,
+      "events_60d": 180,
+      "events_90d": 270,
+      "max_abs_rate_pct": 0.0117,
+      "mean_abs_rate_pct": 0.00516,
+      "mean_rate_pct": 0.004209,
+      "newest_event_utc": "2026-12-25T16:00:00Z",
+      "oldest_event_utc": "2026-09-27T00:00:00Z",
+      "probe_end_utc": "2026-12-25T23:04:51Z",
+      "probe_start_utc": "2026-09-26T23:04:51Z",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "events_30d": 90,
+      "events_60d": 180,
+      "events_90d": 270,
+      "max_abs_rate_pct": 0.0156,
+      "mean_abs_rate_pct": 0.005342,
+      "mean_rate_pct": 0.003776,
+      "newest_event_utc": "2026-12-25T16:00:00Z",
+      "oldest_event_utc": "2026-09-27T00:00:00Z",
+      "probe_end_utc": "2026-12-25T23:04:51Z",
+      "probe_start_utc": "2026-09-26T23:04:51Z",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "events_30d": 90,
+      "events_60d": 180,
+      "events_90d": 270,
+      "max_abs_rate_pct": 0.0225,
+      "mean_abs_rate_pct": 0.005489,
+      "mean_rate_pct": 0.002218,
+      "newest_event_utc": "2026-12-25T16:00:00Z",
+      "oldest_event_utc": "2026-09-27T00:00:00Z",
+      "probe_end_utc": "2026-12-25T23:04:51Z",
+      "probe_start_utc": "2026-09-26T23:04:51Z",
+      "symbol": "SOLUSDT"
+    }
+  ],
+  "git_commit_sha": "72bef21dbc2ad3fec0cfba324f7d62f521e11ce5",
+  "live_trading_enabled": false,
+  "mc_seed": 42,
+  "mc_simulations": 1000,
+  "sol_1h_split": {
+    "calibration_bars": 7007,
+    "holdout_bars": 1752,
+    "holdout_is_untouched": true,
+    "holdout_unlock_count": 0,
+    "total_bars": 8759
+  },
+  "window_utc": {
+    "end_exclusive": "2026-01-01T00:00:00Z",
+    "start": "2025-01-01T00:00:00Z"
+  }
+}

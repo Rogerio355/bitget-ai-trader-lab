@@ -1,0 +1,7 @@
+candidate,profile_id,center_net_pct,center_expectancy_r,neighbors_count,positive_neighbors_ratio,neighbor_mean_expectancy_r,neighbor_min_expectancy_r,neighbor_mean_net_return_pct,stability_ratio,is_isolated_peak,diagnosis
+BTCUSDT|4H|S59|LONG_AND_SHORT,reference_baseline,29.5474,0.62,8,1.0,0.3247,0.0804,15.6574,0.5236,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.52)."
+BTCUSDT|4H|S59|LONG_AND_SHORT,research_unconstrained,20.4036,0.4991,8,1.0,0.2493,0.0804,9.6271,0.4996,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.50)."
+BTCUSDT|4H|S04|LONG_AND_SHORT,reference_baseline,27.0366,0.2813,8,1.0,0.1919,0.0917,17.6375,0.682,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.68)."
+BTCUSDT|4H|S04|LONG_AND_SHORT,research_unconstrained,18.6305,0.2866,8,1.0,0.2154,0.1186,13.7252,0.7518,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.75)."
+BTCUSDT|4H|C44|LONG,reference_baseline,31.2346,0.4217,8,1.0,0.3004,0.1926,16.5402,0.7123,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.71)."
+BTCUSDT|4H|C44|LONG,research_unconstrained,19.7187,0.4222,8,1.0,0.3359,0.2476,15.2755,0.7955,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.80)."

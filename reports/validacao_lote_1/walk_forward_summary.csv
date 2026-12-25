@@ -1,0 +1,7 @@
+candidate,profile_id,windows_count,oos_total_trades,oos_combined_net_return_usdt,oos_combined_net_return_pct,oos_positive_windows_ratio,parameter_stability_ratio
+BTCUSDT|4H|S59|LONG_AND_SHORT,reference_baseline,4,16,2.4168,12.0842,0.75,0.5
+BTCUSDT|4H|S59|LONG_AND_SHORT,research_unconstrained,4,17,991.4855,9.9149,0.75,0.5
+BTCUSDT|4H|S04|LONG_AND_SHORT,reference_baseline,4,36,2.418,12.0901,1.0,1.0
+BTCUSDT|4H|S04|LONG_AND_SHORT,research_unconstrained,4,36,844.8901,8.4489,1.0,1.0
+BTCUSDT|4H|C44|LONG,reference_baseline,4,25,3.4354,17.1769,1.0,0.75
+BTCUSDT|4H|C44|LONG,research_unconstrained,4,26,1687.8637,16.8786,1.0,1.0
