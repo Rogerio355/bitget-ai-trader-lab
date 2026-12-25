@@ -11,7 +11,7 @@ Laboratório **novo, autônomo e totalmente isolado** de pesquisa quantitativa, 
 
 ## Status Atual de Implementação (Honestidade de Pesquisa)
 
-- **Etapa atual:** **Etapa 7 — Orquestrador de estratégias (`S01`–`S71`, `C01`–`C51`), métricas líquidas completas (`bitget_lab.metrics`) e relatórios CSV/JSON reproduzíveis.**
+- **Etapa atual:** **Etapa 8 — Validação fora da amostra (cofre holdout intocado), *walk-forward* sem vazamento, otimização controlada em estágios, sensibilidade, Monte Carlo e ranking multi-critério.**
 - **Estratégias declarativamente registradas e validadas (`bitget_lab.catalog.StrategyRegistry`):** **122 de 122 templates** (`1.562` configurações-base = `117 × 11` *single-TF* + `5 × 55` pares ordenados `HTF > LTF`)
   - `S01`–`S66`: 66 templates *single-timeframe* (médias EMA/SMA/HMA, osciladores, bandas, canais, volatilidade, volume e tendência).
   - `S67`–`S71`: 5 templates *multi-timeframe* (`HTF > LTF`, usando apenas barras HTF efetivamente fechadas).
@@ -79,8 +79,8 @@ bitget-ai-trader-lab/
 5. **Etapa 5 (Concluída):** Motor de execução simulada, máquina de estados de ordens pendentes, política conservadora (*stop-first* + flag de ambiguidade), custos/*funding*/liquidação por *mark price* (ou proxy OHLC documentado) e camada de risco/sizing nos perfis `reference_baseline` e `research_unconstrained`.
 6. **Etapa 6 (Concluída):** Cliente público *read-only* da Bitget (candles, *mark price*, *funding*, specs de contratos, paginação e *backoff*), agregação `2H` UTC, alinhador causal MTF, cache local SHA-256 e relatório de qualidade.
 7. **Etapa 7 (Concluída):** Geradores causais para os 122 templates (`S01`–`S71` e `C01`–`C51`), orquestrador de *backtests baseline* em lote com contagem explícita (`planned/executed/failed/discarded`), métricas líquidas (LONG/SHORT/COMBINED) e exportação reproduzível CSV/JSON.
-8. **Etapa 8 (Próxima):** Divisão cronológica treino/validação/teste, *walk-forward*, otimização em estágios e ranking robusto.
-9. **Etapa 9:** Modo *paper trading* (somente leitura) sem envio de ordens reais.
+8. **Etapa 8 (Concluída):** Divisão cronológica treino/validação/teste final intocado, *walk-forward* com janelas móveis sem vazamento temporal, otimização controlada em estágios (filtros isolados vs baseline), análise de sensibilidade, *bootstrap*/Monte Carlo de *drawdown* e ranking multi-critério robusto.
+9. **Etapa 9 (Próxima):** Modo *paper trading* (somente leitura) sem envio de ordens reais.
 
 ---
 

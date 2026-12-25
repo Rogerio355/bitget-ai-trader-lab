@@ -1,10 +1,18 @@
-"""Net performance metrics, LONG/SHORT breakdown, and reproducible CSV/JSON report exporter."""
+"""Net performance metrics, OOS validation, Monte Carlo, multi-criteria ranking, and reports."""
 
 from bitget_lab.metrics.performance import (
     PerformanceMetrics,
     SideBreakdownMetrics,
     compute_performance_metrics,
     compute_side_breakdown,
+)
+from bitget_lab.metrics.ranking import (
+    DisqualificationReason,
+    RankedStrategyEntry,
+    RankingCandidateInput,
+    RankingCriteriaConfig,
+    evaluate_candidate_score,
+    rank_candidates,
 )
 from bitget_lab.metrics.reports import (
     CSV_COLUMNS,
@@ -18,20 +26,50 @@ from bitget_lab.metrics.reports import (
     resolve_git_commit_sha,
     utc_now_iso,
 )
+from bitget_lab.metrics.validation import (
+    MONTE_CARLO_METHODOLOGY_NOTE,
+    ChronologicalDatasetSplit,
+    ChronologicalSplitConfig,
+    MonteCarloDrawdownResult,
+    MonteCarloMode,
+    NeighborEvaluationPoint,
+    SensitivityAnalysisResult,
+    analyze_parameter_sensitivity,
+    bootstrap_positions_drawdown,
+    bootstrap_trade_drawdown,
+    split_dataset_chronologically,
+)
 
 __all__ = [
     "BacktestRunRow",
     "BatchBacktestReport",
     "BatchExecutionCounts",
     "CSV_COLUMNS",
+    "ChronologicalDatasetSplit",
+    "ChronologicalSplitConfig",
+    "DisqualificationReason",
+    "MONTE_CARLO_METHODOLOGY_NOTE",
+    "MonteCarloDrawdownResult",
+    "MonteCarloMode",
+    "NeighborEvaluationPoint",
     "PerformanceMetrics",
+    "RankedStrategyEntry",
+    "RankingCandidateInput",
+    "RankingCriteriaConfig",
     "RunMetadata",
     "RunRowStatus",
+    "SensitivityAnalysisResult",
     "SideBreakdownMetrics",
+    "analyze_parameter_sensitivity",
+    "bootstrap_positions_drawdown",
+    "bootstrap_trade_drawdown",
     "compute_parameters_hash",
     "compute_performance_metrics",
     "compute_side_breakdown",
+    "evaluate_candidate_score",
     "export_batch_report",
+    "rank_candidates",
     "resolve_git_commit_sha",
+    "split_dataset_chronologically",
     "utc_now_iso",
 ]
