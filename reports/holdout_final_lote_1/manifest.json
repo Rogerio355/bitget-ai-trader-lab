@@ -1,0 +1,37 @@
+{
+  "candidates_evaluated": [
+    "BTCUSDT|4H|S59|LONG_AND_SHORT",
+    "BTCUSDT|4H|S04|LONG_AND_SHORT",
+    "BTCUSDT|4H|C44|LONG",
+    "SOLUSDT|1H|C24|LONG|volume_confirm",
+    "SOLUSDT|1H|C24|LONG|atr_activity"
+  ],
+  "evaluation_type": "SINGLE_USE_FINAL_HOLDOUT_20PCT",
+  "frozen_parameters_hash": "0deffa5cc3547dbb",
+  "git_commit_sha": "4d23d533cb4f0529866c695ae47c61e8bd18150c",
+  "live_trading_enabled": false,
+  "min_trades_threshold": 30,
+  "parameters_frozen": true,
+  "splits_and_unlock_audit": {
+    "BTCUSDT_4H": {
+      "calibration_bars": 1751,
+      "holdout_bars": 438,
+      "holdout_end_utc": "2025-12-31T20:00:00Z",
+      "holdout_start_utc": "2025-10-19T20:00:00Z",
+      "holdout_unlock_count": 1,
+      "total_bars": 2189
+    },
+    "SOLUSDT_1H": {
+      "calibration_bars": 7007,
+      "holdout_bars": 1752,
+      "holdout_end_utc": "2025-12-31T23:00:00Z",
+      "holdout_start_utc": "2025-10-19T23:00:00Z",
+      "holdout_unlock_count": 1,
+      "total_bars": 8759
+    }
+  },
+  "window_utc": {
+    "end_exclusive": "2026-01-01T00:00:00Z",
+    "start": "2025-01-01T00:00:00Z"
+  }
+}
