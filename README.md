@@ -11,7 +11,7 @@ Laboratório **novo, autônomo e totalmente isolado** de pesquisa quantitativa, 
 
 ## Status Atual de Implementação (Honestidade de Pesquisa)
 
-- **Etapa atual:** **Etapa 6 — Camada de dados públicos históricos da Bitget (`bitget_lab.data`), agregação `2H` UTC, alinhador causal MTF, cache SHA-256 e relatório de qualidade.**
+- **Etapa atual:** **Etapa 7 — Orquestrador de estratégias (`S01`–`S71`, `C01`–`C51`), métricas líquidas completas (`bitget_lab.metrics`) e relatórios CSV/JSON reproduzíveis.**
 - **Estratégias declarativamente registradas e validadas (`bitget_lab.catalog.StrategyRegistry`):** **122 de 122 templates** (`1.562` configurações-base = `117 × 11` *single-TF* + `5 × 55` pares ordenados `HTF > LTF`)
   - `S01`–`S66`: 66 templates *single-timeframe* (médias EMA/SMA/HMA, osciladores, bandas, canais, volatilidade, volume e tendência).
   - `S67`–`S71`: 5 templates *multi-timeframe* (`HTF > LTF`, usando apenas barras HTF efetivamente fechadas).
@@ -78,8 +78,8 @@ bitget-ai-trader-lab/
 4. **Etapa 4 (Concluída):** Padrões quantitativos de candles `C01`–`C51` (incluindo `C24` e `C25` sem renomear `C24` como engolfo, variantes *gap-agnostic*/*strict_gap*, proxies OHLC causais para SFP/Wyckoff e prova de causalidade sem *look-ahead*).
 5. **Etapa 5 (Concluída):** Motor de execução simulada, máquina de estados de ordens pendentes, política conservadora (*stop-first* + flag de ambiguidade), custos/*funding*/liquidação por *mark price* (ou proxy OHLC documentado) e camada de risco/sizing nos perfis `reference_baseline` e `research_unconstrained`.
 6. **Etapa 6 (Concluída):** Cliente público *read-only* da Bitget (candles, *mark price*, *funding*, specs de contratos, paginação e *backoff*), agregação `2H` UTC, alinhador causal MTF, cache local SHA-256 e relatório de qualidade.
-7. **Etapa 7 (Próxima):** Execução em lotes dos *backtests baseline* com geração de relatórios CSV/JSON reproduzíveis.
-8. **Etapa 8:** Divisão cronológica treino/validação/teste, *walk-forward*, otimização em estágios e ranking robusto.
+7. **Etapa 7 (Concluída):** Geradores causais para os 122 templates (`S01`–`S71` e `C01`–`C51`), orquestrador de *backtests baseline* em lote com contagem explícita (`planned/executed/failed/discarded`), métricas líquidas (LONG/SHORT/COMBINED) e exportação reproduzível CSV/JSON.
+8. **Etapa 8 (Próxima):** Divisão cronológica treino/validação/teste, *walk-forward*, otimização em estágios e ranking robusto.
 9. **Etapa 9:** Modo *paper trading* (somente leitura) sem envio de ordens reais.
 
 ---
