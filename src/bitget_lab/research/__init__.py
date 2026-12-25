@@ -5,5 +5,15 @@ from bitget_lab.research.first_batch import (
     run_first_empirical_batch,
     simulate_candidate,
 )
+from bitget_lab.research.robustness_batch1 import (
+    RobustnessSettings,
+    run_robustness_validation,
+)
 
-__all__ = ["FirstBatchSettings", "run_first_empirical_batch", "simulate_candidate"]
+__all__ = [
+    "FirstBatchSettings",
+    "RobustnessSettings",
+    "run_first_empirical_batch",
+    "run_robustness_validation",
+    "simulate_candidate",
+]
