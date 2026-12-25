@@ -2,13 +2,38 @@
   "project": "bitget-ai-trader-lab",
   "mode": "research_backtest_only",
   "live_trading_enabled": false,
-  "account_reference": {
-    "capital_usdt": 20.0,
-    "initial_leverage": 10,
-    "reference_margin_per_position_usdt": 2.0,
-    "indicative_notional_per_position_usdt": 20.0,
-    "max_simultaneous_positions": 2,
-    "sizing_mode": "risk_and_stop_distance_after_costs"
+  "default_profile": "reference_baseline",
+  "account_profiles": {
+    "reference_baseline": {
+      "id": "reference_baseline",
+      "label": "Banca Realista de Referência (~US$ 20)",
+      "purpose": "realistic_validation",
+      "is_fictitious_sampling": false,
+      "capital_usdt": 20.0,
+      "initial_leverage": 10.0,
+      "reference_margin_per_position_usdt": 2.0,
+      "indicative_notional_per_position_usdt": 20.0,
+      "max_simultaneous_positions": 2,
+      "max_risk_per_trade_pct": 2.0,
+      "max_total_open_risk_pct": 4.0,
+      "sizing_mode": "risk_and_stop_distance_after_costs",
+      "notes": "Perfil realista obrigatório para validação final, respeitando lot size, tick size, mínimo do contrato, taxas, slippage, funding e liquidação."
+    },
+    "research_unconstrained": {
+      "id": "research_unconstrained",
+      "label": "Pesquisa Estatística Ampliada (Capital Fictício US$ 10.000)",
+      "purpose": "research_sampling",
+      "is_fictitious_sampling": true,
+      "capital_usdt": 10000.0,
+      "initial_leverage": 10.0,
+      "reference_margin_per_position_usdt": 200.0,
+      "indicative_notional_per_position_usdt": 2000.0,
+      "max_simultaneous_positions": 20,
+      "max_risk_per_trade_pct": 1.0,
+      "max_total_open_risk_pct": 15.0,
+      "sizing_mode": "risk_and_stop_distance_after_costs",
+      "notes": "Perfil fictício exclusivo para ampliar amostragem estatística em pesquisa e triagem. Nunca substitui a validação posterior na banca realista reference_baseline."
+    }
   },
   "timeframes": [
     "1m",

@@ -11,27 +11,26 @@ Laboratório **novo, autônomo e totalmente isolado** de pesquisa quantitativa, 
 
 ## Status Atual de Implementação (Honestidade de Pesquisa)
 
-- **Etapa atual:** **Etapa 1 — Estrutura inicial, especificação canônica, dependências e CI leve.**
-- **Estratégias catalogadas na especificação (`catalog/bitget_ai_trader_strategy_catalog_v2.json`):** **122 templates**
+- **Etapa atual:** **Etapa 2 — Modelos declarativos, `StrategyRegistry` validado dos 122 IDs e múltiplos perfis de conta configuráveis.**
+- **Estratégias declarativamente registradas e validadas (`bitget_lab.catalog.StrategyRegistry`):** **122 de 122 templates** (`1.562` configurações-base = `117 × 11` *single-TF* + `5 × 55` pares ordenados `HTF > LTF`)
   - `S01`–`S66`: 66 templates *single-timeframe* (médias EMA/SMA/HMA, osciladores, bandas, canais, volatilidade, volume e tendência).
   - `S67`–`S71`: 5 templates *multi-timeframe* (`HTF > LTF`, usando apenas barras HTF efetivamente fechadas).
-  - `C01`–`C51`: 51 templates de *candles / price action* quantificados por OHLC (incluindo `C24` e `C25` com defesa de extremo e ordem stop pendente sem preenchimento retroativo).
-- **Estratégias já programadas e validadas em backtest neste momento:** **0 de 122** (nenhum resultado de backtest ou métrica foi executado ainda).
+  - `C01`–`C51`: 51 templates de *candles / price action* quantificados por OHLC (incluindo `C24` e `C25` com defesa de extremo e ordem stop pendente sem preenchimento retroativo, preservando `C24` sem classificá-lo como engolfo).
+- **Estratégias já programadas em motor de backtest e validadas com dados históricos:** **0 de 122** (nenhum resultado de backtest ou métrica foi executado ainda).
 
 ---
 
-## Parâmetros Iniciais de Referência (100% Configuráveis)
+## Perfis de Conta Configuráveis (Sem Hardcode)
 
-Definidos em `configs/reference_baseline.json` apenas como referência inicial configurável (nunca fixados no código):
+Definidos em `configs/reference_baseline.json` e validados por `bitget_lab.catalog.LabConfig`:
 
-| Parâmetro | Valor de Referência | Observação Obrigatória |
-| :--- | :--- | :--- |
-| Capital total | `20.0 USDT` | Configurável |
-| Alavancagem inicial | `10x` | Configurável e limitada pelas specs do contrato |
-| Margem indicativa por posição | `~2.0 USDT` | **Margem não é risco por operação** |
-| Exposição nominal indicativa | `~20.0 USDT` | Verificar *lot size*, *tick size* e mínimo do contrato |
-| Posições simultâneas máximas | `2` | Configurável com limite de risco agregado |
-| Timeframes alvo | `1m`, `3m`, `5m`, `15m`, `30m`, `1H`, `2H`, `4H`, `6H`, `12H`, `1D` | `2H` agregado a partir de candles `1H` fechados (UTC) |
+| Perfil | Finalidade | Capital | Alavancagem | Margem Ref./Posição | Máx. Posições Simultâneas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `reference_baseline` *(padrão)* | Validação realista (`realistic_validation`) | `20.0 USDT` | `10x` | `~2.0 USDT` *(não é o risco)* | `2` |
+| `research_unconstrained` | Amostragem estatística fictícia (`research_sampling`) | `10.000.0 USDT` | `10x` | `~200.0 USDT` *(não é o risco)* | `20` |
+
+- **Regra de validação:** o perfil `research_unconstrained` serve exclusivamente para ampliar a amostragem estatística nas fases de triagem e pesquisa, e **nunca** substitui a validação posterior no perfil realista `reference_baseline` (com verificação de *lot size*, *tick size*, mínimo do contrato, taxas, *slippage*, *funding* e liquidação).
+- **Timeframes alvo (11 períodos):** `1m`, `3m`, `5m`, `15m`, `30m`, `1H`, `2H` (agregado de `1H` fechado em UTC), `4H`, `6H`, `12H`, `1D`.
 
 ---
 
@@ -74,8 +73,8 @@ bitget-ai-trader-lab/
 ## Roteiro de Implementação em Etapas Pequenas e Verificáveis
 
 1. **Etapa 1 (Concluída):** Repositório limpo `bitget-ai-trader-lab`, `README.md`, estrutura modular, dependências e CI básico.
-2. **Etapa 2 (Próxima):** Modelos declarativos e *registry* dos 122 IDs (`S01`–`S71`, `C01`–`C51`), validando unicidade, integridade e contagens do catálogo JSON.
-3. **Etapa 3:** Indicadores técnicos puros + suíte de testes unitários com séries sintéticas.
+2. **Etapa 2 (Concluída):** Modelos declarativos, `StrategyRegistry` validado dos 122 IDs (`S01`–`S71`, `C01`–`C51`), regra `2H` a partir de `1H`, contagem das `1.562` configurações-base e múltiplos perfis de conta (`reference_baseline` e `research_unconstrained`).
+3. **Etapa 3 (Próxima):** Indicadores técnicos puros + suíte de testes unitários com séries sintéticas.
 4. **Etapa 4:** Padrões de candles `C01`–`C51` (incluindo `C24` e `C25` sem renomear `C24` como engolfo) com testes estritos de causalidade.
 5. **Etapa 5:** Motor de execução simulada e máquina de estados de ordens *stop* pendentes (política conservadora quando *stop* e alvo tocam na mesma barra).
 6. **Etapa 6:** Coleta de dados históricos públicos da Bitget (candles, *mark price*, *funding*, especificações de contratos), agregação `2H` UTC e cache local.
