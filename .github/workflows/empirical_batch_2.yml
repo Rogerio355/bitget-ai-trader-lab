@@ -1,0 +1,101 @@
+name: Empirical Batch 2 Multi-Regime (Manual Dispatch / Probe Only)
+
+# Somente dados públicos de leitura (zero API keys). LIVE_TRADING_ENABLED permanece False.
+# O modo padrão é `probe_only` (~20s). O run longo (`full_batch`) SÓ é disparado manualmente
+# via workflow_dispatch após aprovação explícita do usuário.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe_only (~20s, verifica retenção da API) ou full_batch (run longo)"
+        required: true
+        default: "probe_only"
+        type: choice
+        options:
+          - probe_only
+          - full_batch
+      start:
+        description: "Início UTC inclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2024-01-01"
+      end:
+        description: "Fim UTC exclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-25"
+      min_trades:
+        description: "Mínimo de trades na calibração (elegibilidade)"
+        required: true
+        default: "60"
+  push:
+    branches:
+      - feat/lote-empirico-2-multiregime
+    paths:
+      - batch_triggers/batch2_probe.txt
+
+permissions:
+  contents: write
+
+jobs:
+  batch2:
+    name: Lote 2 (${{ inputs.mode || 'probe_only' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run Lote 2 (probe_only or full_batch)
+        env:
+          MODE: ${{ inputs.mode || 'probe_only' }}
+          START: ${{ inputs.start || '2024-01-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+          MIN_TRADES: ${{ inputs.min_trades || '60' }}
+        run: |
+          set -o pipefail
+          OUT_DIR="reports/lote_empirico_2_probe"
+          if [ "$MODE" = "full_batch" ]; then
+            OUT_DIR="reports/lote_empirico_2"
+          fi
+          python scripts/run_batch2_multiregime.py --mode "$MODE" --start "$START" --end "$END" \
+            --min-trades "$MIN_TRADES" --output-dir "$OUT_DIR" --cache-dir data_cache \
+            2>&1 | tee batch2.log
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-2-${{ inputs.mode || 'probe_only' }}-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_2_probe/
+            reports/lote_empirico_2/
+            batch2.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          MODE: ${{ inputs.mode || 'probe_only' }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub
+          cp -r reports/lote_empirico_2_probe /tmp/pub/ 2>/dev/null || true
+          cp -r reports/lote_empirico_2 /tmp/pub/ 2>/dev/null || true
+          cp batch2.log /tmp/pub/batch2.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-2-${MODE}-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports
+          cp -r /tmp/pub/* reports/
+          git add reports
+          git commit -m "results: lote 2 (${MODE}) run ${RUN_ID} (public data only)"
+          git push origin "results/lote-2-${MODE}-run-${RUN_ID}"

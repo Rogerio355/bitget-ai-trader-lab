@@ -1,0 +1,1 @@
+probe_only: verify Bitget API retention 2024-01-01..2026-12-25
