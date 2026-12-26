@@ -1,1 +1,1 @@
-batch5_option1_6m_top12: 2026-06-25..2026-12-25 UTC | Top 12 liquid coins | 5m/15m/30m | 8 directional arms (4 LONG + 4 SHORT) | 3 modes (taker_taker, maker_taker, maker_maker) | volume_24h portfolio | holdout_sealed=True
+batch5_option1_6m_top12 (run 2): 2026-06-25..2026-12-25 UTC | Top 12 liquid coins | 5m/15m/30m | 8 directional arms (4 LONG + 4 SHORT) | 3 modes (taker_taker, maker_taker, maker_maker) | volume_24h portfolio | holdout_sealed=True | PositionRecord fields fixed

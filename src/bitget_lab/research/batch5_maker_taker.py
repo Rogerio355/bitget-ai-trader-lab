@@ -268,21 +268,29 @@ def _reprice_closed_positions_for_mode(
     tot_slip = 0.0
 
     for pos in closed_positions:
-        entry_notional = abs(pos.entry_price * pos.qty_initial)
-        exit_px = pos.exit_price if pos.exit_price is not None else pos.entry_price
-        exit_notional = abs(exit_px * pos.qty_initial)
+        entry_notional = abs(pos.entry_price * pos.initial_qty)
+        exit_notional = (
+            sum(abs(leg.exec_price * leg.qty) for leg in pos.exit_legs)
+            if pos.exit_legs
+            else entry_notional
+        )
+        total_fees_base = pos.entry_fee_usdt + pos.exit_fees_usdt
+        total_slip_base = pos.slippage_spread_cost_usdt
 
         if mode == "taker_taker":
             net_pnl = pos.net_pnl_usdt
-            fee_tot = pos.total_fees_usdt
-            slip_tot = pos.total_slippage_usdt
+            fee_tot = total_fees_base
+            slip_tot = total_slip_base
         else:
             # Economia exata na entrada ao passar de taker (0,06%+3bps) para maker (0,02%+0bps)
             entry_fee_saved = entry_notional * (TAKER_FEE - MAKER_FEE)
             entry_slip_saved = entry_notional * TAKER_SLIP_RATE
             exit_fee_saved = 0.0
             exit_slip_saved = 0.0
-            is_tp_exit = str(pos.exit_reason or "").upper() in ("TAKE_PROFIT", "TARGET", "TP")
+            is_tp_exit = str(pos.state).upper() in ("CLOSED_TARGET", "TAKE_PROFIT") or any(
+                "TARGET" in leg.reason.upper() or "TP" in leg.reason.upper()
+                for leg in pos.exit_legs
+            )
             if mode == "maker_maker" and (is_tp_exit or pure_maker_exit):
                 exit_fee_saved = exit_notional * (TAKER_FEE - MAKER_FEE)
                 exit_slip_saved = exit_notional * TAKER_SLIP_RATE
@@ -293,8 +301,8 @@ def _reprice_closed_positions_for_mode(
                 + exit_fee_saved
                 + exit_slip_saved
             )
-            fee_tot = max(0.0, pos.total_fees_usdt - entry_fee_saved - exit_fee_saved)
-            slip_tot = max(0.0, pos.total_slippage_usdt - entry_slip_saved - exit_slip_saved)
+            fee_tot = max(0.0, total_fees_base - entry_fee_saved - exit_fee_saved)
+            slip_tot = max(0.0, total_slip_base - entry_slip_saved - exit_slip_saved)
 
         pnls.append(net_pnl)
         r_mults.append((net_pnl / pos.initial_risk_usdt) if pos.initial_risk_usdt > 0.0 else 0.0)

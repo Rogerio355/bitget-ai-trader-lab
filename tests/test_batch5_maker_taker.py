@@ -154,3 +154,108 @@ def test_batch5_maker_vs_taker_shards_and_monotonic_fee_savings(tmp_path: Path) 
     # Verifica carteira multi-ativo com 2 perfis × 3 modos × 2 TFs × 2 braços = 24 linhas
     assert len(out["portfolio_rows"]) == 24
     assert all(r["tie_breaker"] == "volume_24h" for r in out["portfolio_rows"])
+
+
+def test_reprice_closed_positions_for_mode_tp_and_stop() -> None:
+    from bitget_lab.engine import ExitFillLeg, PositionRecord
+    from bitget_lab.research.batch5_maker_taker import _reprice_closed_positions_for_mode
+    from bitget_lab.risk import ExitManagementConfig
+
+    tp_pos = PositionRecord(
+        position_id=1,
+        order_id=1,
+        strategy_id="C43",
+        symbol="BTCUSDT",
+        side="SHORT",
+        entry_order_type="MARKET_NEXT_OPEN",
+        state="CLOSED_TARGET",
+        entry_bar=10,
+        entry_timestamp_ms=1_782_345_600_000,
+        raw_entry_price=100.0,
+        entry_price=100.0,
+        initial_qty=10.0,
+        open_qty=0.0,
+        effective_leverage=5.0,
+        allocated_margin_usdt=200.0,
+        initial_stop_price=102.0,
+        current_stop_price=102.0,
+        target_price=96.0,
+        partial_target_price=None,
+        exit_config=ExitManagementConfig(target_r_multiple=2.0),
+        liquidation_price=120.0,
+        initial_risk_usdt=20.0,
+        entry_fee_usdt=0.60,
+        slippage_spread_cost_usdt=0.60,
+        exit_fees_usdt=0.576,
+        gross_pnl_usdt=40.0,
+        net_pnl_usdt=38.224,
+        exit_bar=15,
+        exit_timestamp_ms=1_782_345_600_000 + 3_600_000,
+        exit_legs=[
+            ExitFillLeg(
+                bar_index=15,
+                timestamp_ms=1_782_345_600_000 + 3_600_000,
+                qty=10.0,
+                raw_price=96.0,
+                exec_price=96.0,
+                fee_usdt=0.576,
+                gross_pnl_usdt=40.0,
+                net_leg_pnl_usdt=39.424,
+                reason="TARGET",
+            )
+        ],
+    )
+    sl_pos = PositionRecord(
+        position_id=2,
+        order_id=2,
+        strategy_id="C43",
+        symbol="BTCUSDT",
+        side="SHORT",
+        entry_order_type="MARKET_NEXT_OPEN",
+        state="CLOSED_STOP",
+        entry_bar=20,
+        entry_timestamp_ms=1_782_345_600_000 + 7_200_000,
+        raw_entry_price=100.0,
+        entry_price=100.0,
+        initial_qty=10.0,
+        open_qty=0.0,
+        effective_leverage=5.0,
+        allocated_margin_usdt=200.0,
+        initial_stop_price=102.0,
+        current_stop_price=102.0,
+        target_price=96.0,
+        partial_target_price=None,
+        exit_config=ExitManagementConfig(target_r_multiple=2.0),
+        liquidation_price=120.0,
+        initial_risk_usdt=20.0,
+        entry_fee_usdt=0.60,
+        slippage_spread_cost_usdt=0.60,
+        exit_fees_usdt=0.612,
+        gross_pnl_usdt=-20.0,
+        net_pnl_usdt=-21.812,
+        exit_bar=25,
+        exit_timestamp_ms=1_782_345_600_000 + 10_800_000,
+        exit_legs=[
+            ExitFillLeg(
+                bar_index=25,
+                timestamp_ms=1_782_345_600_000 + 10_800_000,
+                qty=10.0,
+                raw_price=102.0,
+                exec_price=102.0,
+                fee_usdt=0.612,
+                gross_pnl_usdt=-20.0,
+                net_leg_pnl_usdt=-20.612,
+                reason="STOP_LOSS",
+            )
+        ],
+    )
+    tt, _, _, _, _, _ = _reprice_closed_positions_for_mode([tp_pos, sl_pos], "taker_taker")
+    mt, _, _, _, _, _ = _reprice_closed_positions_for_mode([tp_pos, sl_pos], "maker_taker")
+    mm, _, _, _, _, _ = _reprice_closed_positions_for_mode([tp_pos, sl_pos], "maker_maker")
+    mm_pure, _, _, _, _, _ = _reprice_closed_positions_for_mode(
+        [tp_pos, sl_pos], "maker_maker", pure_maker_exit=True
+    )
+    assert sum(mm_pure) > sum(mm) > sum(mt) > sum(tt)
+    # Stop-loss em maker_maker realista continua taker (igual ao maker_taker no trade de stop)
+    assert mm[1] == mt[1]
+    assert mm[0] > mt[0]
