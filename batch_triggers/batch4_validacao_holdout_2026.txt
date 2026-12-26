@@ -1,0 +1,1 @@
+batch4_validacao_holdout_2026: 2025-07-01..2026-12-25 UTC | 50 coins | C43_SHORT_2R (2H) & C34_LONG_2R (1H) | Stage A (3 causal tie-breakers + WF + Sens + MC 1000) + Stage B (Holdout 2026 single-use + real Bitget funding)

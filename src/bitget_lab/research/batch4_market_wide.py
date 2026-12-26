@@ -22,7 +22,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from bitget_lab import LIVE_TRADING_ENABLED
 from bitget_lab.catalog import AccountProfile, load_lab_config
@@ -30,6 +30,7 @@ from bitget_lab.data import BitgetPublicClient, MarketDataCache
 from bitget_lab.engine import (
     EntrySignal,
     ExecutionConfig,
+    FundingEvent,
     OHLCVBar,
     SimulatedExecutionEngine,
 )
@@ -65,6 +66,8 @@ from bitget_lab.strategies import SideMode, generate_strategy_signals
 
 DATA_SOURCE = "bitget_public_v2_real_50_universe_batch4"
 BATCH4_TIMEFRAMES: tuple[str, ...] = ("1H", "2H")
+TieBreakerMode = Literal["alphabetical", "volume_24h", "atr_pct"]
+_BARS_PER_24H: dict[str, int] = {"15m": 96, "30m": 48, "1H": 24, "2H": 12, "4H": 6}
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,7 @@ class FixedStrategyArm:
     side_mode: SideMode
     stop_mode: str  # "native_atr" ou "structural"
     macro_ema_period: int = 200
+    target_r_multiple: float = 2.0
 
     @property
     def stop_config(self) -> StopModelConfig:
@@ -85,7 +89,7 @@ class FixedStrategyArm:
 
     @property
     def exit_config(self) -> ExitManagementConfig:
-        return ExitManagementConfig(target_r_multiple=2.0)
+        return ExitManagementConfig(target_r_multiple=self.target_r_multiple)
 
 
 # As 7 estratégias fixas aprovadas pelo usuário (zero recalibração por moeda)
@@ -398,19 +402,29 @@ def simulate_multi_asset_portfolio(
     profile: AccountProfile,
     assets_data: dict[str, tuple[ContractSpec, tuple[OHLCVBar, ...], tuple[OHLCVBar, ...]]],
     cost_model: CostModelConfig | None = None,
+    tie_breaker: TieBreakerMode = "volume_24h",
+    funding_events_by_symbol: dict[str, Sequence[FundingEvent]] | None = None,
+    include_trade_pnls: bool = False,
 ) -> dict[str, Any]:
     """Simulador cronológico de carteira multi-ativo (máx. 2 posições simultâneas nas 50 moedas).
 
     - Zero look-ahead: sinais no fechamento da barra `i` são armados para execução na barra `i+1`.
+    - Desempate estritamente causal (`tie_breaker`) usando apenas dados fechados até a barra `i`:
+      * `alphabetical`: ordem lexicográfica por símbolo.
+      * `volume_24h`: maior volume nocional (USDT) acumulado nas últimas 24h fechadas.
+      * `atr_pct`: maior ATR(14) / close no último candle fechado.
     - Regra conservadora em barra ambígua (stop primeiro).
     - Dimensionamento exato pela distância do stop via `size_position` sobre equity atual.
+    - Suporte opcional a funding rate real da Bitget (`funding_events_by_symbol`), sempre
+      reportando também estresse conservador de 0,01% e 0,03%/8h.
     """
     costs = cost_model or CostModelConfig()
     slip_bps = costs.slippage_bps + 0.5 * costs.spread_bps
+    lookback_24h = _BARS_PER_24H.get(timeframe, 24)
 
-    # Pré-calcula sinais causais e ATR por moeda
+    # Pré-calcula sinais causais, ATR e score causal de desempate por moeda (barra i fechada)
     bars_by_ts_sym: dict[int, dict[str, OHLCVBar]] = {}
-    signals_by_exec_ts: dict[int, list[tuple[str, EntrySignal, float]]] = {}
+    signals_by_exec_ts: dict[int, list[tuple[str, EntrySignal, float, float]]] = {}
     contracts_map: dict[str, ContractSpec] = {}
     all_timestamps: set[int] = set()
 
@@ -424,30 +438,52 @@ def simulate_multi_asset_portfolio(
             [b.close for b in cal_bars],
             14,
         )
-        for b in cal_bars:
+        # Prefix sum causal de volume nocional (close * volume) para volume 24h em O(1)
+        prefix_qvol: list[float] = [0.0] * (len(cal_bars) + 1)
+        for idx_b, b in enumerate(cal_bars):
             all_timestamps.add(b.timestamp_ms)
             bars_by_ts_sym.setdefault(b.timestamp_ms, {})[sym] = b
+            prefix_qvol[idx_b + 1] = prefix_qvol[idx_b] + max(0.0, b.volume * b.close)
 
         for sig in entries:
-            exec_idx = sig.signal_bar_index + 1
+            sig_i = sig.signal_bar_index
+            exec_idx = sig_i + 1
             if exec_idx >= len(cal_bars):
                 continue
-            a_val = atr14[sig.signal_bar_index]
+            a_val = atr14[sig_i]
             if not math.isfinite(a_val) or a_val <= 0.0:
                 continue
+            if tie_breaker == "volume_24h":
+                win_start = max(0, sig_i - lookback_24h + 1)
+                score = prefix_qvol[sig_i + 1] - prefix_qvol[win_start]
+            elif tie_breaker == "atr_pct":
+                close_i = cal_bars[sig_i].close
+                score = (a_val / close_i) if close_i > 0.0 else 0.0
+            else:
+                score = 0.0
             exec_ts = cal_bars[exec_idx].timestamp_ms
-            signals_by_exec_ts.setdefault(exec_ts, []).append((sym, sig, a_val))
+            signals_by_exec_ts.setdefault(exec_ts, []).append((sym, sig, a_val, score))
+
+    # Indexa eventos reais de funding por símbolo ordenados por timestamp
+    real_funding_map: dict[str, list[FundingEvent]] = {}
+    if funding_events_by_symbol:
+        for sym, evs in funding_events_by_symbol.items():
+            real_funding_map[sym] = sorted(evs, key=lambda e: e.timestamp_ms)
 
     cash = profile.capital_usdt
     peak_eq = cash
     max_dd_pct = 0.0
     open_positions: list[_OpenPortfolioPos] = []
     closed_pnls: list[float] = []
+    closed_r_multiples: list[float] = []
     closed_st01_pnls: list[float] = []
     closed_st03_pnls: list[float] = []
     rej_counts: Counter[str] = Counter()
+    symbol_trade_counts: Counter[str] = Counter()
     total_fees = 0.0
     total_slip = 0.0
+    total_real_funding = 0.0
+    real_funding_events_applied = 0
     liquidations = 0
     orders_attempted = 0
     symbols_traded: set[str] = set()
@@ -503,24 +539,43 @@ def simulate_multi_asset_portfolio(
 
             exit_fee = abs(exit_px * pos.qty) * contract.taker_fee_rate
             slip_est = abs(exit_raw - exit_px) * pos.qty
-            net_pnl = gross - pos.entry_fee - exit_fee
+            base_net_pnl = gross - pos.entry_fee - exit_fee
+            ref_px = 0.5 * (pos.entry_price + exit_px)
+
+            # Funding real da Bitget (quando fornecido) nos timestamps efetivos de liquidação
+            real_f_pnl = 0.0
+            for fev in real_funding_map.get(pos.symbol, ()):
+                if pos.entry_ts < fev.timestamp_ms <= ts:
+                    signed = -fev.rate if pos.side == "LONG" else fev.rate
+                    real_f_pnl += pos.qty * ref_px * signed
+                    real_funding_events_applied += 1
+
+            net_pnl = base_net_pnl + real_f_pnl
             total_fees += pos.entry_fee + exit_fee
             total_slip += slip_est
+            total_real_funding += real_f_pnl
             cash += pos.margin_usdt + net_pnl
             closed_pnls.append(net_pnl)
+            closed_r_multiples.append((net_pnl / pos.risk_usdt) if pos.risk_usdt > 0.0 else 0.0)
+            symbol_trade_counts[pos.symbol] += 1
 
-            # Estresse conservador de funding (0.01% e 0.03% por 8h aberta)
+            # Estresse conservador de funding (0.01% e 0.03% por 8h aberta sobre PnL de execução)
             first_f = ((pos.entry_ts + EIGHT_HOURS_MS - 1) // EIGHT_HOURS_MS) * EIGHT_HOURS_MS
             ev_cnt = (1 + (ts - 1 - first_f) // EIGHT_HOURS_MS) if ts > first_f else 0
-            ref_px = 0.5 * (pos.entry_price + exit_px)
-            closed_st01_pnls.append(net_pnl - ev_cnt * pos.qty * ref_px * 0.0001)
-            closed_st03_pnls.append(net_pnl - ev_cnt * pos.qty * ref_px * 0.0003)
+            closed_st01_pnls.append(base_net_pnl - ev_cnt * pos.qty * ref_px * 0.0001)
+            closed_st03_pnls.append(base_net_pnl - ev_cnt * pos.qty * ref_px * 0.0003)
 
         open_positions = still_open
 
-        # 2. Avalia novos sinais neste timestamp (ordem determinística por símbolo)
+        # 2. Avalia novos sinais neste timestamp segundo o critério causal `tie_breaker`
         open_syms = {p.symbol for p in open_positions}
-        for sym, sig, atr_val in sorted(signals_by_exec_ts.get(ts, ()), key=lambda x: x[0]):
+        candidates = signals_by_exec_ts.get(ts, ())
+        ordered_candidates = (
+            sorted(candidates, key=lambda x: x[0])
+            if tie_breaker == "alphabetical"
+            else sorted(candidates, key=lambda x: (-x[3], x[0]))
+        )
+        for sym, sig, atr_val, _score in ordered_candidates:
             bar = bar_map.get(sym)
             if bar is None:
                 continue
@@ -623,28 +678,45 @@ def simulate_multi_asset_portfolio(
             max_dd_pct = max(max_dd_pct, 100.0 * (peak_eq - equity) / peak_eq)
 
     net_usdt = sum(closed_pnls)
+    n_trades = len(closed_pnls)
     wins = sum(x for x in closed_pnls if x > 0)
     losses = abs(sum(x for x in closed_pnls if x < 0))
     pf = (wins / losses) if losses > 0 else (None if wins == 0 else float("inf"))
-    wr = (100.0 * sum(1 for x in closed_pnls if x > 0) / len(closed_pnls)) if closed_pnls else 0.0
+    wr = (100.0 * sum(1 for x in closed_pnls if x > 0) / n_trades) if n_trades else 0.0
+    exp_r = (sum(closed_r_multiples) / n_trades) if n_trades else 0.0
+
+    # Concentração de trades por moeda
+    top_syms = symbol_trade_counts.most_common(5)
+    top1_sym = top_syms[0][0] if top_syms else ""
+    top1_share = (100.0 * top_syms[0][1] / n_trades) if (top_syms and n_trades) else 0.0
+    top5_share = (
+        (100.0 * sum(c for _, c in top_syms) / n_trades) if (top_syms and n_trades) else 0.0
+    )
 
     def _pf(vals: Sequence[float]) -> float | None:
         w = sum(x for x in vals if x > 0)
         lo = abs(sum(x for x in vals if x < 0))
         return round(w / lo, 4) if lo > 0 else None
 
-    return {
+    result: dict[str, Any] = {
         "arm_id": arm.arm_id,
         "timeframe": timeframe,
         "profile_id": profile.id,
+        "tie_breaker": tie_breaker,
         "capital_usdt": profile.capital_usdt,
         "orders_attempted": orders_attempted,
-        "trades_closed": len(closed_pnls),
+        "trades_closed": n_trades,
         "unique_symbols_traded": len(symbols_traded),
+        "top1_symbol": top1_sym,
+        "top1_symbol_share_pct": round(top1_share, 2),
+        "top5_symbols_share_pct": round(top5_share, 2),
         "net_return_usdt": round(net_usdt, 4),
         "net_return_pct": round(100.0 * net_usdt / profile.capital_usdt, 2),
+        "expectancy_r": round(exp_r, 4),
         "fees_usdt": round(total_fees, 4),
         "slippage_usdt": round(total_slip, 4),
+        "real_funding_usdt": round(total_real_funding, 4),
+        "real_funding_events_applied": real_funding_events_applied,
         "profit_factor": None if pf is None or pf == float("inf") else round(pf, 4),
         "win_rate_pct": round(wr, 2),
         "max_drawdown_pct": round(max_dd_pct, 2),
@@ -659,6 +731,10 @@ def simulate_multi_asset_portfolio(
         "stress_003_net_usdt": round(sum(closed_st03_pnls), 4),
         "stress_003_pf": _pf(closed_st03_pnls),
     }
+    if include_trade_pnls:
+        result["closed_pnls"] = closed_pnls
+        result["closed_r_multiples"] = closed_r_multiples
+    return result
 
 
 def run_batch4_aggregate_and_portfolio(
