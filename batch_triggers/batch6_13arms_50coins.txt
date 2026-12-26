@@ -1,0 +1,1 @@
+batch6_13arms_50coins: 2025-07-01..2026-12-25 UTC | 50 coins | 1H+2H | 12 new templates + C43_LONG_2R control | 4H_EMA200_CAUSAL | tie_breaker=volume_24h | split=60/20/20 | holdout_sealed=True

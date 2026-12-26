@@ -152,17 +152,22 @@ def _write_csv(path: Path, rows: Sequence[dict[str, Any]]) -> None:
             w.writerow(r)
 
 
+_MTF_STRATEGY_IDS: frozenset[str] = frozenset({"S67", "S68", "S69", "S70", "S71"})
+
+
 def _generate_filtered_signals(
     arm: FixedStrategyArm,
     bars: Sequence[OHLCVBar],
     macro_4h: Sequence[OHLCVBar],
 ) -> tuple[list[EntrySignal], list[Any]]:
+    htf_bars = macro_4h if arm.strategy_id in _MTF_STRATEGY_IDS else None
     entries, exits = generate_strategy_signals(
         strategy_id=arm.strategy_id,
         bars=bars,
         side_mode=arm.side_mode,
         stop_config=arm.stop_config,
         exit_config=arm.exit_config,
+        htf_bars=htf_bars,
     )
     entries = apply_macro_regime_filter(entries, bars, macro_4h, ema_period=arm.macro_ema_period)
     if arm.stop_mode == "structural":
