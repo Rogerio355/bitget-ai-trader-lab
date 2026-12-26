@@ -1,0 +1,33 @@
+{
+  "accounting_ok": true,
+  "accounting_totals": {
+    "discarded": 0,
+    "executed": 700,
+    "failed": 0,
+    "planned": 700
+  },
+  "data_source": "bitget_public_v2_real_50_universe_batch4",
+  "fixed_strategies": [
+    "S22_LS_ATR2R",
+    "C34_LONG_2R",
+    "S59_LS_ATR2R",
+    "S36_LS_STRUCT2R",
+    "S04_SHORT_STRUCT2R",
+    "C43_SHORT_2R",
+    "C47_SHORT_2R"
+  ],
+  "git_commit_sha": "78fd3d7d497738e17f68c0fb440e97bbb6c11a7b",
+  "holdout_final_unlocked": false,
+  "live_trading_enabled": false,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "parameters_hash": "7a82a30fb84c0b82",
+  "symbols_count": 50,
+  "timeframes": [
+    "1H",
+    "2H"
+  ],
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2025-07-01T00:00:00Z"
+  }
+}
