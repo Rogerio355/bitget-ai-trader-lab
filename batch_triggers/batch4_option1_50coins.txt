@@ -1,0 +1,1 @@
+batch4_option1_50coins: 2025-07-01..2026-12-25 UTC | 50 coins | 1H+2H | 7 fixed strategies | 4H_EMA200_CAUSAL | holdout_sealed=True
