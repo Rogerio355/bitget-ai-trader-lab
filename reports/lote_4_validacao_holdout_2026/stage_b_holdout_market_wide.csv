@@ -1,0 +1,3 @@
+arm_id,timeframe,symbols_evaluated,symbols_with_trades,symbols_positive,pct_symbols_positive,pct_symbols_positive_st01,pct_symbols_positive_st03,total_trades,mean_net_return_pct,median_net_return_pct,aggregate_profit_factor,expectancy_r,win_rate_pct,total_net_usdt,total_real_funding_usdt,symbols_with_real_funding,real_funding_events_loaded,stress_001_net_usdt,stress_003_net_usdt,insufficient_evidence
+C43_SHORT_2R,2H,50,50,43,86.0,86.0,86.0,2684,24.86,26.47,1.7915,0.4192,48.99,124316.31,728.21,50,19918,119748.29,110612.25,False
+C34_LONG_2R,1H,50,44,19,38.0,38.0,38.0,150,0.32,-0.08,1.1727,0.1078,38.67,1594.96,-43.02,50,19922,1504.14,1322.49,False
