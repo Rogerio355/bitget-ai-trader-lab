@@ -1,0 +1,1 @@
+probe 1: select 8-10 volatile altcoins USDT-FUTURES
