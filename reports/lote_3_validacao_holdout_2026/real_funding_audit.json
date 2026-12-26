@@ -1,0 +1,32 @@
+[
+  {
+    "first_real_funding_utc": "2026-09-27T12:00:00Z",
+    "last_real_funding_utc": "2026-12-24T20:00:00Z",
+    "real_funding_events": 531,
+    "symbol": "ENAUSDT"
+  },
+  {
+    "first_real_funding_utc": "2026-09-27T12:00:00Z",
+    "last_real_funding_utc": "2026-12-24T20:00:00Z",
+    "real_funding_events": 531,
+    "symbol": "STRKUSDT"
+  },
+  {
+    "first_real_funding_utc": "2026-09-27T16:00:00Z",
+    "last_real_funding_utc": "2026-12-24T16:00:00Z",
+    "real_funding_events": 265,
+    "symbol": "SUIUSDT"
+  },
+  {
+    "first_real_funding_utc": "2026-09-27T12:00:00Z",
+    "last_real_funding_utc": "2026-12-24T20:00:00Z",
+    "real_funding_events": 531,
+    "symbol": "SUPERUSDT"
+  },
+  {
+    "first_real_funding_utc": "2026-09-27T16:00:00Z",
+    "last_real_funding_utc": "2026-12-24T16:00:00Z",
+    "real_funding_events": 265,
+    "symbol": "WLDUSDT"
+  }
+]
