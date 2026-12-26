@@ -1,0 +1,10 @@
+run_id,planned,executed,failed,discarded
+B2_A_BTCUSDT_1H_single,351,255,0,96
+B2_A_BTCUSDT_1H_mtf_4H,15,15,0,0
+B2_A_BTCUSDT_4H_single,351,255,0,96
+B2_A_ETHUSDT_1H_single,351,255,0,96
+B2_A_ETHUSDT_1H_mtf_4H,15,15,0,0
+B2_A_ETHUSDT_4H_single,351,255,0,96
+B2_A_SOLUSDT_1H_single,351,255,0,96
+B2_A_SOLUSDT_1H_mtf_4H,15,15,0,0
+B2_A_SOLUSDT_4H_single,351,255,0,96
