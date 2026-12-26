@@ -1,0 +1,11 @@
+candidate_id,profile_id,mode,simulations_count,trades_sampled,dd_pct_p50,dd_pct_p95,dd_pct_p99,dd_pct_worst,breach_prob_dd_25pct,ruin_prob_pct,net_return_p05_usdt,net_return_p50_usdt
+BTCUSDT|4H|S59|LONG_AND_SHORT|4H_EMA200,reference_baseline,resample_with_replacement,1000,60,6.7389,12.9678,18.185,22.3527,0.0,0.0,3.2703,9.176
+BTCUSDT|4H|S59|LONG_AND_SHORT|4H_EMA200,research_unconstrained,resample_with_replacement,1000,62,4.6234,9.1518,12.0639,17.8422,0.0,0.0,1042.1983,2981.4661
+BTCUSDT|4H|S22|LONG_AND_SHORT|4H_EMA200,reference_baseline,resample_with_replacement,1000,63,9.6626,20.3652,28.8903,36.3538,2.3,0.0,-0.6567,5.3292
+BTCUSDT|4H|S22|LONG_AND_SHORT|4H_EMA200,research_unconstrained,resample_with_replacement,1000,64,6.3885,12.9982,17.4811,24.4814,0.0,0.0,-128.7879,1846.5341
+BTCUSDT|4H|C47|SHORT|4H_EMA200,reference_baseline,resample_with_replacement,1000,60,9.0129,18.8648,25.709,31.607,1.4,0.0,-0.0323,6.4171
+BTCUSDT|4H|C47|SHORT|4H_EMA200,research_unconstrained,resample_with_replacement,1000,66,6.4232,12.6385,17.5602,24.7338,0.0,0.0,-73.2617,1830.2594
+SOLUSDT|4H|C11|SHORT|4H_EMA200,reference_baseline,resample_with_replacement,1000,63,12.2238,26.3027,34.2134,51.8531,6.6,0.0,-2.8726,3.4558
+SOLUSDT|4H|C11|SHORT|4H_EMA200,research_unconstrained,resample_with_replacement,1000,96,7.7069,14.0627,19.3953,25.7203,0.1,0.0,696.2139,3171.9996
+SOLUSDT|4H|C43|SHORT|4H_EMA200,reference_baseline,resample_with_replacement,1000,128,16.2921,35.0609,47.3083,80.4662,16.6,0.0,-0.782,11.0507
+SOLUSDT|4H|C43|SHORT|4H_EMA200,research_unconstrained,resample_with_replacement,1000,149,9.7509,19.6471,25.0188,33.7968,1.1,0.0,878.4753,4450.5964
