@@ -35,6 +35,7 @@ from bitget_lab.data import BitgetPublicClient, MarketDataCache
 from bitget_lab.engine import (
     EntrySignal,
     ExecutionConfig,
+    FundingEvent,
     OHLCVBar,
     PositionRecord,
     SimulatedExecutionEngine,
@@ -309,13 +310,14 @@ def _reprice_closed_positions_for_mode(
         tot_fees += fee_tot
         tot_slip += slip_tot
 
-        # Estresse conservador de funding (0,01% e 0,03% por 8h aberta)
+        # Estresse conservador de funding (0,01% e 0,03% por 8h aberta sobre PnL de execução)
+        base_exec_pnl = net_pnl - pos.funding_pnl_usdt
         exit_ts = pos.exit_timestamp_ms or pos.entry_timestamp_ms
         first_f = ((pos.entry_timestamp_ms + EIGHT_HOURS_MS - 1) // EIGHT_HOURS_MS) * EIGHT_HOURS_MS
         ev_cnt = (1 + (exit_ts - 1 - first_f) // EIGHT_HOURS_MS) if exit_ts > first_f else 0
         ref_notional = 0.5 * (entry_notional + exit_notional)
-        st01_pnls.append(net_pnl - ev_cnt * ref_notional * 0.0001)
-        st03_pnls.append(net_pnl - ev_cnt * ref_notional * 0.0003)
+        st01_pnls.append(base_exec_pnl - ev_cnt * ref_notional * 0.0001)
+        st03_pnls.append(base_exec_pnl - ev_cnt * ref_notional * 0.0003)
 
     return pnls, r_mults, st01_pnls, st03_pnls, tot_fees, tot_slip
 
@@ -496,6 +498,8 @@ def simulate_batch5_portfolio(
     profile: AccountProfile,
     execution_mode: ExecutionMode,
     assets_data: dict[str, tuple[ContractSpec, tuple[OHLCVBar, ...], tuple[OHLCVBar, ...]]],
+    funding_events_by_symbol: dict[str, Sequence[FundingEvent]] | None = None,
+    include_trade_pnls: bool = False,
 ) -> dict[str, Any]:
     """Simulador cronológico multi-ativo com desempate causal `volume_24h` e modo maker/taker."""
     lookback_24h = _BARS_PER_24H_LTF.get(timeframe, 48)
@@ -548,6 +552,11 @@ def simulate_batch5_portfolio(
             exec_ts = cal_bars[exec_idx].timestamp_ms
             signals_by_exec_ts.setdefault(exec_ts, []).append((sym, sig, a_val, vol_24h))
 
+    real_funding_map: dict[str, list[FundingEvent]] = {}
+    if funding_events_by_symbol:
+        for sym, evs in funding_events_by_symbol.items():
+            real_funding_map[sym] = sorted(evs, key=lambda e: e.timestamp_ms)
+
     cash = profile.capital_usdt
     peak_eq = cash
     max_dd_pct = 0.0
@@ -557,8 +566,10 @@ def simulate_batch5_portfolio(
     closed_st01: list[float] = []
     closed_st03: list[float] = []
     rej_counts: Counter[str] = Counter()
+    symbol_trade_counts: Counter[str] = Counter()
     symbols_traded: set[str] = set()
-    total_fees = total_slip = 0.0
+    total_fees = total_slip = total_real_funding = 0.0
+    real_funding_events_applied = 0
     liquidations = orders_attempted = 0
 
     for ts in sorted(all_timestamps):
@@ -608,18 +619,29 @@ def simulate_batch5_portfolio(
                 gross = (pos.entry_price - exit_px) * pos.qty
 
             exit_fee = abs(exit_px * pos.qty) * exit_fee_r
-            net_pnl = gross - pos.entry_fee - exit_fee
+            base_net_pnl = gross - pos.entry_fee - exit_fee
+            ref_px = 0.5 * (pos.entry_price + exit_px)
+
+            real_f_pnl = 0.0
+            for fev in real_funding_map.get(pos.symbol, ()):
+                if pos.entry_ts < fev.timestamp_ms <= ts:
+                    signed = -fev.rate if pos.side == "LONG" else fev.rate
+                    real_f_pnl += pos.qty * ref_px * signed
+                    real_funding_events_applied += 1
+
+            net_pnl = base_net_pnl + real_f_pnl
             total_fees += pos.entry_fee + exit_fee
             total_slip += abs(exit_raw - exit_px) * pos.qty
+            total_real_funding += real_f_pnl
             cash += pos.margin_usdt + net_pnl
             closed_pnls.append(net_pnl)
             closed_r.append((net_pnl / pos.risk_usdt) if pos.risk_usdt > 0.0 else 0.0)
+            symbol_trade_counts[pos.symbol] += 1
 
             first_f = ((pos.entry_ts + EIGHT_HOURS_MS - 1) // EIGHT_HOURS_MS) * EIGHT_HOURS_MS
             ev_cnt = (1 + (ts - 1 - first_f) // EIGHT_HOURS_MS) if ts > first_f else 0
-            ref_px = 0.5 * (pos.entry_price + exit_px)
-            closed_st01.append(net_pnl - ev_cnt * pos.qty * ref_px * 0.0001)
-            closed_st03.append(net_pnl - ev_cnt * pos.qty * ref_px * 0.0003)
+            closed_st01.append(base_net_pnl - ev_cnt * pos.qty * ref_px * 0.0001)
+            closed_st03.append(base_net_pnl - ev_cnt * pos.qty * ref_px * 0.0003)
 
         open_positions = still_open
 
@@ -722,13 +744,21 @@ def simulate_batch5_portfolio(
 
     n_tr = len(closed_pnls)
     net_u = sum(closed_pnls)
+    most_common = symbol_trade_counts.most_common()
+    top1_symbol = most_common[0][0] if most_common else ""
+    top1_share = round(100.0 * most_common[0][1] / n_tr, 2) if (most_common and n_tr) else 0.0
+    top5_share = (
+        round(100.0 * sum(cnt for _, cnt in most_common[:5]) / n_tr, 2)
+        if (most_common and n_tr)
+        else 0.0
+    )
 
     def _pf(vals: Sequence[float]) -> float | None:
         w = sum(x for x in vals if x > 0.0)
         lo = abs(sum(x for x in vals if x < 0.0))
         return round(w / lo, 4) if lo > 0.0 else None
 
-    return {
+    result: dict[str, Any] = {
         "arm_id": arm.arm_id,
         "side_mode": arm.side_mode,
         "timeframe": timeframe,
@@ -739,6 +769,9 @@ def simulate_batch5_portfolio(
         "orders_attempted": orders_attempted,
         "trades_closed": n_tr,
         "unique_symbols_traded": len(symbols_traded),
+        "top1_symbol": top1_symbol,
+        "top1_symbol_share_pct": top1_share,
+        "top5_symbols_share_pct": top5_share,
         "net_return_usdt": round(net_u, 4),
         "net_return_pct": round(100.0 * net_u / profile.capital_usdt, 2),
         "expectancy_r": round((sum(closed_r) / n_tr) if n_tr else 0.0, 4),
@@ -750,15 +783,21 @@ def simulate_batch5_portfolio(
         "liquidations": liquidations,
         "fees_usdt": round(total_fees, 4),
         "slippage_usdt": round(total_slip, 4),
+        "real_funding_usdt": round(total_real_funding, 4),
+        "real_funding_events_applied": real_funding_events_applied,
         "rej_max_positions": rej_counts.get("MAX_POSITIONS_REACHED", 0),
         "rej_below_min_qty": rej_counts.get("BELOW_MIN_QTY", 0),
         "rej_below_min_notional": rej_counts.get("BELOW_MIN_NOTIONAL", 0),
         "rej_stop_beyond_liq": rej_counts.get("STOP_BEYOND_LIQUIDATION", 0),
+        "rej_max_total_risk": rej_counts.get("MAX_TOTAL_RISK_REACHED", 0),
         "stress_001_net_usdt": round(sum(closed_st01), 4),
         "stress_001_pf": _pf(closed_st01),
         "stress_003_net_usdt": round(sum(closed_st03), 4),
         "stress_003_pf": _pf(closed_st03),
     }
+    if include_trade_pnls:
+        result["closed_pnls"] = closed_pnls
+    return result
 
 
 def run_batch5_aggregate_and_portfolio(
