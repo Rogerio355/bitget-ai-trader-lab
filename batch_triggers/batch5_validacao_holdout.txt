@@ -1,0 +1,8 @@
+trigger=lote_5_validacao_holdout
+start=2026-06-25
+end=2026-12-25
+highlights=C43_SHORT_2R|30m,S22_SHORT_ATR2R|30m,S59_LONG_ATR2R|30m,C34_LONG_2R|30m
+modes=maker_taker,maker_maker
+tie_breaker=volume_24h
+filter=4H_EMA200_CAUSAL
+run=1
