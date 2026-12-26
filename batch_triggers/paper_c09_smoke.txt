@@ -1,0 +1,1 @@
+paper_c09_smoke: initial real-API read-only smoke test for C09_SHORT_2R | 2H dynamic universe scanner (3 profiles, SHA-256 state, lookback_1h=96h)

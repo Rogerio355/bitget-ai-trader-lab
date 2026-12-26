@@ -1,0 +1,1 @@
+paper_s43_smoke: initial real-API read-only smoke test for S43_SHORT_ATR2R | 2H dynamic universe scanner (3 profiles, SHA-256 state, lookback_1h=600h EMA200 warmup)

@@ -43,6 +43,7 @@ from bitget_lab.research.batch4_universe_probe import (
     _classify_exclusion,
     _safe_float,
 )
+from bitget_lab.research.batch6_new_templates import BATCH6_STRATEGIES
 from bitget_lab.risk import (
     ContractSpec,
     CostModelConfig,
@@ -55,6 +56,25 @@ TWO_HOURS_MS = 2 * 3_600_000
 ONE_HOUR_MS = 3_600_000
 FOUR_HOURS_MS = 4 * 3_600_000
 C43_ARM: FixedStrategyArm = next(a for a in BATCH4_FIXED_STRATEGIES if a.arm_id == "C43_SHORT_2R")
+PAPER_2H_ARMS_BY_ID: dict[str, FixedStrategyArm] = {
+    a.arm_id: a
+    for a in (*BATCH4_FIXED_STRATEGIES, *BATCH6_STRATEGIES)
+    if a.arm_id in ("C43_SHORT_2R", "C09_SHORT_2R", "S43_SHORT_ATR2R")
+}
+
+
+def resolve_paper_arm(arm_id: str) -> FixedStrategyArm:
+    """Resolve um braço SHORT homologado para execução em paper trading 2H read-only."""
+    if arm_id not in PAPER_2H_ARMS_BY_ID:
+        raise ValueError(
+            f"Unsupported paper 2H arm_id={arm_id!r}. Allowed: {sorted(PAPER_2H_ARMS_BY_ID)}"
+        )
+    arm = PAPER_2H_ARMS_BY_ID[arm_id]
+    if arm.side_mode != "SHORT":
+        raise ValueError(
+            f"Paper 2H scanner currently supports SHORT arms only, got {arm.side_mode}"
+        )
+    return arm
 
 
 def build_paper_observation_profiles() -> tuple[AccountProfile, ...]:
@@ -104,13 +124,14 @@ def build_paper_observation_profiles() -> tuple[AccountProfile, ...]:
 
 @dataclass(frozen=True)
 class PaperC43ScannerSettings:
-    """Configurações do scanner multi-ativo C43_SHORT_2R | 2H em paper trading."""
+    """Configurações do scanner multi-ativo 2H (padrão C43_SHORT_2R) em paper trading."""
 
     state_dir: Path = Path("state/paper_c43_short_2h")
     reports_dir: Path = Path("reports/paper_c43_short_2h")
+    arm_id: str = "C43_SHORT_2R"
     min_volume_24h_usdt: float = 1_000_000.0
     max_effective_min_notional_usdt: float = 5.0
-    lookback_1h_hours: int = 96  # 48 candles 2H fechados (ATR14 + C43 + vol 24h)
+    lookback_1h_hours: int = 96  # 48 candles 2H fechados (ATR14 + C43/C09 + vol 24h)
     lookback_4h_days: int = 45  # ~270 candles 4H fechados (EMA200 4H causal)
     request_interval_seconds: float = 0.08
     max_symbols_override: int | None = None
@@ -152,7 +173,9 @@ def _initial_profile_state(profile: AccountProfile) -> dict[str, Any]:
 
 
 def load_or_init_scanner_state(
-    state_dir: Path, profiles: Sequence[AccountProfile]
+    state_dir: Path,
+    profiles: Sequence[AccountProfile],
+    strategy_id: str = "C43_SHORT_2R",
 ) -> dict[str, Any]:
     """Carrega estado determinístico do scanner verificando integridade SHA-256."""
     state_file = state_dir / "scanner_state.json"
@@ -160,7 +183,7 @@ def load_or_init_scanner_state(
     if not state_file.exists():
         state: dict[str, Any] = {
             "schema_version": 1,
-            "strategy": "C43_SHORT_2R",
+            "strategy": strategy_id,
             "timeframe": "2H",
             "macro_filter": "4H_EMA200_CAUSAL",
             "tie_breaker": "volume_24h",
@@ -175,6 +198,11 @@ def load_or_init_scanner_state(
     state = json.loads(state_file.read_text(encoding="utf-8"))
     if state.get("live_trading_enabled") is not False:
         raise ValueError("State integrity error: live_trading_enabled must be False.")
+    existing_strategy = state.get("strategy")
+    if existing_strategy is not None and existing_strategy != strategy_id:
+        raise ValueError(
+            f"State strategy mismatch: recorded={existing_strategy!r} != expected={strategy_id!r}"
+        )
     expected = _canonical_sha256(state)
     recorded = state.get("state_sha256", "")
     if recorded != expected:
@@ -336,9 +364,10 @@ def _write_dashboard_markdown(
     state: dict[str, Any],
     latest_signals: Sequence[dict[str, Any]],
     profiles: Sequence[AccountProfile],
+    strategy_id: str = "C43_SHORT_2R",
 ) -> None:
     lines: list[str] = [
-        "# Paper Trading Scanner — `C43_SHORT_2R | 2H` (Read-Only)",
+        f"# Paper Trading Scanner — `{strategy_id} | 2H` (Read-Only)",
         "",
         f"- **Última atualização (UTC):** `{_iso(now_ms)}`",
         f"- **Último candle 2H fechado avaliado (UTC):** `{_iso(last_closed_2h_close_ms)}`",
@@ -348,7 +377,7 @@ def _write_dashboard_markdown(
             "(somente leitura, zero ordens reais)"
         ),
         (
-            "- **Estratégia congelada:** `C43_SHORT_2R | 2H` + "
+            f"- **Estratégia congelada:** `{strategy_id} | 2H` + "
             "`4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`"
         ),
         (
@@ -398,7 +427,7 @@ def _write_dashboard_markdown(
         lines.append("- Nenhuma posição aberta neste fechamento 2H.")
 
     lines.extend(
-        ["", "## Sinais `C43_SHORT_2R` Detectados Neste Candle 2H (Top 10 por `volume_24h`)", ""]
+        ["", f"## Sinais `{strategy_id}` Detectados Neste Candle 2H (Top 10 por `volume_24h`)", ""]
     )
     if latest_signals:
         lines.append(
@@ -413,7 +442,7 @@ def _write_dashboard_markdown(
             )
     else:
         lines.append(
-            "- Nenhum sinal `C43_SHORT_2R` (com `4H_EMA200_CAUSAL`) neste candle 2H fechado."
+            f"- Nenhum sinal `{strategy_id}` (com `4H_EMA200_CAUSAL`) neste candle 2H fechado."
         )
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -431,13 +460,15 @@ def run_paper_c43_scanner_cycle(
     if LIVE_TRADING_ENABLED:
         raise RuntimeError("LIVE_TRADING_ENABLED must remain False (paper trading read-only).")
 
+    arm = resolve_paper_arm(settings.arm_id)
+    min_2h_bars = 201 if arm.strategy_id == "S43" else 16
     now_ms = now_utc_ms or int(datetime.now(tz=UTC).timestamp() * 1000)
     last_closed_2h_close_ms = (now_ms // TWO_HOURS_MS) * TWO_HOURS_MS
     profiles = build_paper_observation_profiles()
     costs = cost_model or CostModelConfig()
     slip_bps = costs.slippage_bps + 0.5 * costs.spread_bps
 
-    state = load_or_init_scanner_state(settings.state_dir, profiles)
+    state = load_or_init_scanner_state(settings.state_dir, profiles, strategy_id=arm.arm_id)
     api = client or BitgetPublicClient(request_interval_seconds=settings.request_interval_seconds)
 
     contracts_map, tickers_by_sym, funnel = discover_eligible_universe(api, settings)
@@ -507,8 +538,10 @@ def run_paper_c43_scanner_cycle(
         latest_2h_bar_by_sym[sym] = last_bar
         if last_bar.close_timestamp_ms != last_closed_2h_close_ms:
             continue
+        if len(bars_2h) < min_2h_bars:
+            continue
 
-        entries, _ = _generate_filtered_signals(C43_ARM, bars_2h, closed_4h_mkt)
+        entries, _ = _generate_filtered_signals(arm, bars_2h, closed_4h_mkt)
         last_idx = len(bars_2h) - 1
         matching = [e for e in entries if e.signal_bar_index == last_idx]
         if not matching:
@@ -688,7 +721,7 @@ def run_paper_c43_scanner_cycle(
 
             ps["open_positions"] = still_open
 
-            # 2. Avalia novos sinais C43_SHORT_2R ordenados por `volume_24h` causal
+            # 2. Avalia novos sinais SHORT ordenados por `volume_24h` causal
             open_syms = {str(op["symbol"]) for op in ps["open_positions"]}
             for cand in triggered_candidates:
                 sym = str(cand["symbol"])
@@ -711,14 +744,14 @@ def run_paper_c43_scanner_cycle(
                         side="SHORT",
                         entry_price=entry_px,
                         tick_size=contract.tick_size,
-                        stop_config=C43_ARM.stop_config,
+                        stop_config=arm.stop_config,
                         atr_value=float(cand["atr14"]),
                     )
                     target_px = compute_r_target_price(
                         side="SHORT",
                         entry_price=entry_px,
                         initial_stop_price=stop_px,
-                        r_multiple=C43_ARM.target_r_multiple,
+                        r_multiple=arm.target_r_multiple,
                         tick_size=contract.tick_size,
                     )
                 except ValueError:
@@ -822,7 +855,7 @@ def run_paper_c43_scanner_cycle(
         "last_closed_2h_close_utc": _iso(last_closed_2h_close_ms),
         "already_processed_bar": already_processed,
         "live_trading_enabled": LIVE_TRADING_ENABLED,
-        "strategy": "C43_SHORT_2R",
+        "strategy": arm.arm_id,
         "timeframe": "2H",
         "macro_filter": "4H_EMA200_CAUSAL",
         "tie_breaker": "volume_24h",
@@ -856,5 +889,10 @@ def run_paper_c43_scanner_cycle(
         state=state,
         latest_signals=triggered_candidates,
         profiles=profiles,
+        strategy_id=arm.arm_id,
     )
     return latest_status
+
+
+Paper2HScannerSettings = PaperC43ScannerSettings
+run_paper_2h_scanner_cycle = run_paper_c43_scanner_cycle
