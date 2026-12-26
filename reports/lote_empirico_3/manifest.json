@@ -1,0 +1,61 @@
+{
+  "accounting_ok": true,
+  "accounting_totals": {
+    "discarded": 3840,
+    "executed": 10500,
+    "failed": 0,
+    "planned": 14340
+  },
+  "data_source": "bitget_public_v2_real_altcoins_batch3",
+  "git_commit_sha": "f37198effb18da68cd94846983ffbd525984be27",
+  "holdout_2026_unlocked": false,
+  "live_trading_enabled": false,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "min_trades_calibration": 50,
+  "mtf_pairs": [
+    [
+      "15m",
+      "1H"
+    ],
+    [
+      "1H",
+      "4H"
+    ]
+  ],
+  "parameters_hash": "066d632c2a80903a",
+  "phase_a_candidates_executed": 10500,
+  "phase_a_eligible": 1278,
+  "phase_a_insufficient_evidence": 1706,
+  "phase_b_top_n": 15,
+  "stop_models_compared": [
+    "ATR_1.5x_TP_1.5R",
+    "ATR_1.5x_TP_2.0R",
+    "ATR_2.0x_TP_1.5R",
+    "ATR_2.0x_TP_2.0R",
+    "ATR_2.5x_TP_2.0R",
+    "STRUCTURAL_TP_1.5R",
+    "STRUCTURAL_TP_2.0R"
+  ],
+  "symbols": [
+    "STRKUSDT",
+    "ONDOUSDT",
+    "NEARUSDT",
+    "ENAUSDT",
+    "WLDUSDT",
+    "CATIUSDT",
+    "SUPERUSDT",
+    "TAOUSDT",
+    "PEPEUSDT",
+    "SUIUSDT"
+  ],
+  "timeframes": [
+    "15m",
+    "30m",
+    "1H",
+    "2H"
+  ],
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2025-01-01T00:00:00Z"
+  }
+}
