@@ -1,0 +1,25 @@
+{
+  "deep_probed_top_k": 30,
+  "eligible_12m_to_24m_count": 9,
+  "eligible_24m_plus_count": 15,
+  "excluded_recent_listings_lt_12m_in_top_k": 6,
+  "git_commit_sha": "95e8628737a093f9ca7364eaf25d2382f93b9b5f",
+  "liquid_mid_small_pool_count": 35,
+  "live_trading_enabled": false,
+  "probe_timestamp_utc": "2026-12-26T03:37:57Z",
+  "selected_count": 10,
+  "selected_symbols": [
+    "STRKUSDT",
+    "ONDOUSDT",
+    "NEARUSDT",
+    "ENAUSDT",
+    "WLDUSDT",
+    "CATIUSDT",
+    "SUPERUSDT",
+    "TAOUSDT",
+    "PEPEUSDT",
+    "SUIUSDT"
+  ],
+  "survivorship_bias_note": "Apenas contratos atualmente ativos na Bitget foram consultados; ativos deslistados em 2025-2026 n\u00e3o aparecem na listagem p\u00fablica atual (survivorship bias estrutural). Entre os top 30 vol\u00e1teis l\u00edquidos, 6 tinham menos de 12 meses de hist\u00f3rico e foram exclu\u00eddos da sele\u00e7\u00e3o principal.",
+  "total_active_usdt_contracts": 927
+}
