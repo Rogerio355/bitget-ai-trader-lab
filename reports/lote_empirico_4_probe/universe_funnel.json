@@ -1,0 +1,61 @@
+{
+  "dropped_effective_min_notional_gt_5": 6,
+  "dropped_history_lt_12m": 27,
+  "dropped_inactive_or_delisting": 0,
+  "dropped_no_ticker": 0,
+  "dropped_step2_by_reason": {
+    "SCALED_DUPLICATE_OF_BASE": 1,
+    "STABLECOIN_FX_COMMODITY_OR_STOCK": 22
+  },
+  "dropped_volume_24h_lt_1M": 809,
+  "git_commit_sha": "ce92dd806305c4997e54fbcc57ca1e2b6ecef51e",
+  "liquidity_tiers_breakdown": {
+    "vol_ge_10M": {
+      "eligible_12m": 13,
+      "eligible_18m": 11
+    },
+    "vol_ge_1M": {
+      "eligible_12m": 62,
+      "eligible_18m": 50
+    },
+    "vol_ge_2M": {
+      "eligible_12m": 40,
+      "eligible_18m": 31
+    },
+    "vol_ge_5M": {
+      "eligible_12m": 24,
+      "eligible_18m": 20
+    }
+  },
+  "live_trading_enabled": false,
+  "probe_timestamp_utc": "2026-12-26T11:16:06Z",
+  "sample_top20_18m_by_volume": [
+    "BTCUSDT",
+    "XRPUSDT",
+    "CATIUSDT",
+    "SKYAIUSDT",
+    "MOVEUSDT",
+    "HYPEUSDT",
+    "NEARUSDT",
+    "HOMEUSDT",
+    "PEPEUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "INITUSDT",
+    "STRKUSDT",
+    "WLDUSDT",
+    "SUIUSDT",
+    "ONDOUSDT",
+    "TAOUSDT",
+    "MEUSDT",
+    "BNBUSDT",
+    "ADAUSDT"
+  ],
+  "step_0_total_contracts_api": 927,
+  "step_1_active_contracts": 927,
+  "step_2_clean_crypto_perpetuals": 904,
+  "step_3_volume_24h_ge_1M": 95,
+  "step_4_operable_min_notional_le_5": 89,
+  "step_5_eligible_ge_12m": 62,
+  "step_5_eligible_ge_18m": 50
+}
