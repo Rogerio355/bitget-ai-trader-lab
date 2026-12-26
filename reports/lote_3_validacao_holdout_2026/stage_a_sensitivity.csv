@@ -1,0 +1,13 @@
+candidate_id,profile_id,center_net_pct,neighbors_count,positive_neighbors_ratio,neighbor_mean_expectancy_r,stability_ratio,is_isolated_peak,diagnosis
+SUPERUSDT|2H|C21|SHORT|4H_EMA200,reference_20_5x,750.6528,7,1.0,0.3419,0.9779,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.98)."
+SUPERUSDT|2H|C21|SHORT|4H_EMA200,research_unconstrained,279.3051,7,1.0,0.3691,0.9569,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.96)."
+ENAUSDT|2H|C43|SHORT|4H_EMA200,reference_20_5x,559.4655,7,1.0,0.3311,0.9196,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.92)."
+ENAUSDT|2H|C43|SHORT|4H_EMA200,research_unconstrained,184.6653,7,1.0,0.3423,0.9244,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.92)."
+STRKUSDT|2H|S36|LONG_AND_SHORT|4H_EMA200|STRUCTURAL_2.0R,reference_20_5x,105.4944,8,1.0,0.6761,0.9477,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.95)."
+STRKUSDT|2H|S36|LONG_AND_SHORT|4H_EMA200|STRUCTURAL_2.0R,research_unconstrained,44.5964,8,1.0,0.672,0.9418,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.94)."
+WLDUSDT|2H|S04|SHORT|4H_EMA200|STRUCTURAL_2.0R,reference_20_5x,82.3577,8,1.0,0.2835,0.935,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.94)."
+WLDUSDT|2H|S04|SHORT|4H_EMA200|STRUCTURAL_2.0R,research_unconstrained,38.2076,8,1.0,0.2971,0.9541,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.95)."
+STRKUSDT|1H|C43|SHORT|4H_EMA200,reference_20_5x,840.8675,7,1.0,0.2616,1.0567,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=1.06)."
+STRKUSDT|1H|C43|SHORT|4H_EMA200,research_unconstrained,261.3221,7,1.0,0.2685,1.035,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=1.03)."
+SUIUSDT|15m|C34|LONG|4H_EMA200,reference_20_5x,63.487,7,1.0,0.3937,0.7325,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.73)."
+SUIUSDT|15m|C34|LONG|4H_EMA200,research_unconstrained,31.7208,7,1.0,0.375,0.7249,False,"Stable parameter plateau (positive_neighbors=1.00, stability_ratio=0.72)."
