@@ -45,11 +45,16 @@ from bitget_lab.metrics import (
     RankingCriteriaConfig,
     compute_parameters_hash,
     compute_performance_metrics,
+    compute_side_breakdown,
     rank_candidates,
     resolve_git_commit_sha,
     split_dataset_chronologically,
 )
 from bitget_lab.research.first_batch import MTF_IDS, SIDE_MODES, SINGLE_TF_IDS, quality_to_dict
+from bitget_lab.research.robustness_batch1 import (
+    _adverse_funding_stress_on_positions,
+    _synthetic_8h_funding,
+)
 from bitget_lab.risk import ContractSpec, ExitManagementConfig, StopModelConfig
 from bitget_lab.strategies import generate_strategy_signals
 
@@ -476,9 +481,11 @@ def run_empirical_batch_2(
         results = [_run_macro_filtered_task(t) for t in tasks]
 
     totals = Counter()
+    accounting_rows: list[dict[str, Any]] = []
     cand_inputs: list[RankingCandidateInput] = []
     cand_meta: dict[str, dict[str, Any]] = {}
     for res in results:
+        accounting_rows.append({"run_id": res["run_id"], **res["counts"]})
         totals.update(res["counts"])
         for r in res["rows"]:
             if r["status"] != "executed":
@@ -497,6 +504,7 @@ def run_empirical_batch_2(
             )
             cand_meta[cid] = r
 
+    _write_csv(out / "phase_a_accounting.csv", accounting_rows)
     criteria = RankingCriteriaConfig(min_trades=settings.min_trades_calibration)
     ranked = rank_candidates(cand_inputs, criteria)
     _write_csv(out / "phase_a_ranking.csv", [e.model_dump(mode="json") for e in ranked])
@@ -504,8 +512,9 @@ def run_empirical_batch_2(
     eligible = [e for e in ranked if e.eligible]
     top = eligible[: settings.top_n]
 
-    # Fase B: Top 10 elegível em reference_baseline (~US$ 20)
+    # Fase B: Top 10 elegível em reference_baseline (~US$ 20) + estresse funding + LONG/SHORT
     phase_b: list[dict[str, Any]] = []
+    side_rows: list[dict[str, Any]] = []
     for e in top:
         r = cand_meta[e.candidate_id]
         sym, tf, htf = r["symbol"], r["timeframe"], r["htf_timeframe"] or None
@@ -531,9 +540,10 @@ def run_empirical_batch_2(
         entries = apply_macro_regime_filter(
             entries, bars, macro_4h, ema_period=settings.macro_regime_ema_period
         )
-        sim = SimulatedExecutionEngine(
+        engine_b = SimulatedExecutionEngine(
             contract=contracts[sym], profile=prof_b, config=ExecutionConfig()
-        ).run(bars, entry_signals=entries, exit_signals=exits, funding_events=fe)
+        )
+        sim = engine_b.run(bars, entry_signals=entries, exit_signals=exits, funding_events=fe)
         sf = None if r["side_mode"] == "LONG_AND_SHORT" else r["side_mode"]
         m = compute_performance_metrics(
             sim,
@@ -548,30 +558,137 @@ def run_empirical_batch_2(
             if o.state == OrderState.CANCELLED_RISK
         )
         liq = sum(1 for p in sim.positions if p.state == PositionState.CLOSED_LIQUIDATION)
+
+        # Estresse conservador de funding (0.01%/8h e 0.03%/8h contra a posição)
+        stress: dict[str, dict[str, Any]] = {}
+        for rate, tag in ((0.0001, "001"), (0.0003, "003")):
+            if r["side_mode"] in ("LONG", "SHORT"):
+                signed = +rate if r["side_mode"] == "LONG" else -rate
+                fe_st = _synthetic_8h_funding(
+                    bars[0].timestamp_ms, bars[-1].close_timestamp_ms, signed
+                )
+                sim_st = engine_b.run(
+                    bars, entry_signals=entries, exit_signals=exits, funding_events=fe_st
+                )
+                m_st = compute_performance_metrics(
+                    sim_st,
+                    timeframe=tf,
+                    bars_count=len(bars),
+                    side_filter=sf,
+                    min_trades_threshold=settings.min_trades_calibration,
+                )
+                stress[tag] = {
+                    "cost": round(-m_st.total_funding_pnl_usdt, 4),
+                    "net_usdt": round(m_st.net_return_usdt, 4),
+                    "net_pct": round(m_st.net_return_pct, 4),
+                    "pf": round(m_st.profit_factor, 4) if m_st.profit_factor is not None else None,
+                    "survives": m_st.net_return_usdt > 0.0
+                    and (m_st.profit_factor is None or m_st.profit_factor > 1.0),
+                }
+            else:
+                st = _adverse_funding_stress_on_positions(
+                    sim=sim,
+                    bars=bars,
+                    adverse_rate_per_8h=rate,
+                    initial_capital=prof_b.capital_usdt,
+                )
+                stress[tag] = {
+                    "cost": round(st["adverse_funding_cost_usdt"], 4),
+                    "net_usdt": round(st["stressed_net_return_usdt"], 4),
+                    "net_pct": round(st["stressed_net_return_pct"], 4),
+                    "pf": st["stressed_profit_factor"],
+                    "survives": st["survives_positive_net"],
+                }
+
+        # Separação explícita LONG vs SHORT para candidatos bidirecionais
+        if r["side_mode"] == "LONG_AND_SHORT":
+            bd = compute_side_breakdown(
+                sim,
+                timeframe=tf,
+                bars_count=len(bars),
+                min_trades_threshold=settings.min_trades_calibration,
+            )
+            for scope_name, m_s in (
+                ("COMBINED", bd.combined),
+                ("LONG", bd.long_only),
+                ("SHORT", bd.short_only),
+            ):
+                side_rows.append(
+                    {
+                        "candidate_id": e.candidate_id,
+                        "profile_id": prof_b.id,
+                        "scope": scope_name,
+                        "trades_total": m_s.trades_total,
+                        "net_return_usdt": round(m_s.net_return_usdt, 4),
+                        "net_return_pct": round(m_s.net_return_pct, 4),
+                        "profit_factor": (
+                            round(m_s.profit_factor, 4) if m_s.profit_factor is not None else None
+                        ),
+                        "expectancy_r": round(m_s.expectancy_r, 4),
+                        "win_rate_pct": round(m_s.win_rate_pct, 2),
+                        "max_drawdown_pct": round(m_s.max_drawdown_pct, 4),
+                        "insufficient_evidence": m_s.insufficient_evidence,
+                    }
+                )
+
+        if m.trades_total == 0:
+            verdict = "REJEITADO_SEM_TRADES_EXECUTAVEIS"
+        elif liq > 0:
+            verdict = "COM_LIQUIDACAO"
+        elif m.insufficient_evidence:
+            verdict = "EXECUTAVEL_EVIDENCIA_INSUFICIENTE"
+        else:
+            verdict = "EXECUTAVEL"
+
         phase_b.append(
             {
                 "candidate_id": e.candidate_id,
                 "phase_a_rank": e.rank,
+                "phase_a_trades": e.trades_total,
+                "phase_a_net_pct": round(e.net_return_pct, 2),
+                "phase_a_pf": round(e.profit_factor, 4) if e.profit_factor is not None else None,
+                "b_orders_total": len(sim.orders),
                 "b_trades_total": m.trades_total,
                 "b_net_return_usdt": round(m.net_return_usdt, 4),
                 "b_net_return_pct": round(m.net_return_pct, 4),
+                "b_gross_return_usdt": round(m.gross_return_usdt, 4),
+                "b_fees_usdt": round(m.total_fees_usdt, 4),
+                "b_slippage_usdt": round(m.total_slippage_spread_usdt, 4),
                 "b_profit_factor": (
                     round(m.profit_factor, 4) if m.profit_factor is not None else None
                 ),
+                "b_expectancy_usdt": round(m.expectancy_usdt, 4),
+                "b_expectancy_r": round(m.expectancy_r, 4),
+                "b_win_rate_pct": round(m.win_rate_pct, 2),
                 "b_max_drawdown_pct": round(m.max_drawdown_pct, 4),
                 "b_insufficient_evidence": m.insufficient_evidence,
                 "b_rejected_below_min_qty": rej.get("BELOW_MIN_QTY", 0),
+                "b_rejected_below_min_notional": rej.get("BELOW_MIN_NOTIONAL", 0),
                 "b_rejected_stop_beyond_liq": rej.get("STOP_BEYOND_LIQUIDATION", 0),
+                "b_rejected_max_positions": rej.get("MAX_POSITIONS_REACHED", 0),
                 "b_liquidation_events": liq,
+                "stress_001_cost_usdt": stress["001"]["cost"],
+                "stress_001_net_usdt": stress["001"]["net_usdt"],
+                "stress_001_pf": stress["001"]["pf"],
+                "stress_003_cost_usdt": stress["003"]["cost"],
+                "stress_003_net_usdt": stress["003"]["net_usdt"],
+                "stress_003_pf": stress["003"]["pf"],
+                "survives_funding_stress": stress["001"]["survives"] and stress["003"]["survives"],
+                "verdict": verdict,
             }
         )
     _write_csv(out / "phase_b_reference_baseline.csv", phase_b)
+    _write_json(out / "phase_b_reference_baseline.json", phase_b)
+    _write_csv(out / "phase_b_side_breakdown.csv", side_rows)
 
     manifest = {
         "git_commit_sha": resolve_git_commit_sha(),
         "live_trading_enabled": LIVE_TRADING_ENABLED,
         "data_source": DATA_SOURCE,
         "window_utc": {"start": _iso(settings.start_ms), "end_exclusive": _iso(settings.end_ms)},
+        "symbols": list(settings.symbols),
+        "timeframes": list(settings.timeframes),
+        "mtf_pairs": [list(p) for p in settings.mtf_pairs],
         "macro_regime_filter": f"4H_EMA{settings.macro_regime_ema_period}_CAUSAL",
         "min_trades_calibration": settings.min_trades_calibration,
         "archived_lote_1_not_recalibrated": list(ARCHIVED_LOTE_1_IDS),
@@ -579,11 +696,14 @@ def run_empirical_batch_2(
         "accounting_totals": dict(totals),
         "accounting_ok": totals["planned"]
         == totals["executed"] + totals["failed"] + totals["discarded"],
+        "phase_a_candidates_executed": len(cand_inputs),
         "phase_a_eligible": len(eligible),
+        "phase_a_insufficient_evidence": sum(1 for e in ranked if e.insufficient_evidence),
         "parameters_hash": compute_parameters_hash(
             {
                 "start": settings.start_ms,
                 "end": settings.end_ms,
+                "timeframes": list(settings.timeframes),
                 "macro_ema": settings.macro_regime_ema_period,
                 "min_trades": settings.min_trades_calibration,
             }

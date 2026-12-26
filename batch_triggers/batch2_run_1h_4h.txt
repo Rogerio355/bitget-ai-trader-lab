@@ -1,0 +1,1 @@
+run 1: Lote 2 Opcao 2 (1H+4H, 2024-01-01..2026-12-25, 4H_EMA200_CAUSAL, min_trades=60)

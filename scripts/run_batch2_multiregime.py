@@ -25,16 +25,22 @@ def main() -> None:
     ap.add_argument("--mode", choices=("probe_only", "full_batch"), default="probe_only")
     ap.add_argument("--start", default="2024-01-01", help="UTC date, inclusive (YYYY-MM-DD)")
     ap.add_argument("--end", default="2026-12-25", help="UTC date, exclusive (YYYY-MM-DD)")
+    ap.add_argument("--timeframes", default="1H,4H", help="Comma-separated TFs (ex: 1H,4H)")
     ap.add_argument("--min-trades", type=int, default=60)
     ap.add_argument("--output-dir", default="reports/lote_empirico_2")
     ap.add_argument("--cache-dir", default="data_cache")
     ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     args = ap.parse_args()
 
+    tfs = tuple(x.strip() for x in args.timeframes.split(",") if x.strip())
+    all_mtf = (("15m", "1H"), ("1H", "4H"))
+    mtf_pairs = tuple(p for p in all_mtf if p[0] in tfs and p[1] in tfs)
+
     if args.mode == "probe_only":
         summary = probe_bitget_api_retention(
             start_ms=_ms(args.start),
             end_ms=_ms(args.end),
+            timeframes=tfs,
             output_dir=args.output_dir,
         )
         print("BATCH2_PROBE_SUMMARY:", summary)
@@ -43,6 +49,8 @@ def main() -> None:
             Batch2Settings(
                 start_ms=_ms(args.start),
                 end_ms=_ms(args.end),
+                timeframes=tfs,
+                mtf_pairs=mtf_pairs,
                 min_trades_calibration=args.min_trades,
                 output_dir=args.output_dir,
                 cache_dir=args.cache_dir,

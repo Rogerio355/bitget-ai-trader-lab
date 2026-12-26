@@ -1,19 +1,22 @@
-name: Empirical Batch 2 Multi-Regime (Manual Dispatch / Probe Only)
+name: Empirical Batch 2 Multi-Regime (Manual Dispatch / Approved Run)
 
 # Somente dados públicos de leitura (zero API keys). LIVE_TRADING_ENABLED permanece False.
-# O modo padrão é `probe_only` (~20s). O run longo (`full_batch`) SÓ é disparado manualmente
-# via workflow_dispatch após aprovação explícita do usuário.
+# Novo holdout de 2026 permanece 100% SELADO (`untouched=True`, `unlock_count=0`).
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe_only (~20s, verifica retenção da API) ou full_batch (run longo)"
+        description: "probe_only (~20s, verifica retenção) ou full_batch (execução Lote 2)"
         required: true
-        default: "probe_only"
+        default: "full_batch"
         type: choice
         options:
           - probe_only
           - full_batch
+      timeframes:
+        description: "Timeframes separados por vírgula (ex.: 1H,4H ou 15m,1H,4H)"
+        required: true
+        default: "1H,4H"
       start:
         description: "Início UTC inclusivo (YYYY-MM-DD)"
         required: true
@@ -30,14 +33,14 @@ on:
     branches:
       - feat/lote-empirico-2-multiregime
     paths:
-      - batch_triggers/batch2_probe.txt
+      - batch_triggers/batch2_run_1h_4h.txt
 
 permissions:
   contents: write
 
 jobs:
   batch2:
-    name: Lote 2 (${{ inputs.mode || 'probe_only' }})
+    name: Lote 2 (${{ inputs.mode || 'full_batch' }} | ${{ inputs.timeframes || '1H,4H' }})
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -53,9 +56,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
 
-      - name: Run Lote 2 (probe_only or full_batch)
+      - name: Run Lote 2 (1H+4H multi-regime, holdout 2026 sealed)
         env:
-          MODE: ${{ inputs.mode || 'probe_only' }}
+          MODE: ${{ inputs.mode || 'full_batch' }}
+          TIMEFRAMES: ${{ inputs.timeframes || '1H,4H' }}
           START: ${{ inputs.start || '2024-01-01' }}
           END: ${{ inputs.end || '2026-12-25' }}
           MIN_TRADES: ${{ inputs.min_trades || '60' }}
@@ -66,14 +70,14 @@ jobs:
             OUT_DIR="reports/lote_empirico_2"
           fi
           python scripts/run_batch2_multiregime.py --mode "$MODE" --start "$START" --end "$END" \
-            --min-trades "$MIN_TRADES" --output-dir "$OUT_DIR" --cache-dir data_cache \
-            2>&1 | tee batch2.log
+            --timeframes "$TIMEFRAMES" --min-trades "$MIN_TRADES" \
+            --output-dir "$OUT_DIR" --cache-dir data_cache 2>&1 | tee batch2.log
 
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lote-2-${{ inputs.mode || 'probe_only' }}-${{ github.run_id }}
+          name: lote-2-${{ inputs.mode || 'full_batch' }}-${{ github.run_id }}
           path: |
             reports/lote_empirico_2_probe/
             reports/lote_empirico_2/
@@ -83,7 +87,7 @@ jobs:
       - name: Publish lightweight reports to results branch
         if: always()
         env:
-          MODE: ${{ inputs.mode || 'probe_only' }}
+          MODE: ${{ inputs.mode || 'full_batch' }}
           RUN_ID: ${{ github.run_id }}
         run: |
           mkdir -p /tmp/pub
