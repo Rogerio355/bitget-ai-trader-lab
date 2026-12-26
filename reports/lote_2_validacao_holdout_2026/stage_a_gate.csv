@@ -1,0 +1,6 @@
+candidate_id,passed_stage_a_gate,survives_funding_stress,not_isolated_peak,wf_positive_windows_ratio,mc_dd_p95_pct,gate_reasons
+BTCUSDT|4H|S59|LONG_AND_SHORT|4H_EMA200,True,True,True,1.0,12.9678,APPROVED
+BTCUSDT|4H|S22|LONG_AND_SHORT|4H_EMA200,True,True,True,0.6,20.3652,APPROVED
+BTCUSDT|4H|C47|SHORT|4H_EMA200,True,True,True,0.8,18.8648,APPROVED
+SOLUSDT|4H|C11|SHORT|4H_EMA200,False,True,True,0.2,26.3027,"FAIL_WALK_FORWARD_LT_50PCT,FAIL_MC_DD_P95_GT_25PCT"
+SOLUSDT|4H|C43|SHORT|4H_EMA200,False,True,True,0.8,35.0609,FAIL_MC_DD_P95_GT_25PCT

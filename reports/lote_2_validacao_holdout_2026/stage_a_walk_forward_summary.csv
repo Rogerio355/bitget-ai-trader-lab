@@ -1,0 +1,11 @@
+candidate_id,profile_id,windows_count,oos_total_trades,oos_combined_net_usdt,oos_combined_net_pct,oos_positive_windows_ratio,parameter_stability_ratio
+BTCUSDT|4H|S59|LONG_AND_SHORT|4H_EMA200,reference_baseline,5,30,7.2121,36.0604,1.0,0.6
+BTCUSDT|4H|S59|LONG_AND_SHORT|4H_EMA200,research_unconstrained,5,37,2212.4605,22.1246,1.0,0.6
+BTCUSDT|4H|S22|LONG_AND_SHORT|4H_EMA200,reference_baseline,5,38,1.4871,7.4354,0.6,0.8
+BTCUSDT|4H|S22|LONG_AND_SHORT|4H_EMA200,research_unconstrained,5,39,258.7534,2.5875,0.6,0.8
+BTCUSDT|4H|C47|SHORT|4H_EMA200,reference_baseline,5,38,6.2343,31.1715,0.8,0.4
+BTCUSDT|4H|C47|SHORT|4H_EMA200,research_unconstrained,5,41,1943.4211,19.4342,1.0,0.8
+SOLUSDT|4H|C11|SHORT|4H_EMA200,reference_baseline,5,31,1.8674,9.3368,0.2,0.6
+SOLUSDT|4H|C11|SHORT|4H_EMA200,research_unconstrained,5,61,2685.3739,26.8537,0.8,0.8
+SOLUSDT|4H|C43|SHORT|4H_EMA200,reference_baseline,5,71,5.172,25.86,0.8,0.4
+SOLUSDT|4H|C43|SHORT|4H_EMA200,research_unconstrained,5,96,3821.7945,38.2179,0.8,0.4
