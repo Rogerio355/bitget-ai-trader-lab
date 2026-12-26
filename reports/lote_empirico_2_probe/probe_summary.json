@@ -1,0 +1,131 @@
+{
+  "candle_retention": [
+    {
+      "chunks_market_plus_mark": 1046,
+      "expected_bars_full_window": 104544,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    {
+      "chunks_market_plus_mark": 262,
+      "expected_bars_full_window": 26136,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "BTCUSDT",
+      "timeframe": "1H"
+    },
+    {
+      "chunks_market_plus_mark": 66,
+      "expected_bars_full_window": 6534,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "BTCUSDT",
+      "timeframe": "4H"
+    },
+    {
+      "chunks_market_plus_mark": 1046,
+      "expected_bars_full_window": 104544,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "ETHUSDT",
+      "timeframe": "15m"
+    },
+    {
+      "chunks_market_plus_mark": 262,
+      "expected_bars_full_window": 26136,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "ETHUSDT",
+      "timeframe": "1H"
+    },
+    {
+      "chunks_market_plus_mark": 66,
+      "expected_bars_full_window": 6534,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "ETHUSDT",
+      "timeframe": "4H"
+    },
+    {
+      "chunks_market_plus_mark": 1046,
+      "expected_bars_full_window": 104544,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "SOLUSDT",
+      "timeframe": "15m"
+    },
+    {
+      "chunks_market_plus_mark": 262,
+      "expected_bars_full_window": 26136,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "SOLUSDT",
+      "timeframe": "1H"
+    },
+    {
+      "chunks_market_plus_mark": 66,
+      "expected_bars_full_window": 6534,
+      "mark_2024-01-01": 9,
+      "mkt_2024-01-01": 9,
+      "mkt_2024-07-01": 9,
+      "mkt_2025-01-01": 9,
+      "mkt_2026-01-01": 9,
+      "symbol": "SOLUSDT",
+      "timeframe": "4H"
+    }
+  ],
+  "estimated_fetch_minutes_at_0.35s_per_req": 24.0,
+  "funding_retention": [
+    {
+      "events_last_90d": 267,
+      "newest_utc": "2026-12-24T16:00:00Z",
+      "oldest_utc": "2026-09-27T00:00:00Z",
+      "symbol": "BTCUSDT"
+    },
+    {
+      "events_last_90d": 267,
+      "newest_utc": "2026-12-24T16:00:00Z",
+      "oldest_utc": "2026-09-27T00:00:00Z",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "events_last_90d": 267,
+      "newest_utc": "2026-12-24T16:00:00Z",
+      "oldest_utc": "2026-09-27T00:00:00Z",
+      "symbol": "SOLUSDT"
+    }
+  ],
+  "git_commit_sha": "2352fb717d2f44a6d8f98ca9bd81a19418168ea7",
+  "live_trading_enabled": false,
+  "target_window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "total_http_chunks_market_and_mark": 4122
+}
