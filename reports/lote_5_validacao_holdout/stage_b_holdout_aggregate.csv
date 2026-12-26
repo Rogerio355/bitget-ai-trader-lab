@@ -1,0 +1,13 @@
+arm_id,side_mode,timeframe,execution_mode,symbols_evaluated,symbols_with_trades,symbols_positive,pct_symbols_positive,pct_symbols_positive_st01,pct_symbols_positive_st03,total_trades,mean_net_return_pct,median_net_return_pct,aggregate_profit_factor,expectancy_r,win_rate_pct,total_net_usdt,total_fees_usdt,total_slippage_usdt,total_real_funding_usdt,symbols_with_real_funding,real_funding_events_loaded,stress_001_net_usdt,stress_003_net_usdt,maker_maker_pure_total_usdt,insufficient_evidence
+C43_SHORT_2R,SHORT,30m,taker_taker,12,12,9,75.0,75.0,66.67,932,9.25,3.97,1.182,0.1241,40.77,11097.77,5944.74,2972.37,-872.29,12,2385,11288.0,9923.9,,False
+C43_SHORT_2R,SHORT,30m,maker_taker,12,12,10,83.33,83.33,75.0,932,12.14,7.13,1.2474,0.1576,40.77,14571.8,3959.58,1483.5,-872.29,12,2385,14762.04,13397.93,,False
+C43_SHORT_2R,SHORT,30m,maker_maker,12,12,10,83.33,83.33,83.33,932,13.26,8.47,1.2701,0.1707,40.77,15913.94,3192.64,908.3,-872.29,12,2385,16104.17,14740.07,18033.3,False
+S22_SHORT_ATR2R,SHORT,30m,taker_taker,12,12,7,58.33,58.33,50.0,184,1.29,0.38,1.1395,0.0882,39.67,1552.89,1195.94,597.97,-242.51,12,2385,1673.36,1429.29,,False
+S22_SHORT_ATR2R,SHORT,30m,maker_taker,12,12,8,66.67,66.67,58.33,184,1.88,1.1,1.2107,0.1257,39.67,2251.57,796.69,298.54,-242.51,12,2385,2372.04,2127.97,,False
+S22_SHORT_ATR2R,SHORT,30m,maker_maker,12,12,8,66.67,75.0,66.67,184,2.08,1.34,1.2336,0.1389,39.67,2496.53,656.71,193.55,-242.51,12,2385,2617.0,2372.93,2948.15,False
+S59_LONG_ATR2R,LONG,30m,taker_taker,12,6,3,25.0,25.0,25.0,22,0.56,0.0,1.5719,0.3056,45.45,669.39,90.35,45.18,24.24,12,2385,640.72,631.85,,True
+S59_LONG_ATR2R,LONG,30m,maker_taker,12,6,3,25.0,25.0,25.0,22,0.6,0.0,1.6329,0.3293,45.45,721.84,60.38,22.7,24.24,12,2385,693.17,684.3,,True
+S59_LONG_ATR2R,LONG,30m,maker_maker,12,6,3,25.0,25.0,25.0,22,0.62,0.0,1.6538,0.3402,45.45,745.72,46.74,12.47,24.24,12,2385,717.04,708.18,774.81,True
+C34_LONG_2R,LONG,30m,taker_taker,12,6,3,25.0,25.0,25.0,17,0.25,0.0,1.3073,0.1857,41.18,305.31,50.88,25.44,2.86,12,2385,300.22,295.75,,True
+C34_LONG_2R,LONG,30m,maker_taker,12,6,3,25.0,25.0,25.0,17,0.28,0.0,1.3428,0.2031,41.18,334.87,33.99,12.77,2.86,12,2385,329.77,325.3,,True
+C34_LONG_2R,LONG,30m,maker_maker,12,6,3,25.0,25.0,25.0,17,0.29,0.0,1.3571,0.2114,41.18,348.9,25.97,6.76,2.86,12,2385,343.8,339.33,364.67,True

@@ -1,0 +1,13 @@
+scope,arm_id,timeframe,mt_trades,mm_trades,mt_net_return_pct,mm_net_return_pct,delta_mm_vs_mt_ret_pct,mt_pf,mm_pf,mt_exp_r,mm_exp_r,mt_wf_folds_positive,mm_wf_folds_positive,mt_mc_dd_p95_pct,mm_mc_dd_p95_pct,mt_is_isolated_spike,mm_is_isolated_spike
+aggregate_12,C43_SHORT_2R,30m,2601,2601,18.14,21.41,3.27,1.1434,1.1692,0.0754,0.0916,2/4,2/4,4.41,4.05,False,False
+reference_20_5x,C43_SHORT_2R,30m,435,435,44.71,66.4,21.69,1.0733,1.1011,0.064,0.0816,2/4,2/4,62.06,61.32,False,False
+reference_50_5x,C43_SHORT_2R,30m,440,440,38.28,58.65,20.37,1.0608,1.0869,0.0589,0.0762,2/4,2/4,64.96,63.24,False,False
+aggregate_12,S22_SHORT_ATR2R,30m,556,556,4.27,5.07,0.8,1.1604,1.1904,0.0949,0.1122,2/4,2/4,2.55,2.45,False,False
+reference_20_5x,S22_SHORT_ATR2R,30m,295,295,28.87,42.56,13.69,1.0723,1.1012,0.0659,0.0837,3/4,3/4,53.31,52.2,False,False
+reference_50_5x,S22_SHORT_ATR2R,30m,296,296,27.14,40.19,13.05,1.0682,1.0962,0.0624,0.0802,3/4,3/4,53.26,53.2,False,False
+aggregate_12,S59_LONG_ATR2R,30m,374,374,1.15,1.64,0.49,1.0626,1.0892,0.0408,0.0568,3/4,4/4,2.89,2.73,False,False
+reference_20_5x,S59_LONG_ATR2R,30m,237,237,22.95,31.29,8.34,1.0812,1.1068,0.0611,0.0791,2/4,3/4,43.86,43.77,False,False
+reference_50_5x,S59_LONG_ATR2R,30m,242,242,12.2,20.79,8.59,1.044,1.0718,0.0393,0.0567,3/4,3/4,46.12,44.83,False,False
+aggregate_12,C34_LONG_2R,30m,123,123,-0.61,-0.5,0.11,0.9076,0.9245,-0.0543,-0.0434,1/4,1/4,2.18,2.14,False,False
+reference_20_5x,C34_LONG_2R,30m,74,74,2.69,4.69,2.0,1.0272,1.047,0.0381,0.0507,3/4,3/4,31.89,31.52,False,False
+reference_50_5x,C34_LONG_2R,30m,74,74,2.82,4.61,1.79,1.028,1.0454,0.0381,0.0507,3/4,3/4,32.29,31.97,False,False
