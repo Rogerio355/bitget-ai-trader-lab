@@ -1,0 +1,75 @@
+{
+  "frozen_parameters_hash": "bc9c60fe2929262b",
+  "funding_real_audit": [
+    {
+      "first_real_funding_utc": "2026-09-27T12:00:00Z",
+      "last_real_funding_utc": "2026-12-24T20:00:00Z",
+      "real_funding_events": 531,
+      "symbol": "ENAUSDT"
+    },
+    {
+      "first_real_funding_utc": "2026-09-27T12:00:00Z",
+      "last_real_funding_utc": "2026-12-24T20:00:00Z",
+      "real_funding_events": 531,
+      "symbol": "STRKUSDT"
+    },
+    {
+      "first_real_funding_utc": "2026-09-27T16:00:00Z",
+      "last_real_funding_utc": "2026-12-24T16:00:00Z",
+      "real_funding_events": 265,
+      "symbol": "SUIUSDT"
+    },
+    {
+      "first_real_funding_utc": "2026-09-27T12:00:00Z",
+      "last_real_funding_utc": "2026-12-24T20:00:00Z",
+      "real_funding_events": 531,
+      "symbol": "SUPERUSDT"
+    },
+    {
+      "first_real_funding_utc": "2026-09-27T16:00:00Z",
+      "last_real_funding_utc": "2026-12-24T16:00:00Z",
+      "real_funding_events": 265,
+      "symbol": "WLDUSDT"
+    }
+  ],
+  "git_commit_sha": "fb64032e46c7a1fba127777ffd8aaab78519b569",
+  "live_trading_enabled": false,
+  "parameters_frozen": true,
+  "stage_a_approved_for_holdout": [
+    "STRKUSDT|2H|S36|LONG_AND_SHORT|4H_EMA200|STRUCTURAL_2.0R",
+    "WLDUSDT|2H|S04|SHORT|4H_EMA200|STRUCTURAL_2.0R",
+    "SUIUSDT|15m|C34|LONG|4H_EMA200"
+  ],
+  "stage_a_candidates_tested": [
+    "SUPERUSDT|2H|C21|SHORT|4H_EMA200",
+    "ENAUSDT|2H|C43|SHORT|4H_EMA200",
+    "STRKUSDT|2H|S36|LONG_AND_SHORT|4H_EMA200|STRUCTURAL_2.0R",
+    "WLDUSDT|2H|S04|SHORT|4H_EMA200|STRUCTURAL_2.0R",
+    "STRKUSDT|1H|C43|SHORT|4H_EMA200",
+    "SUIUSDT|15m|C34|LONG|4H_EMA200"
+  ],
+  "stage_b_holdout_unlock_audit": {
+    "STRKUSDT_2H": {
+      "holdout_bars": 1735,
+      "holdout_end_utc": "2026-12-24T22:00:00Z",
+      "holdout_start_utc": "2026-08-02T08:00:00Z",
+      "holdout_unlock_count": 1
+    },
+    "SUIUSDT_15m": {
+      "holdout_bars": 13882,
+      "holdout_end_utc": "2026-12-24T23:45:00Z",
+      "holdout_start_utc": "2026-08-02T09:15:00Z",
+      "holdout_unlock_count": 1
+    },
+    "WLDUSDT_2H": {
+      "holdout_bars": 1735,
+      "holdout_end_utc": "2026-12-24T22:00:00Z",
+      "holdout_start_utc": "2026-08-02T08:00:00Z",
+      "holdout_unlock_count": 1
+    }
+  },
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2025-01-01T00:00:00Z"
+  }
+}
