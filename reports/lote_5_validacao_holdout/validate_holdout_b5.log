@@ -1,0 +1,57 @@
+{
+  "data_source": "bitget_public_v2_real_top12_30m_batch5_val_holdout",
+  "git_commit_sha": "21f9758ed0d26be435db0efdf5f5aa0b4fa1b5db",
+  "live_trading_enabled": false,
+  "symbols_count": 12,
+  "symbols": [
+    "BTCUSDT",
+    "CATIUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "HOMEUSDT",
+    "HYPEUSDT",
+    "INITUSDT",
+    "MOVEUSDT",
+    "NEARUSDT",
+    "PEPEUSDT",
+    "SKYAIUSDT",
+    "XRPUSDT"
+  ],
+  "highlights": [
+    "C43_SHORT_2R|30m",
+    "S22_SHORT_ATR2R|30m",
+    "S59_LONG_ATR2R|30m",
+    "C34_LONG_2R|30m"
+  ],
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "tie_breaker": "volume_24h",
+  "primary_execution_mode": "maker_taker",
+  "stage_a_execution_modes": [
+    "maker_taker",
+    "maker_maker"
+  ],
+  "stage_b_execution_modes": [
+    "taker_taker",
+    "maker_taker",
+    "maker_maker"
+  ],
+  "window_utc": {
+    "start": "2026-06-25T00:00:00Z",
+    "end_exclusive": "2026-12-25T00:00:00Z"
+  },
+  "holdout_window_utc": {
+    "start": "2026-11-18T09:30:00Z",
+    "end": "2026-12-24T23:30:00Z"
+  },
+  "holdout_single_use_verified": true,
+  "holdout_series_unlocked": 12,
+  "holdout_mean_real_funding_coverage_pct": 100.0,
+  "mc_simulations": 1000,
+  "wf_folds": 4,
+  "neighbor_r_multiples": [
+    1.5,
+    2.0,
+    2.5
+  ],
+  "parameters_hash": "07d5eeaedbe509dd"
+}
