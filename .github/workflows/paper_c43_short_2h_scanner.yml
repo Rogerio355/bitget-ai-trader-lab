@@ -1,0 +1,114 @@
+name: Paper Trading Scanner — C43_SHORT_2R 2H (Read-Only)
+
+# Scanner multi-ativo em Paper Trading SOMENTE LEITURA (LIVE_TRADING_ENABLED = False).
+# Zero API keys; zero envio de ordens reais; apenas candles 1H/4H fechados + funding real Bitget.
+# Roda sob demanda (workflow_dispatch) e a cada candle 2H fechado em UTC (00:05, 02:05, ... UTC).
+# Estado SHA-256 e DASHBOARD.md persistidos na branch dedicada `paper-state/c43-short-2h`
+# para nunca poluir a branch `main` com commits automáticos.
+on:
+  workflow_dispatch:
+    inputs:
+      max_symbols:
+        description: "Opcional: limitar universo (vazio = universo dinâmico completo)"
+        required: false
+        default: ""
+      persist_state:
+        description: "Persistir estado/dashboard na branch paper-state/c43-short-2h"
+        required: true
+        type: boolean
+        default: true
+  schedule:
+    - cron: "5 */2 * * *"
+  push:
+    branches:
+      - feat/paper-trading-c43-short-2h-scanner
+    paths:
+      - batch_triggers/paper_c43_smoke.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-c43-short-2h-scanner
+  cancel-in-progress: false
+
+jobs:
+  paper-scanner-2h:
+    name: C43_SHORT_2R 2H Paper Scanner (3 Profiles, Read-Only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Restore previous SHA-256 state from paper-state/c43-short-2h (if exists)
+        run: |
+          if git ls-remote --exit-code --heads origin paper-state/c43-short-2h >/dev/null 2>&1; then
+            git fetch -q origin paper-state/c43-short-2h
+            git checkout FETCH_HEAD -- state/paper_c43_short_2h reports/paper_c43_short_2h 2>/dev/null || true
+            echo "Restored existing paper trading state."
+          else
+            echo "No prior state branch found; starting fresh virtual accounts."
+          fi
+
+      - name: Run C43_SHORT_2R 2H paper trading cycle (read-only)
+        env:
+          MAX_SYMBOLS: ${{ inputs.max_symbols || '' }}
+        run: |
+          set -o pipefail
+          EXTRA_ARGS=""
+          if [ -n "$MAX_SYMBOLS" ]; then
+            EXTRA_ARGS="--max-symbols $MAX_SYMBOLS"
+          fi
+          python scripts/run_paper_c43_scanner.py \
+            --state-dir state/paper_c43_short_2h \
+            --reports-dir reports/paper_c43_short_2h \
+            $EXTRA_ARGS 2>&1 | tee paper_c43_scanner.log
+
+      - name: Upload paper scanner snapshot & dashboard artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-c43-short-2h-${{ github.run_id }}
+          path: |
+            state/paper_c43_short_2h/
+            reports/paper_c43_short_2h/
+            paper_c43_scanner.log
+          retention-days: 14
+
+      - name: Persist state and DASHBOARD.md to branch paper-state/c43-short-2h
+        if: success() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.persist_state == true)
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/paper_pub
+          cp -r state/paper_c43_short_2h /tmp/paper_pub/state_dir
+          cp -r reports/paper_c43_short_2h /tmp/paper_pub/reports_dir
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin paper-state/c43-short-2h >/dev/null 2>&1; then
+            git fetch -q origin paper-state/c43-short-2h
+            git checkout -B paper-state/c43-short-2h FETCH_HEAD
+          else
+            git checkout --orphan paper-state/c43-short-2h
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          mkdir -p state/paper_c43_short_2h reports/paper_c43_short_2h
+          cp -r /tmp/paper_pub/state_dir/* state/paper_c43_short_2h/
+          cp -r /tmp/paper_pub/reports_dir/* reports/paper_c43_short_2h/
+          git add state/paper_c43_short_2h reports/paper_c43_short_2h
+          if ! git diff --cached --quiet; then
+            git commit -m "paper(c43-2h): cycle run ${RUN_ID} (read-only, SHA-256 verified)"
+            git push origin paper-state/c43-short-2h
+          else
+            echo "No state changes to push."
+          fi
