@@ -1,0 +1,1 @@
+batch6_validacao_holdout: 2025-07-01..2026-12-25 UTC | 50 coins | 4 finalists (S53 2H, C09 2H, S43 2H, S53 1H) | 4H_EMA200_CAUSAL | tie_breaker=volume_24h | Stage A (WF4+Sens R/ATR+MC1000) + Stage B (single-use holdout, real funding)
