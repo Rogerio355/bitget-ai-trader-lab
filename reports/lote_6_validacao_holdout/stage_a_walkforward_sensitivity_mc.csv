@@ -1,0 +1,13 @@
+scope,arm_id,timeframe,tie_breaker,trades_cal,cal_pct_symbols_positive,cal_net_return_pct,cal_pf,cal_expectancy_r,wf_folds_positive,wf_pct_positive,wf_mean_pf_or_ret,sens_1_5R_ret_pct,sens_2_0R_ret_pct,sens_2_5R_ret_pct,sens_atr_1_5_ret_pct,sens_atr_2_5_ret_pct,is_isolated_spike,mc_dd_p50_pct,mc_dd_p95_pct,mc_dd_p99_pct
+market_wide_50,S53_SHORT_ATR2R,2H,unconstrained,3639,52.0,5.47,1.1139,0.0747,2/4,50.0,1.0838,5.95,5.47,5.49,3.4,5.81,False,0.9,1.36,1.62
+reference_20_5x,S53_SHORT_ATR2R,2H,volume_24h,287,,95.81,1.1873,0.1508,3/4,75.0,10.52,-7.89,95.81,44.4,21.35,67.91,False,31.0,54.51,72.36
+reference_50_5x,S53_SHORT_ATR2R,2H,volume_24h,298,,56.98,1.1228,0.1066,4/4,100.0,9.19,-24.51,56.98,1.78,6.7,60.04,False,32.66,55.22,67.44
+market_wide_50,C09_SHORT_2R,2H,unconstrained,7093,60.0,12.36,1.1302,0.0825,3/4,75.0,1.1737,15.79,12.36,11.86,14.44,12.42,False,1.03,1.57,1.96
+reference_20_5x,C09_SHORT_2R,2H,volume_24h,384,,63.69,1.1042,0.1042,2/4,50.0,10.93,141.93,63.69,77.45,157.24,52.4,False,36.78,66.63,83.95
+reference_50_5x,C09_SHORT_2R,2H,volume_24h,375,,58.99,1.0987,0.093,2/4,50.0,12.95,136.42,58.99,72.57,132.03,36.24,False,37.54,63.07,78.53
+market_wide_50,S43_SHORT_ATR2R,2H,unconstrained,1376,52.0,1.22,1.0699,0.0437,2/4,50.0,1.032,0.02,1.22,2.3,0.76,1.39,False,0.78,1.16,1.47
+reference_20_5x,S43_SHORT_ATR2R,2H,volume_24h,279,,41.95,1.0927,0.0889,3/4,75.0,4.04,2.89,41.95,87.43,20.76,52.45,False,35.19,58.37,69.42
+reference_50_5x,S43_SHORT_ATR2R,2H,volume_24h,265,,13.45,1.0357,0.0452,2/4,50.0,1.16,5.13,13.45,67.36,8.91,37.87,False,36.62,58.57,66.87
+market_wide_50,S53_SHORT_ATR2R,1H,unconstrained,6425,60.0,9.9,1.1144,0.0764,2/4,50.0,1.0116,7.43,9.9,9.67,3.26,11.4,False,1.06,1.62,1.93
+reference_20_5x,S53_SHORT_ATR2R,1H,volume_24h,591,,114.82,1.0923,0.0898,3/4,75.0,8.98,164.03,114.82,-1.47,4.05,138.82,False,49.69,95.38,100.0
+reference_50_5x,S53_SHORT_ATR2R,1H,volume_24h,579,,101.85,1.0865,0.0881,2/4,50.0,7.48,164.87,101.85,18.94,-1.49,133.97,False,49.21,90.78,100.0
