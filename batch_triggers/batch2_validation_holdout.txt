@@ -1,0 +1,1 @@
+single-pass Lote 2: Stage A (calibration) + Gate + Stage B (Holdout 2026) + bankroll 20/50 x 5x/10x
