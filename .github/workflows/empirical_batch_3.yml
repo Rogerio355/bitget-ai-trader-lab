@@ -1,0 +1,150 @@
+name: Empirical Batch 3 Volatile Altcoins (Parallel Matrix, Read-Only)
+
+# 10 altcoins voláteis × 15m/30m/1H/2H (agregado de 1H fechado UTC) + 4H_EMA200_CAUSAL.
+# Somente endpoints públicos read-only (zero API keys). LIVE_TRADING_ENABLED = False.
+# Novo holdout final de 20% em 2026 permanece 100% SELADO (`untouched=True`, `unlock_count=0`).
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Início UTC inclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2025-01-01"
+      end:
+        description: "Fim UTC exclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-25"
+      min_trades:
+        description: "Mínimo de trades na calibração"
+        required: true
+        default: "50"
+  push:
+    branches:
+      - feat/lote-empirico-3-altcoins-volateis
+    paths:
+      - batch_triggers/batch3_option_a.txt
+
+permissions:
+  contents: write
+
+jobs:
+  phase-a-symbol:
+    name: Phase A (${{ matrix.symbol }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        symbol:
+          - STRKUSDT
+          - ONDOUSDT
+          - NEARUSDT
+          - ENAUSDT
+          - WLDUSDT
+          - CATIUSDT
+          - SUPERUSDT
+          - TAOUSDT
+          - PEPEUSDT
+          - SUIUSDT
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run Phase A for ${{ matrix.symbol }} (15m/30m/1H/2H, holdout sealed)
+        env:
+          START: ${{ inputs.start || '2025-01-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+          MIN_TRADES: ${{ inputs.min_trades || '50' }}
+        run: |
+          set -o pipefail
+          python scripts/run_batch3_altcoins.py --step phase_a_symbol \
+            --symbol "${{ matrix.symbol }}" --start "$START" --end "$END" \
+            --min-trades "$MIN_TRADES" --output-dir reports/lote_empirico_3 \
+            --cache-dir data_cache 2>&1 | tee "phase_a_${{ matrix.symbol }}.log"
+
+      - name: Upload symbol Phase A result and local cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch3-symbol-${{ matrix.symbol }}
+          path: |
+            reports/lote_empirico_3/per_symbol/${{ matrix.symbol }}/
+            data_cache/
+          retention-days: 7
+
+  phase-b-aggregate:
+    name: Aggregate Phase A + Phase B Stop Models (20/50 USDT 5x)
+    needs: phase-a-symbol
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download all 10 symbol artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch3-symbol-*
+          merge-multiple: true
+          path: .
+
+      - name: Run global ranking + Phase B controlled stop comparison
+        env:
+          START: ${{ inputs.start || '2025-01-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+          MIN_TRADES: ${{ inputs.min_trades || '50' }}
+        run: |
+          set -o pipefail
+          python scripts/run_batch3_altcoins.py --step aggregate_phase_b \
+            --start "$START" --end "$END" --min-trades "$MIN_TRADES" --top-n 15 \
+            --output-dir reports/lote_empirico_3 --cache-dir data_cache \
+            2>&1 | tee phase_b_aggregate.log
+
+      - name: Upload consolidated Lote 3 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-3-consolidated-reports-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_3/manifest.json
+            reports/lote_empirico_3/*.csv
+            reports/lote_empirico_3/*.json
+            phase_b_aggregate.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_3
+          cp reports/lote_empirico_3/*.csv /tmp/pub/lote_empirico_3/ 2>/dev/null || true
+          cp reports/lote_empirico_3/*.json /tmp/pub/lote_empirico_3/ 2>/dev/null || true
+          cp phase_b_aggregate.log /tmp/pub/lote_empirico_3/phase_b_aggregate.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-3-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_3
+          cp -r /tmp/pub/lote_empirico_3/* reports/lote_empirico_3/
+          git add reports/lote_empirico_3
+          git commit -m "results: lote empirico 3 run ${RUN_ID} (public data only)"
+          git push origin "results/lote-3-run-${RUN_ID}"

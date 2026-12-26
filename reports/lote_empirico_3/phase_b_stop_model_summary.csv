@@ -1,0 +1,15 @@
+stop_model,profile_id,candidates_count,candidates_with_ge_50_trades,candidates_surviving_funding,total_trades_executed,total_rej_below_min_qty,total_rej_below_min_notional,total_rej_stop_beyond_liq,total_liquidations,avg_net_return_pct,avg_max_drawdown_pct
+ATR_1.5x_TP_1.5R,reference_20_5x,15,15,15,6394,2,3,0,0,890.59,16.98
+ATR_1.5x_TP_1.5R,reference_50_5x,15,15,15,6395,2,0,0,0,892.12,17.04
+ATR_1.5x_TP_2.0R,reference_20_5x,15,14,15,6251,2,3,0,0,1103.95,18.84
+ATR_1.5x_TP_2.0R,reference_50_5x,15,14,15,6252,2,0,0,0,1106.31,18.88
+ATR_2.0x_TP_1.5R,reference_20_5x,15,15,15,6387,2,8,0,0,890.56,16.61
+ATR_2.0x_TP_1.5R,reference_50_5x,15,15,15,6393,2,0,0,0,892.59,16.67
+ATR_2.0x_TP_2.0R,reference_20_5x,15,14,15,6247,2,7,0,0,1103.03,19.32
+ATR_2.0x_TP_2.0R,reference_50_5x,15,14,15,6250,2,0,0,0,1105.04,19.36
+ATR_2.5x_TP_2.0R,reference_20_5x,15,12,15,6237,2,13,0,0,1101.37,19.8
+ATR_2.5x_TP_2.0R,reference_50_5x,15,14,15,6246,2,0,0,0,1104.25,19.79
+STRUCTURAL_TP_1.5R,reference_20_5x,15,15,15,6384,2,13,0,0,889.52,17.06
+STRUCTURAL_TP_1.5R,reference_50_5x,15,15,15,6395,2,0,0,0,891.53,17.07
+STRUCTURAL_TP_2.0R,reference_20_5x,15,14,15,6247,2,9,0,0,1106.47,18.98
+STRUCTURAL_TP_2.0R,reference_50_5x,15,14,15,6254,2,0,0,0,1109.23,19.01

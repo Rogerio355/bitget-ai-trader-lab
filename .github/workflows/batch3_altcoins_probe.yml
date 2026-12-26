@@ -1,0 +1,66 @@
+name: Batch 3 Altcoin Universe Probe (Fast Read-Only)
+
+# Sonda leve (~30-60s) para selecionar objetivamente 8-10 altcoins menores/médias e voláteis.
+# Zero API keys; LIVE_TRADING_ENABLED = False; NÃO dispara backtests longos.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/lote-empirico-3-altcoins-volateis
+    paths:
+      - batch_triggers/batch3_altcoins_probe.txt
+
+permissions:
+  contents: write
+
+jobs:
+  probe-altcoins:
+    name: Probe Bitget USDT-FUTURES volatile altcoins
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run read-only altcoin universe probe
+        run: |
+          set -o pipefail
+          python scripts/run_batch3_altcoins_probe.py \
+            --output-dir reports/lote_empirico_3_probe 2>&1 | tee probe3.log
+
+      - name: Upload probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-3-altcoins-probe-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_3_probe/
+            probe3.log
+          retention-days: 30
+
+      - name: Publish probe results to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_3_probe
+          cp -r reports/lote_empirico_3_probe/* /tmp/pub/lote_empirico_3_probe/ 2>/dev/null || true
+          cp probe3.log /tmp/pub/lote_empirico_3_probe/probe3.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-3-probe-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_3_probe
+          cp -r /tmp/pub/lote_empirico_3_probe/* reports/lote_empirico_3_probe/
+          git add reports/lote_empirico_3_probe
+          git commit -m "results: lote 3 altcoins probe run ${RUN_ID} (public data only)"
+          git push origin "results/lote-3-probe-run-${RUN_ID}"
