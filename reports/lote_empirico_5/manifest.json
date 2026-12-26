@@ -1,0 +1,45 @@
+{
+  "accounting_ok": true,
+  "accounting_totals": {
+    "discarded": 0,
+    "executed": 864,
+    "failed": 0,
+    "planned": 864
+  },
+  "data_source": "bitget_public_v2_real_top12_ltf_batch5",
+  "execution_modes": [
+    "taker_taker",
+    "maker_taker",
+    "maker_maker"
+  ],
+  "git_commit_sha": "46f004b1e16c6a94526365b7023eee5a8f6b46b4",
+  "holdout_final_unlocked": false,
+  "live_trading_enabled": false,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "parameters_hash": "f1f79351e105742f",
+  "symbols": [
+    "BTCUSDT",
+    "XRPUSDT",
+    "CATIUSDT",
+    "SKYAIUSDT",
+    "MOVEUSDT",
+    "HYPEUSDT",
+    "NEARUSDT",
+    "HOMEUSDT",
+    "PEPEUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "INITUSDT"
+  ],
+  "symbols_count": 12,
+  "tie_breaker": "volume_24h",
+  "timeframes": [
+    "5m",
+    "15m",
+    "30m"
+  ],
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2026-06-25T00:00:00Z"
+  }
+}
