@@ -1,0 +1,14 @@
+[
+  {
+    "first_real_funding_utc": "2026-09-27T08:00:00Z",
+    "last_real_funding_utc": "2026-12-24T16:00:00Z",
+    "real_funding_events": 266,
+    "symbol": "BTCUSDT"
+  },
+  {
+    "first_real_funding_utc": "2026-09-27T08:00:00Z",
+    "last_real_funding_utc": "2026-12-24T16:00:00Z",
+    "real_funding_events": 266,
+    "symbol": "SOLUSDT"
+  }
+]
