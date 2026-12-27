@@ -1,0 +1,56 @@
+[
+  {
+    "arm_a": "C43_SHORT_2R",
+    "arm_b": "C09_SHORT_2R",
+    "signals_a": 25898,
+    "signals_b": 9480,
+    "shared_bar_symbol": 737,
+    "jaccard_pct": 2.13,
+    "overlap_of_smaller_pct": 7.77
+  },
+  {
+    "arm_a": "C43_SHORT_2R",
+    "arm_b": "S43_SHORT_ATR2R",
+    "signals_a": 25898,
+    "signals_b": 1397,
+    "shared_bar_symbol": 2,
+    "jaccard_pct": 0.01,
+    "overlap_of_smaller_pct": 0.14
+  },
+  {
+    "arm_a": "C43_SHORT_2R",
+    "arm_b": "S60_SHORT_ATR2R",
+    "signals_a": 25898,
+    "signals_b": 2525,
+    "shared_bar_symbol": 289,
+    "jaccard_pct": 1.03,
+    "overlap_of_smaller_pct": 11.45
+  },
+  {
+    "arm_a": "C09_SHORT_2R",
+    "arm_b": "S43_SHORT_ATR2R",
+    "signals_a": 9480,
+    "signals_b": 1397,
+    "shared_bar_symbol": 642,
+    "jaccard_pct": 6.27,
+    "overlap_of_smaller_pct": 45.96
+  },
+  {
+    "arm_a": "C09_SHORT_2R",
+    "arm_b": "S60_SHORT_ATR2R",
+    "signals_a": 9480,
+    "signals_b": 2525,
+    "shared_bar_symbol": 306,
+    "jaccard_pct": 2.62,
+    "overlap_of_smaller_pct": 12.12
+  },
+  {
+    "arm_a": "S43_SHORT_ATR2R",
+    "arm_b": "S60_SHORT_ATR2R",
+    "signals_a": 1397,
+    "signals_b": 2525,
+    "shared_bar_symbol": 25,
+    "jaccard_pct": 0.64,
+    "overlap_of_smaller_pct": 1.79
+  }
+]
