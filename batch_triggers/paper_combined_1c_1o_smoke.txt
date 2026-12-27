@@ -1,0 +1,1 @@
+paper_combined_1c_1o_smoke: initial real-API read-only smoke test for COMBINED 1C+1O 2H scanner (C43>C09 + S43, 3 profiles, lookback_1h=600h, SHA-256 state)
