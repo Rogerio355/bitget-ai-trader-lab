@@ -1,0 +1,47 @@
+{
+  "accounting_ok": true,
+  "accounting_totals": {
+    "discarded": 0,
+    "executed": 600,
+    "failed": 0,
+    "planned": 600
+  },
+  "control_arms": [],
+  "data_source": "bitget_public_v2_real_50_universe_batch8_short_2h",
+  "fixed_strategies": [
+    "S60_SHORT_ATR2R",
+    "S40_SHORT_ATR2R",
+    "S48_SHORT_ATR2R",
+    "S52_SHORT_ATR2R",
+    "S54_SHORT_ATR2R",
+    "S67_SHORT_ATR2R",
+    "S41_SHORT_ATR2R",
+    "S26_SHORT_ATR2R",
+    "C37_SHORT_2R",
+    "C41_SHORT_2R",
+    "C11_SHORT_2R",
+    "C15_SHORT_2R"
+  ],
+  "git_commit_sha": "58bb2b0af3c696913662e551861a4ab808d0f187",
+  "holdout_all_untouched": true,
+  "holdout_final_unlocked": false,
+  "live_trading_enabled": false,
+  "long_arms_count": 0,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "parameters_hash": "1f8d25ab155f1e8b",
+  "short_arms_count": 12,
+  "split_ratios": {
+    "holdout": 0.2,
+    "train": 0.6,
+    "validation": 0.2
+  },
+  "symbols_count": 50,
+  "tie_breaker": "volume_24h",
+  "timeframes": [
+    "2H"
+  ],
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2025-07-01T00:00:00Z"
+  }
+}
