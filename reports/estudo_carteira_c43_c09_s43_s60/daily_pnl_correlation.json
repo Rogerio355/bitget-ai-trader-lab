@@ -1,0 +1,86 @@
+[
+  {
+    "profile_id": "reference_20_5x",
+    "arm_a": "S60",
+    "arm_b": "C43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4891
+  },
+  {
+    "profile_id": "reference_20_5x",
+    "arm_a": "S60",
+    "arm_b": "C09",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.5046
+  },
+  {
+    "profile_id": "reference_20_5x",
+    "arm_a": "S60",
+    "arm_b": "S43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4944
+  },
+  {
+    "profile_id": "reference_20_5x",
+    "arm_a": "C43",
+    "arm_b": "C09",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.5771
+  },
+  {
+    "profile_id": "reference_20_5x",
+    "arm_a": "C43",
+    "arm_b": "S43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4758
+  },
+  {
+    "profile_id": "reference_20_5x",
+    "arm_a": "C09",
+    "arm_b": "S43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4124
+  },
+  {
+    "profile_id": "reference_50_5x",
+    "arm_a": "S60",
+    "arm_b": "C43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4589
+  },
+  {
+    "profile_id": "reference_50_5x",
+    "arm_a": "S60",
+    "arm_b": "C09",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4799
+  },
+  {
+    "profile_id": "reference_50_5x",
+    "arm_a": "S60",
+    "arm_b": "S43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4733
+  },
+  {
+    "profile_id": "reference_50_5x",
+    "arm_a": "C43",
+    "arm_b": "C09",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.5507
+  },
+  {
+    "profile_id": "reference_50_5x",
+    "arm_a": "C43",
+    "arm_b": "S43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4501
+  },
+  {
+    "profile_id": "reference_50_5x",
+    "arm_a": "C09",
+    "arm_b": "S43",
+    "days_observed": 434,
+    "daily_pnl_pearson": 0.4047
+  }
+]

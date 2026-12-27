@@ -1,0 +1,13 @@
+profile_id,arm_a,arm_b,days_observed,daily_pnl_pearson
+reference_20_5x,S60,C43,434,0.4891
+reference_20_5x,S60,C09,434,0.5046
+reference_20_5x,S60,S43,434,0.4944
+reference_20_5x,C43,C09,434,0.5771
+reference_20_5x,C43,S43,434,0.4758
+reference_20_5x,C09,S43,434,0.4124
+reference_50_5x,S60,C43,434,0.4589
+reference_50_5x,S60,C09,434,0.4799
+reference_50_5x,S60,S43,434,0.4733
+reference_50_5x,C43,C09,434,0.5507
+reference_50_5x,C43,S43,434,0.4501
+reference_50_5x,C09,S43,434,0.4047
