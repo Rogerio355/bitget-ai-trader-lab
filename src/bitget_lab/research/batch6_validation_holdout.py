@@ -150,6 +150,8 @@ def run_batch6_validation_and_holdout(
     settings: Batch6ValHoldoutSettings,
     finalists: Sequence[tuple[FixedStrategyArm, str]] = BATCH6_FINALISTS,
     client: BitgetPublicClient | None = None,
+    data_source: str = DATA_SOURCE,
+    timeframes: tuple[str, ...] = ("1H", "2H"),
 ) -> dict[str, Any]:
     """Executa Etapa A (calibração 80%, holdout selado) e Etapa B (holdout 20% uso único)."""
     if LIVE_TRADING_ENABLED:
@@ -184,14 +186,14 @@ def run_batch6_validation_and_holdout(
             symbol=sym,
             start_ms=settings.start_ms,
             end_ms=settings.end_ms,
-            timeframes=("1H", "2H"),
+            timeframes=timeframes,
         )
         full_series[sym] = series_map
         macro_4h_map[sym] = series_map["4H"]
         funding_map[sym] = api.fetch_funding_history(
             symbol=sym, start_ms=f_start, end_ms=f_end, use_cache=True
         )
-        for tf in ("1H", "2H"):
+        for tf in timeframes:
             split = split_dataset_chronologically(series_map[tf], config=SPLIT_CONFIG_60_20_20)
             if not split.holdout_is_untouched or split.holdout_unlock_count != 0:
                 raise RuntimeError(f"Holdout already unlocked before Stage A for {sym} {tf}.")
@@ -202,9 +204,9 @@ def run_batch6_validation_and_holdout(
     # =========================================================================
     cal_assets_by_tf: dict[
         str, dict[str, tuple[ContractSpec, tuple[OHLCVBar, ...], tuple[OHLCVBar, ...]]]
-    ] = {"1H": {}, "2H": {}}
+    ] = {tf: {} for tf in timeframes}
     for sym in sorted(full_series):
-        for tf in ("1H", "2H"):
+        for tf in timeframes:
             cal_bars = splits_map[(sym, tf)].calibration_bars
             cut = cal_bars[-1].close_timestamp_ms
             macro_cal = tuple(b for b in macro_4h_map[sym] if b.close_timestamp_ms <= cut)
@@ -477,10 +479,10 @@ def run_batch6_validation_and_holdout(
     # ETAPA B — DESBLOQUEIO ÚNICO DO HOLDOUT FINAL (20%) COM FUNDING REAL BITGET
     # =========================================================================
     holdout_audit_rows: list[dict[str, Any]] = []
-    holdout_start_idx_by_tf: dict[str, dict[str, int]] = {"1H": {}, "2H": {}}
+    holdout_start_idx_by_tf: dict[str, dict[str, int]] = {tf: {} for tf in timeframes}
 
     for sym in sorted(full_series):
-        for tf in ("1H", "2H"):
+        for tf in timeframes:
             split = splits_map[(sym, tf)]
             if split.holdout_unlock_count != 0 or not split.holdout_is_untouched:
                 raise RuntimeError(f"Holdout seal broken prior to single-use unlock: {sym} {tf}")
@@ -588,7 +590,7 @@ def run_batch6_validation_and_holdout(
     )
 
     manifest = {
-        "data_source": DATA_SOURCE,
+        "data_source": data_source,
         "git_commit_sha": resolve_git_commit_sha(),
         "live_trading_enabled": LIVE_TRADING_ENABLED,
         "symbols_count": len(full_series),
