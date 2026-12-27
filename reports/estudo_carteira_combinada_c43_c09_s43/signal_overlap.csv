@@ -1,0 +1,4 @@
+arm_a,arm_b,signals_a,signals_b,exact_ts_sym_overlap,pct_a_covered_by_b,pct_b_covered_by_a,jaccard_ts_sym_pct,active_bars_a,active_bars_b,same_bar_overlap,jaccard_bar_pct
+C43_SHORT_2R,C09_SHORT_2R,25898,9480,737,2.85,7.77,2.13,3532,2186,1695,42.13
+C43_SHORT_2R,S43_SHORT_ATR2R,25898,1397,2,0.01,0.14,0.01,3532,602,356,9.42
+C09_SHORT_2R,S43_SHORT_ATR2R,9480,1397,642,6.77,45.96,6.27,2186,602,496,21.64

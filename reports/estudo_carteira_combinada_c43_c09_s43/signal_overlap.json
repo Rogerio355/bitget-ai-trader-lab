@@ -1,0 +1,44 @@
+[
+  {
+    "arm_a": "C43_SHORT_2R",
+    "arm_b": "C09_SHORT_2R",
+    "signals_a": 25898,
+    "signals_b": 9480,
+    "exact_ts_sym_overlap": 737,
+    "pct_a_covered_by_b": 2.85,
+    "pct_b_covered_by_a": 7.77,
+    "jaccard_ts_sym_pct": 2.13,
+    "active_bars_a": 3532,
+    "active_bars_b": 2186,
+    "same_bar_overlap": 1695,
+    "jaccard_bar_pct": 42.13
+  },
+  {
+    "arm_a": "C43_SHORT_2R",
+    "arm_b": "S43_SHORT_ATR2R",
+    "signals_a": 25898,
+    "signals_b": 1397,
+    "exact_ts_sym_overlap": 2,
+    "pct_a_covered_by_b": 0.01,
+    "pct_b_covered_by_a": 0.14,
+    "jaccard_ts_sym_pct": 0.01,
+    "active_bars_a": 3532,
+    "active_bars_b": 602,
+    "same_bar_overlap": 356,
+    "jaccard_bar_pct": 9.42
+  },
+  {
+    "arm_a": "C09_SHORT_2R",
+    "arm_b": "S43_SHORT_ATR2R",
+    "signals_a": 9480,
+    "signals_b": 1397,
+    "exact_ts_sym_overlap": 642,
+    "pct_a_covered_by_b": 6.77,
+    "pct_b_covered_by_a": 45.96,
+    "jaccard_ts_sym_pct": 6.27,
+    "active_bars_a": 2186,
+    "active_bars_b": 602,
+    "same_bar_overlap": 496,
+    "jaccard_bar_pct": 21.64
+  }
+]
