@@ -1,0 +1,137 @@
+name: Empirical Batch 7 LONG Templates 50 Coins + Portfolio Scanner (Read-Only)
+
+# 50 moedas elegíveis (18m+) × 12 braços LONG inéditos (Bloco A: S29, S20, S17, S28, S71, S45;
+# Bloco B: C40, C28, C30, C20, C22, C05) × 1H/2H (agregado de 1H fechado em UTC) + simulador de
+# carteira multi-ativo (volume_24h, máx. 2 posições).
+# Somente endpoints públicos read-only (zero API keys). LIVE_TRADING_ENABLED = False.
+# Split 60/20/20: holdout final (~2026-09-07 a 2026-12-25) permanece 100% SELADO.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Início UTC inclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2025-07-01"
+      end:
+        description: "Fim UTC exclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-25"
+  push:
+    branches:
+      - feat/lote-7-long-templates-50-moedas
+    paths:
+      - batch_triggers/batch7_12long_50coins.txt
+
+permissions:
+  contents: write
+
+jobs:
+  shard-eval:
+    name: Shard ${{ matrix.shard }} (10 coins × 12 LONG arms)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run shard ${{ matrix.shard }} (1H/2H, holdout sealed)
+        env:
+          START: ${{ inputs.start || '2025-07-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+        run: |
+          set -o pipefail
+          python scripts/run_batch7_long_templates.py --step shard \
+            --shard-index "${{ matrix.shard }}" --num-shards 5 \
+            --start "$START" --end "$END" \
+            --output-dir reports/lote_empirico_7 --cache-dir data_cache \
+            2>&1 | tee "shard_${{ matrix.shard }}.log"
+
+      - name: Upload shard results and local cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch7-shard-${{ matrix.shard }}
+          path: |
+            reports/lote_empirico_7/shards/shard_${{ matrix.shard }}/
+            data_cache/
+          retention-days: 7
+
+  aggregate-and-portfolio:
+    name: Aggregate 50 Coins + Multi-Asset Portfolio Scanner (volume_24h, 20/50 USDT 5x)
+    needs: shard-eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download all 5 shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch7-shard-*
+          merge-multiple: true
+          path: .
+
+      - name: Run market-wide aggregation and multi-asset portfolio simulation
+        env:
+          START: ${{ inputs.start || '2025-07-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+        run: |
+          set -o pipefail
+          python scripts/run_batch7_long_templates.py --step aggregate --num-shards 5 \
+            --start "$START" --end "$END" \
+            --output-dir reports/lote_empirico_7 --cache-dir data_cache \
+            2>&1 | tee aggregate_portfolio.log
+
+      - name: Upload consolidated Lote 7 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-7-consolidated-reports-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_7/manifest.json
+            reports/lote_empirico_7/*.csv
+            reports/lote_empirico_7/*.json
+            aggregate_portfolio.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_7
+          cp reports/lote_empirico_7/*.csv /tmp/pub/lote_empirico_7/ 2>/dev/null || true
+          cp reports/lote_empirico_7/*.json /tmp/pub/lote_empirico_7/ 2>/dev/null || true
+          cp aggregate_portfolio.log /tmp/pub/lote_empirico_7/aggregate_portfolio.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-7-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_7
+          cp -r /tmp/pub/lote_empirico_7/* reports/lote_empirico_7/
+          git add reports/lote_empirico_7
+          git commit -m "results: lote empirico 7 run ${RUN_ID} (public data only)"
+          git push origin "results/lote-7-run-${RUN_ID}"

@@ -299,6 +299,8 @@ def run_batch6_aggregate_and_portfolio(
     settings: Batch6Settings,
     strategies: Sequence[FixedStrategyArm] = BATCH6_STRATEGIES,
     client: BitgetPublicClient | None = None,
+    data_source: str = DATA_SOURCE,
+    control_arms: Sequence[str] = ("C43_LONG_2R",),
 ) -> dict[str, Any]:
     """Consolida os shards das 50 moedas e roda a simulação de carteira (volume_24h causal)."""
     if LIVE_TRADING_ENABLED:
@@ -487,7 +489,7 @@ def run_batch6_aggregate_and_portfolio(
     manifest = {
         "git_commit_sha": resolve_git_commit_sha(),
         "live_trading_enabled": LIVE_TRADING_ENABLED,
-        "data_source": DATA_SOURCE,
+        "data_source": data_source,
         "window_utc": {"start": _iso(settings.start_ms), "end_exclusive": _iso(settings.end_ms)},
         "split_ratios": {"train": 0.60, "validation": 0.20, "holdout": 0.20},
         "symbols_count": len(settings.symbols),
@@ -496,7 +498,7 @@ def run_batch6_aggregate_and_portfolio(
         "fixed_strategies": [a.arm_id for a in strategies],
         "long_arms_count": sum(1 for a in strategies if a.side_mode == "LONG"),
         "short_arms_count": sum(1 for a in strategies if a.side_mode == "SHORT"),
-        "control_arms": ["C43_LONG_2R"],
+        "control_arms": list(control_arms),
         "macro_regime_filter": "4H_EMA200_CAUSAL",
         "holdout_final_unlocked": False,
         "holdout_all_untouched": all(bool(r["holdout_is_untouched"]) for r in all_splits),
