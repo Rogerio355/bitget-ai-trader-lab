@@ -1,0 +1,3 @@
+timeframe,side_mode,arms_count,positive_arms_pct_gt50,mean_pct_symbols_positive,mean_aggregate_pf,mean_expectancy_r,total_trades_across_arms,total_net_usdt_unc
+1H,LONG,12,0,40.0,0.9164,-0.0551,23232,-99930.09
+2H,LONG,12,3,44.0,0.9334,-0.0464,11729,-34487.78
