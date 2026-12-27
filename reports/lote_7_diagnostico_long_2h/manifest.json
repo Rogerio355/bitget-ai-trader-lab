@@ -1,0 +1,26 @@
+{
+  "arms": [
+    "C20_LONG_2R",
+    "S29_LONG_ATR2R",
+    "C40_LONG_2R"
+  ],
+  "calibration_window_utc": {
+    "end_approx": "2026-09-07T14:00:00Z",
+    "start": "2025-07-01T00:00:00Z"
+  },
+  "execution_modes_tested": [
+    "taker_taker",
+    "maker_taker"
+  ],
+  "holdout_final_unlocked": false,
+  "holdout_unlock_count": 0,
+  "live_trading_enabled": false,
+  "source_cache_run_id": 52090848995,
+  "symbols_count": 50,
+  "tie_breakers_tested": [
+    "volume_24h",
+    "low_atr_pct",
+    "high_atr_pct"
+  ],
+  "timeframe": "2H"
+}

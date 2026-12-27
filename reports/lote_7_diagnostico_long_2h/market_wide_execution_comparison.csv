@@ -1,0 +1,7 @@
+arm_id,execution_mode,symbols_with_trades,pct_symbols_positive,pct_symbols_positive_st01,pct_symbols_positive_st03,total_trades,mean_net_return_pct,aggregate_profit_factor,expectancy_r,total_net_usdt_unc,total_st01_usdt_unc,total_st03_usdt_unc
+S29_LONG_ATR2R,taker_taker,50,56.0,56.0,54.0,417,0.75,1.1472,0.0931,3749.33,3264.67,2295.35
+S29_LONG_ATR2R,maker_taker,50,56.0,56.0,54.0,417,0.87,1.1679,0.1077,4351.68,3856.36,2865.71
+C40_LONG_2R,taker_taker,48,47.9,47.9,45.8,245,0.02,1.0058,0.003,91.25,-183.8,-733.91
+C40_LONG_2R,maker_taker,48,47.9,47.9,47.9,245,0.15,1.0457,0.0286,728.43,436.54,-147.24
+C20_LONG_2R,taker_taker,50,16.0,12.0,12.0,3012,-6.08,0.8455,-0.1029,-30398.23,-33861.5,-40788.05
+C20_LONG_2R,maker_taker,50,24.0,22.0,14.0,3006,-5.14,0.8714,-0.0865,-25683.4,-29282.1,-36479.52
