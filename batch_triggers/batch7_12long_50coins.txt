@@ -1,0 +1,1 @@
+batch7_12long_50coins: 2025-07-01..2026-12-25 UTC | 50 coins | 1H+2H | 12 LONG templates (S29,S20,S17,S28,S71,S45,C40,C28,C30,C20,C22,C05) | 4H_EMA200_CAUSAL | tie_breaker=volume_24h | split=60/20/20 | holdout_sealed=True
