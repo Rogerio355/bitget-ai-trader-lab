@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 3,
-  "last_processed_2h_close_ms": 1798372800000,
+  "cycles_completed": 4,
+  "last_processed_2h_close_ms": 1798394400000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -60,7 +60,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "4405a908d904c17a9e2f96215d4fce3286229c64ba1da85def21d1ff5928a422",
+  "state_sha256": "155eda015fe2019e6a85d794514d0fad0ae84718fda900816b3b69ba305b1c6f",
   "strategy": "S43_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
