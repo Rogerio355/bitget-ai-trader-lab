@@ -1,0 +1,19 @@
+{
+  "arms": [
+    "C43_SHORT_2R",
+    "C09_SHORT_2R",
+    "S43_SHORT_ATR2R"
+  ],
+  "calibration_window_utc": {
+    "end_approx": "2026-09-07T14:00:00Z",
+    "start": "2025-07-01T00:00:00Z"
+  },
+  "holdout_final_unlocked": false,
+  "holdout_unlock_count": 0,
+  "live_trading_enabled": false,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "source_cache_run_id": 52090848995,
+  "symbols_count": 50,
+  "tie_breaker": "volume_24h",
+  "timeframe": "2H"
+}
