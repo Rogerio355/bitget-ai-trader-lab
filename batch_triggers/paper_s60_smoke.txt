@@ -1,0 +1,1 @@
+smoke: paper-s60-short-2h-read-only-bitget-public-api
