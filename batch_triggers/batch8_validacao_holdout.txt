@@ -1,0 +1,1 @@
+trigger: lote-8-validacao-e-holdout-single-use-4-finalists-2h
