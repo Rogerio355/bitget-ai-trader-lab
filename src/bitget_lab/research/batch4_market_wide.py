@@ -655,6 +655,9 @@ def simulate_multi_asset_portfolio(
                 continue
 
             entry_fee = abs(entry_px * sizing.qty) * contract.taker_fee_rate
+            if cash < sizing.required_margin_usdt + entry_fee:
+                rej_counts["INSUFFICIENT_FREE_MARGIN"] += 1
+                continue
             total_slip += abs(entry_px - raw_entry) * sizing.qty
             cash -= sizing.required_margin_usdt
             open_positions.append(
@@ -731,6 +734,13 @@ def simulate_multi_asset_portfolio(
         "rej_stop_beyond_liq": rej_counts.get("STOP_BEYOND_LIQUIDATION", 0),
         "rej_max_positions": rej_counts.get("MAX_POSITIONS_REACHED", 0),
         "rej_max_total_risk": rej_counts.get("MAX_TOTAL_RISK_REACHED", 0),
+        "rej_no_available_margin": (
+            rej_counts.get("NO_AVAILABLE_MARGIN", 0)
+            + rej_counts.get("INSUFFICIENT_FREE_MARGIN", 0)
+        ),
+        "rej_already_open_symbol": rej_counts.get("ALREADY_OPEN_SYMBOL", 0),
+        "max_simultaneous_positions_cfg": profile.max_simultaneous_positions,
+        "max_total_open_risk_pct_cfg": profile.max_total_open_risk_pct,
         "stress_001_net_usdt": round(sum(closed_st01_pnls), 4),
         "stress_001_pf": _pf(closed_st01_pnls),
         "stress_003_net_usdt": round(sum(closed_st03_pnls), 4),
