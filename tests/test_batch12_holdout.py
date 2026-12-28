@@ -2,15 +2,24 @@
 
 from __future__ import annotations
 
+import importlib.util
+import sys
+from pathlib import Path
+
 from bitget_lab.catalog import load_lab_config
 from bitget_lab.engine import EntrySignal, FundingEvent, OHLCVBar
 from bitget_lab.research.batch3_altcoins import _derive_batch3_profiles
 from bitget_lab.risk import ContractSpec, ExitManagementConfig, StopModelConfig
-from scripts.run_batch12_holdout import (
-    BATCH12_FINALISTS,
-    simulate_holdout_portfolio,
-    simulate_holdout_single_symbol,
-)
+
+_SCRIPT_PATH = Path(__file__).resolve().parent.parent / "scripts" / "run_batch12_holdout.py"
+_SPEC = importlib.util.spec_from_file_location("run_batch12_holdout", _SCRIPT_PATH)
+assert _SPEC is not None and _SPEC.loader is not None
+_MOD = importlib.util.module_from_spec(_SPEC)
+sys.modules[_SPEC.name] = _MOD
+_SPEC.loader.exec_module(_MOD)
+BATCH12_FINALISTS = _MOD.BATCH12_FINALISTS
+simulate_holdout_portfolio = _MOD.simulate_holdout_portfolio
+simulate_holdout_single_symbol = _MOD.simulate_holdout_single_symbol
 
 
 def _bars(closes: list[float], *, t0: int = 1_791_849_600_000) -> tuple[OHLCVBar, ...]:
