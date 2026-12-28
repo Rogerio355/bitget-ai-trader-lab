@@ -1,0 +1,6 @@
+arm_id,timeframe,symbols_evaluated,symbols_with_trades,symbols_positive,pct_symbols_positive,pct_symbols_positive_st01,pct_symbols_positive_st03,total_trades,mean_net_return_pct,median_net_return_pct,aggregate_profit_factor,expectancy_r,win_rate_pct,total_net_usdt,total_real_funding_usdt,symbols_with_real_funding,real_funding_events_loaded,stress_001_net_usdt,stress_003_net_usdt,insufficient_evidence
+S14_SHORT_ATR2R,2H,50,44,22,44.0,44.0,44.0,154,0.17,0.0,1.0879,0.0548,36.36,852.26,22.74,50,19576,656.47,264.88,False
+S32_SHORT_ATR2R,2H,50,50,37,74.0,74.0,74.0,1900,13.09,13.97,1.5923,0.3295,45.95,65440.44,616.82,50,19576,62576.8,56849.52,False
+C13_SHORT_2R,2H,50,50,45,90.0,90.0,88.0,3582,32.56,30.05,1.7449,0.4001,48.35,162784.19,1059.69,50,19576,157389.96,146601.5,False
+C39_SHORT_2R,2H,50,50,42,84.0,82.0,82.0,1893,11.36,9.1,1.512,0.2868,44.37,56819.75,451.63,50,19576,54368.59,49466.27,False
+C02_SHORT_2R,2H,50,50,40,80.0,78.0,78.0,948,7.67,7.33,1.7501,0.3953,48.21,38341.3,211.78,50,19576,36989.31,34285.32,False

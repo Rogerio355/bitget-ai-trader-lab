@@ -1,0 +1,40 @@
+{
+  "data_source": "bitget_public_v2_real_50_universe_batch9_10_val_holdout",
+  "finalists": [
+    "S14_SHORT_ATR2R|2H",
+    "S32_SHORT_ATR2R|2H",
+    "C13_SHORT_2R|2H",
+    "C39_SHORT_2R|2H",
+    "C02_SHORT_2R|2H"
+  ],
+  "git_commit_sha": "b7f03542440c1059d23cc4bc0e931bb7ff04fcdb",
+  "holdout_mean_real_funding_coverage_pct": 89.33,
+  "holdout_series_unlocked": 50,
+  "holdout_single_use_verified": true,
+  "live_trading_enabled": false,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "mc_simulations": 1000,
+  "neighbor_atr_multipliers": [
+    1.5,
+    2.0,
+    2.5
+  ],
+  "neighbor_r_multiples": [
+    1.5,
+    2.0,
+    2.5
+  ],
+  "parameters_hash": "ddc841aca9d2181a",
+  "split_ratios": {
+    "holdout": 0.2,
+    "train": 0.6,
+    "validation": 0.2
+  },
+  "symbols_count": 50,
+  "tie_breaker": "volume_24h",
+  "wf_folds": 4,
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2025-07-01T00:00:00Z"
+  }
+}
