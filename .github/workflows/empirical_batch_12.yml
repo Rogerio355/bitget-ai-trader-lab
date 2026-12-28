@@ -1,0 +1,137 @@
+name: Empirical Batch 12 LTF Full Catalog (122 Templates, 15m/30m + 5m Control, 20 Coins)
+
+# 20 moedas líquidas × 12 meses (2025-12-25..2026-12-25 UTC) × 122 templates × 2 lados (244 braços)
+# em 15m/30m + 12 braços de controle em 5m × 3 saídas (fixed_2_0r, fixed_3_5r, hybrid_p50_2_0r_be_trail)
+# × taker_taker vs maker_taker realista (stop-loss sempre taker).
+# 10 shards × 2 moedas + agregador/Fase 2 (carteira ref_50/ref_20 + WF/Sens/MC).
+# LIVE_TRADING_ENABLED = False. Zero API keys. Holdout final (~2026-10-13..2026-12-25) 100% SELADO.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Início UTC inclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2025-12-25"
+      end:
+        description: "Fim UTC exclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-25"
+  push:
+    branches:
+      - feat/lote-11-wf-mc-e-plano-lote-12
+    paths:
+      - batch_triggers/batch12_ltf_122_templates.txt
+
+permissions:
+  contents: write
+
+jobs:
+  shard-eval:
+    name: Shard ${{ matrix.shard }} (2 coins × 244 arms 15m/30m + 12 ctl 5m)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run Batch 12 Fase 1 shard ${{ matrix.shard }} (holdout sealed)
+        env:
+          START: ${{ inputs.start || '2025-12-25' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+        run: |
+          set -o pipefail
+          python -u scripts/run_batch12_ltf_scan.py --step shard \
+            --shard-index "${{ matrix.shard }}" --num-shards 10 \
+            --start "$START" --end "$END" \
+            --output-dir reports/lote_empirico_12 --cache-dir data_cache \
+            2>&1 | tee "batch12_shard_${{ matrix.shard }}.log"
+
+      - name: Upload shard results and cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch12-shard-${{ matrix.shard }}
+          path: |
+            reports/lote_empirico_12/shards/shard_${{ matrix.shard }}/
+            data_cache/
+          retention-days: 7
+
+  aggregate-and-phase2:
+    name: Aggregate Fase 1 + Fase 2 (Portfolio + WF/Sens/MC, holdout sealed)
+    needs: shard-eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download all 10 shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch12-shard-*
+          merge-multiple: true
+          path: .
+
+      - name: Run Fase 1 aggregation + Fase 2 (portfolio, WF, sensitivity, MC)
+        env:
+          START: ${{ inputs.start || '2025-12-25' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+        run: |
+          set -o pipefail
+          python -u scripts/run_batch12_ltf_scan.py --step aggregate --num-shards 10 \
+            --start "$START" --end "$END" \
+            --output-dir reports/lote_empirico_12 --cache-dir data_cache \
+            --top-finalists 12 \
+            2>&1 | tee batch12_aggregate_phase2.log
+
+      - name: Upload consolidated Batch 12 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-12-consolidated-reports-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_12/*.csv
+            reports/lote_empirico_12/*.json
+            batch12_aggregate_phase2.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_12
+          cp reports/lote_empirico_12/*.csv /tmp/pub/lote_empirico_12/ 2>/dev/null || true
+          cp reports/lote_empirico_12/*.json /tmp/pub/lote_empirico_12/ 2>/dev/null || true
+          cp batch12_aggregate_phase2.log /tmp/pub/lote_empirico_12/batch12_aggregate_phase2.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-12-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_12
+          cp -r /tmp/pub/lote_empirico_12/* reports/lote_empirico_12/
+          git add reports/lote_empirico_12
+          git commit -m "results: lote empirico 12 run ${RUN_ID} (public data only)"
+          git push origin "results/lote-12-run-${RUN_ID}"

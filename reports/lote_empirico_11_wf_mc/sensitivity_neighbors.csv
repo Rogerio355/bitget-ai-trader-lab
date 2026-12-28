@@ -1,0 +1,46 @@
+arm_id,neighbor_group,neighbor_id,label,profile_id,trades_closed,win_rate_pct,net_return_pct,profit_factor,expectancy_r,max_drawdown_pct,liquidations,stress_001_net_usdt,stress_003_net_usdt
+C09_SHORT,sens_r,sens_fixed_3_0r,Fixo 3.0R,reference_50_5x,379,29.29,40.25,1.0569,0.0904,37.8,0,12.3657,-3.1486
+C09_SHORT,sens_r,sens_fixed_3_5r,Fixo 3.5R,reference_50_5x,354,26.55,65.13,1.0814,0.1163,39.95,0,23.1163,4.2199
+C09_SHORT,sens_r,sens_fixed_4_0r,Fixo 4.0R,reference_50_5x,271,25.83,118.22,1.1933,0.2079,29.9,0,49.7159,30.9227
+C09_SHORT,sens_r,sens_fixed_4_5r,Fixo 4.5R,reference_50_5x,260,22.31,55.43,1.1049,0.141,34.59,0,19.4529,2.9266
+C09_SHORT,sens_hybrid,sens_hyb_p50_1_5r_t2_0,Híbrido 50% 1.5R + BE + Trail 2.0x,reference_50_5x,565,45.13,240.87,1.1702,0.1335,41.53,0,105.2054,74.7425
+C09_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t1_5,Híbrido 50% 2.0R + BE + Trail 1.5x,reference_50_5x,720,39.31,144.02,1.1118,0.0832,39.64,0,60.2535,36.7375
+C09_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_0,Híbrido 50% 2.0R + BE + Trail 2.0x,reference_50_5x,543,41.07,401.87,1.2288,0.1771,42.36,0,181.0483,141.2714
+C09_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_5,Híbrido 50% 2.0R + BE + Trail 2.5x,reference_50_5x,452,40.49,227.6,1.2009,0.1616,36.5,0,99.4526,70.7615
+C09_SHORT,sens_hybrid,sens_hyb_p50_2_5r_t2_0,Híbrido 50% 2.5R + BE + Trail 2.0x,reference_50_5x,544,37.5,329.52,1.1824,0.1655,46.03,0,144.5208,104.0439
+S32_SHORT,sens_r,sens_fixed_3_0r,Fixo 3.0R,reference_50_5x,184,32.07,94.87,1.2765,0.2292,39.48,0,40.5292,26.7196
+S32_SHORT,sens_r,sens_fixed_3_5r,Fixo 3.5R,reference_50_5x,130,27.69,42.47,1.1923,0.1973,37.14,0,15.6767,4.559
+S32_SHORT,sens_r,sens_fixed_4_0r,Fixo 4.0R,reference_50_5x,96,28.12,66.9,1.4037,0.3466,27.84,0,28.4879,18.5663
+S32_SHORT,sens_r,sens_fixed_4_5r,Fixo 4.5R,reference_50_5x,77,31.17,135.94,1.9683,0.6429,17.21,0,62.5346,51.6675
+S32_SHORT,sens_hybrid,sens_hyb_p50_1_5r_t2_0,Híbrido 50% 1.5R + BE + Trail 2.0x,reference_50_5x,459,38.56,25.58,1.0514,0.0423,34.37,0,6.9443,-4.7488
+S32_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t1_5,Híbrido 50% 2.0R + BE + Trail 1.5x,reference_50_5x,670,37.46,-22.54,0.9568,-0.0088,56.82,0,-16.1748,-25.9893
+S32_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_0,Híbrido 50% 2.0R + BE + Trail 2.0x,reference_50_5x,456,36.84,19.42,1.0359,0.0379,42.78,0,2.9498,-10.5699
+S32_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_5,Híbrido 50% 2.0R + BE + Trail 2.5x,reference_50_5x,348,37.93,85.99,1.1926,0.1163,32.68,0,36.5541,23.6768
+S32_SHORT,sens_hybrid,sens_hyb_p50_2_5r_t2_0,Híbrido 50% 2.5R + BE + Trail 2.0x,reference_50_5x,453,36.87,20.34,1.038,0.0411,44.66,0,3.2594,-10.5618
+S60_SHORT,sens_r,sens_fixed_3_0r,Fixo 3.0R,reference_50_5x,143,30.07,35.66,1.1698,0.1521,30.45,0,13.4086,4.5684
+S60_SHORT,sens_r,sens_fixed_3_5r,Fixo 3.5R,reference_50_5x,135,24.44,1.79,1.009,0.0562,31.78,0,-2.8298,-10.2816
+S60_SHORT,sens_r,sens_fixed_4_0r,Fixo 4.0R,reference_50_5x,86,22.09,0.89,1.0066,0.0598,30.52,0,-2.789,-9.2538
+S60_SHORT,sens_r,sens_fixed_4_5r,Fixo 4.5R,reference_50_5x,52,21.15,8.72,1.1204,0.1207,30.28,0,2.4725,-1.3058
+S60_SHORT,sens_hybrid,sens_hyb_p50_1_5r_t2_0,Híbrido 50% 1.5R + BE + Trail 2.0x,reference_50_5x,355,41.13,96.47,1.2459,0.1106,21.65,0,42.9082,32.254
+S60_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t1_5,Híbrido 50% 2.0R + BE + Trail 1.5x,reference_50_5x,489,38.65,13.8,1.0365,0.0226,30.58,0,3.0266,-4.7159
+S60_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_0,Híbrido 50% 2.0R + BE + Trail 2.0x,reference_50_5x,354,40.11,102.89,1.2619,0.1154,23.66,0,45.876,34.7388
+S60_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_5,Híbrido 50% 2.0R + BE + Trail 2.5x,reference_50_5x,306,37.58,46.43,1.1123,0.0779,30.86,0,17.6304,6.4639
+S60_SHORT,sens_hybrid,sens_hyb_p50_2_5r_t2_0,Híbrido 50% 2.5R + BE + Trail 2.0x,reference_50_5x,354,39.83,95.68,1.2446,0.1116,24.67,0,41.9805,30.2583
+C43_SHORT,sens_r,sens_fixed_3_0r,Fixo 3.0R,reference_50_5x,968,30.79,202.94,1.0607,0.0933,72.99,0,75.562,23.7504
+C43_SHORT,sens_r,sens_fixed_3_5r,Fixo 3.5R,reference_50_5x,861,28.34,352.62,1.1017,0.1317,67.63,0,145.4985,83.8729
+C43_SHORT,sens_r,sens_fixed_4_0r,Fixo 4.0R,reference_50_5x,817,24.72,122.73,1.0421,0.0955,68.7,0,35.164,-17.2355
+C43_SHORT,sens_r,sens_fixed_4_5r,Fixo 4.5R,reference_50_5x,733,22.24,72.43,1.0325,0.0865,65.96,0,13.7928,-31.0473
+C43_SHORT,sens_hybrid,sens_hyb_p50_1_5r_t2_0,Híbrido 50% 1.5R + BE + Trail 2.0x,reference_50_5x,780,45.0,83.6,1.0554,0.07,45.42,0,26.8529,-3.0442
+C43_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t1_5,Híbrido 50% 2.0R + BE + Trail 1.5x,reference_50_5x,874,39.7,213.19,1.0703,0.0957,56.93,0,79.366,24.9117
+C43_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_0,Híbrido 50% 2.0R + BE + Trail 2.0x,reference_50_5x,736,39.27,111.46,1.0623,0.0871,49.72,0,37.3021,0.4501
+C43_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_5,Híbrido 50% 2.0R + BE + Trail 2.5x,reference_50_5x,652,39.42,155.69,1.0873,0.1151,46.08,0,56.9916,15.2875
+C43_SHORT,sens_hybrid,sens_hyb_p50_2_5r_t2_0,Híbrido 50% 2.5R + BE + Trail 2.0x,reference_50_5x,722,33.52,48.81,1.0323,0.0679,56.68,0,8.6646,-22.8129
+S17_SHORT,sens_r,sens_fixed_3_0r,Fixo 3.0R,reference_50_5x,130,29.23,25.55,1.1331,0.1253,30.12,0,8.9174,1.207
+S17_SHORT,sens_r,sens_fixed_3_5r,Fixo 3.5R,reference_50_5x,76,30.26,47.38,1.3904,0.311,25.12,0,19.9567,12.4933
+S17_SHORT,sens_r,sens_fixed_4_0r,Fixo 4.0R,reference_50_5x,60,26.67,33.9,1.3453,0.2842,24.64,0,13.4268,6.385
+S17_SHORT,sens_r,sens_fixed_4_5r,Fixo 4.5R,reference_50_5x,53,24.53,24.56,1.2716,0.2896,33.22,0,8.4596,0.8227
+S17_SHORT,sens_hybrid,sens_hyb_p50_1_5r_t2_0,Híbrido 50% 1.5R + BE + Trail 2.0x,reference_50_5x,258,33.33,-44.46,0.7393,-0.1002,45.5,0,-24.0493,-27.6883
+S17_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t1_5,Híbrido 50% 2.0R + BE + Trail 1.5x,reference_50_5x,310,36.45,-14.97,0.9226,-0.0182,38.95,0,-9.4555,-13.3955
+S17_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_0,Híbrido 50% 2.0R + BE + Trail 2.0x,reference_50_5x,258,33.33,-44.71,0.7388,-0.1,46.45,0,-24.2676,-28.0889
+S17_SHORT,sens_hybrid,sens_hyb_p50_2_0r_t2_5,Híbrido 50% 2.0R + BE + Trail 2.5x,reference_50_5x,217,34.1,-16.6,0.9077,-0.0201,35.11,0,-10.7341,-15.6065
+S17_SHORT,sens_hybrid,sens_hyb_p50_2_5r_t2_0,Híbrido 50% 2.5R + BE + Trail 2.0x,reference_50_5x,258,33.33,-47.06,0.7213,-0.1098,48.05,0,-25.4969,-29.4338

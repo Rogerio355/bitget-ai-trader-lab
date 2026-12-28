@@ -509,6 +509,7 @@ def simulate_portfolio_exit_mode(
     tie_breaker: Literal["volume_24h", "alphabetical"] = "volume_24h",
     atr_by_sym: dict[str, list[float]] | None = None,
     prefix_qvol_by_sym: dict[str, list[float]] | None = None,
+    include_trade_pnls: bool = False,
 ) -> dict[str, Any]:
     """Simulador causal de carteira multi-ativo (2 slots) suportando os 5 modos de saída.
 
@@ -1084,4 +1085,7 @@ def simulate_portfolio_exit_mode(
             "rej_already_open_symbol": rej_counts.get("ALREADY_OPEN_SYMBOL", 0),
         }
     )
+    if include_trade_pnls:
+        summary["closed_pnls"] = [s.net_pnl_usdt for s in closed_samples]
+        summary["closed_r_multiples"] = [s.r_multiple for s in closed_samples]
     return summary

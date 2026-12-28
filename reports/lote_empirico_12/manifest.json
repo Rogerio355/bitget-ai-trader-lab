@@ -1,0 +1,79 @@
+{
+  "batch": "lote_empirico_12_ltf_122_templates",
+  "git_commit_sha": "06c04d5635fe2385557c8d0b89b1dacbddf26bb6",
+  "generated_at_utc": "2026-12-28T15:36:24Z",
+  "live_trading_enabled": false,
+  "all_holdouts_untouched": true,
+  "holdout_unlock_count": 0,
+  "symbols_count": 20,
+  "symbols": [
+    "BTCUSDT",
+    "XRPUSDT",
+    "CATIUSDT",
+    "SKYAIUSDT",
+    "MOVEUSDT",
+    "HYPEUSDT",
+    "NEARUSDT",
+    "HOMEUSDT",
+    "PEPEUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "INITUSDT",
+    "STRKUSDT",
+    "WLDUSDT",
+    "SUIUSDT",
+    "ONDOUSDT",
+    "TAOUSDT",
+    "MEUSDT",
+    "BNBUSDT",
+    "ADAUSDT"
+  ],
+  "window_start_utc": "2025-12-25T00:00:00Z",
+  "window_end_utc": "2026-12-25T00:00:00Z",
+  "calibration_start_utc": "2025-12-25T00:00:00Z",
+  "calibration_end_utc": "2026-10-12T23:55:00Z",
+  "holdout_start_utc": "2026-10-12T23:55:00Z",
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "tie_breaker": "volume_24h",
+  "exit_modes": [
+    "fixed_2_0r",
+    "fixed_3_5r",
+    "hybrid_p50_2_0r_be_trail"
+  ],
+  "control_5m_arms": [
+    "C09_LONG",
+    "C43_SHORT",
+    "S17_LONG",
+    "S32_SHORT",
+    "S43_LONG",
+    "S43_SHORT",
+    "S52_LONG",
+    "S53_SHORT",
+    "S59_LONG",
+    "S60_SHORT",
+    "S67_LONG",
+    "S67_SHORT"
+  ],
+  "accounting": {
+    "planned": 30000,
+    "executed": 30000,
+    "failed": 0,
+    "discarded": 0,
+    "accounted_ok": true
+  },
+  "caveats": [
+    "maker_taker_ohlcv: simula\u00e7\u00e3o OHLCV n\u00e3o modela posi\u00e7\u00e3o na fila do book, execu\u00e7\u00e3o parcial nem n\u00e3o-preenchimento (non-fill) de ordens limite maker.",
+    "regime_bias_2026: a janela final de 2026 apresenta vi\u00e9s estrutural vendedor (bearish), o que favorece estrat\u00e9gias SHORT e penaliza LONG; resultados agregados s\u00e3o sempre separados por lado e por sub-regime (A/B/C)."
+  ],
+  "counts": {
+    "data_quality_rows": 140,
+    "split_audit_rows": 60,
+    "phase1_summary_15m_30m_rows": 2928,
+    "phase1_control_5m_rows": 72,
+    "phase1_top_candidates_rows": 12,
+    "phase2_portfolio_summary_rows": 48,
+    "phase2_walk_forward_folds_rows": 192,
+    "phase2_sensitivity_rows": 48,
+    "phase2_subregimes_rows": 12
+  }
+}
