@@ -1,13 +1,13 @@
 # Paper Trading Scanner — `COMBINED_1C_1O_SHORT_2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2026-12-28T06:59:10Z`
-- **Último candle 2H fechado avaliado (UTC):** `2026-12-28T06:00:00Z`
-- **Ciclos concluídos:** `4`
+- **Última atualização (UTC):** `2026-12-28T19:16:05Z`
+- **Último candle 2H fechado avaliado (UTC):** `2026-12-28T18:00:00Z`
+- **Ciclos concluídos:** `5`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Regra de alocação:** máx. `2` posições globais — máx. `1` `CANDLES` (`C43_SHORT_2R` > `C09_SHORT_2R`) + máx. `1` `OSCILLATOR` (`S43_SHORT_ATR2R`)
 - **Filtro / Desempate:** `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h` (`prio_C43`)
-- **Universo dinâmico:** `120` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `dada4db3c273b625...`
+- **Universo dinâmico:** `148` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `487b2a41b09456fe...`
 
 ## Evolução das 3 Bancas Virtuais (1C + 1O = Máx. 2 Posições)
 
