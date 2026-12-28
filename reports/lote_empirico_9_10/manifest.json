@@ -1,0 +1,59 @@
+{
+  "accounting_ok": true,
+  "accounting_totals": {
+    "discarded": 0,
+    "executed": 1200,
+    "failed": 0,
+    "planned": 1200
+  },
+  "control_arms": [],
+  "data_source": "bitget_public_v2_real_50_universe_batch9_10_short_2h",
+  "fixed_strategies": [
+    "S39_SHORT_ATR2R",
+    "S14_SHORT_ATR2R",
+    "S23_SHORT_ATR2R",
+    "S32_SHORT_ATR2R",
+    "S34_SHORT_ATR2R",
+    "S68_SHORT_ATR2R",
+    "C35_SHORT_2R",
+    "C29_SHORT_2R",
+    "C17_SHORT_2R",
+    "C19_SHORT_2R",
+    "C02_SHORT_2R",
+    "C31_SHORT_2R",
+    "S61_SHORT_ATR2R",
+    "S58_SHORT_ATR2R",
+    "S70_SHORT_ATR2R",
+    "S42_SHORT_ATR2R",
+    "S13_SHORT_ATR2R",
+    "S31_SHORT_ATR2R",
+    "C25_SHORT_2R",
+    "C27_SHORT_2R",
+    "C39_SHORT_2R",
+    "C13_SHORT_2R",
+    "C07_SHORT_2R",
+    "C06_SHORT_2R"
+  ],
+  "git_commit_sha": "99e05ee57162ee51411b0e56fffc70ae945d3cb9",
+  "holdout_all_untouched": true,
+  "holdout_final_unlocked": false,
+  "live_trading_enabled": false,
+  "long_arms_count": 0,
+  "macro_regime_filter": "4H_EMA200_CAUSAL",
+  "parameters_hash": "5dd002c26523530f",
+  "short_arms_count": 24,
+  "split_ratios": {
+    "holdout": 0.2,
+    "train": 0.6,
+    "validation": 0.2
+  },
+  "symbols_count": 50,
+  "tie_breaker": "volume_24h",
+  "timeframes": [
+    "2H"
+  ],
+  "window_utc": {
+    "end_exclusive": "2026-12-25T00:00:00Z",
+    "start": "2025-07-01T00:00:00Z"
+  }
+}
