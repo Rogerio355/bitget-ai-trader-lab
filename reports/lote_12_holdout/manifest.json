@@ -1,0 +1,56 @@
+{
+  "batch": "lote_empirico_12_holdout_uso_unico",
+  "git_commit_sha": "a960a8cb9a9d5b67d44b38a24eee2bed085c94b5",
+  "generated_at_utc": "2026-12-28T20:48:26Z",
+  "live_trading_enabled": false,
+  "holdout_unlock_count": 1,
+  "single_use_verified": true,
+  "holdout_start_utc": "2026-10-12T23:45:00Z",
+  "holdout_end_utc": "2026-12-24T23:45:00Z",
+  "symbols_count": 20,
+  "symbols": [
+    "BTCUSDT",
+    "XRPUSDT",
+    "CATIUSDT",
+    "SKYAIUSDT",
+    "MOVEUSDT",
+    "HYPEUSDT",
+    "NEARUSDT",
+    "HOMEUSDT",
+    "PEPEUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "INITUSDT",
+    "STRKUSDT",
+    "WLDUSDT",
+    "SUIUSDT",
+    "ONDOUSDT",
+    "TAOUSDT",
+    "MEUSDT",
+    "BNBUSDT",
+    "ADAUSDT"
+  ],
+  "finalists": [
+    "C34_LONG|30m|fixed_3_5r",
+    "C34_LONG|15m|fixed_3_5r",
+    "C51_SHORT|30m|fixed_3_5r",
+    "C35_SHORT|30m|hybrid_p50_2_0r_be_trail",
+    "S20_SHORT|30m|hybrid_p50_2_0r_be_trail"
+  ],
+  "discarded_from_batch12": [
+    "C08_LONG",
+    "C15_SHORT",
+    "C43_SHORT"
+  ],
+  "real_funding_mean_coverage_pct": 100.0,
+  "caveats": [
+    "maker_taker_ohlcv: simula\u00e7\u00e3o OHLCV n\u00e3o modela posi\u00e7\u00e3o na fila do book, execu\u00e7\u00e3o parcial nem n\u00e3o-preenchimento (non-fill) de ordens limite maker.",
+    "regime_bias_2026: a janela final de 2026 apresenta vi\u00e9s estrutural vendedor (bearish), o que favorece estrat\u00e9gias SHORT e penaliza LONG; resultados agregados s\u00e3o sempre separados por lado e por sub-regime (A/B/C)."
+  ],
+  "counts": {
+    "holdout_aggregate_rows": 10,
+    "holdout_portfolio_rows": 20,
+    "unlock_audit_rows": 40,
+    "funding_audit_rows": 20
+  }
+}

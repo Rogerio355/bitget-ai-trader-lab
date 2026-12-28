@@ -1,0 +1,11 @@
+finalist_id,arm_id,timeframe,side,exit_mode,exec_mode,symbols_count,trades_closed,insufficient_evidence,pct_symbols_positive,win_rate_pct,net_sum_usdt,profit_factor,expectancy_r,liquidations,real_funding_usdt,real_funding_events_applied,stress_001_net_usdt,stress_003_net_usdt
+C34_LONG|30m|fixed_3_5r,C34_LONG,30m,LONG,fixed_3_5r,taker_taker,20,21,True,15.0,23.81,47.05,1.0279,0.0224,0,-4.99,131,41.19,19.5
+C34_LONG|30m|fixed_3_5r,C34_LONG,30m,LONG,fixed_3_5r,maker_taker,20,21,True,15.0,23.81,72.41,1.0435,0.0344,0,-5.08,131,66.54,44.64
+C34_LONG|15m|fixed_3_5r,C34_LONG,15m,LONG,fixed_3_5r,taker_taker,20,40,False,15.0,15.0,-1533.56,0.5734,-0.3834,0,12.61,137,-1567.85,-1611.21
+C34_LONG|15m|fixed_3_5r,C34_LONG,15m,LONG,fixed_3_5r,maker_taker,20,40,False,15.0,15.0,-1470.03,0.5849,-0.3676,0,12.37,137,-1504.43,-1548.49
+C51_SHORT|30m|fixed_3_5r,C51_SHORT,30m,SHORT,fixed_3_5r,taker_taker,20,193,False,80.0,33.16,7915.98,1.5669,0.4102,0,-136.8,1337,7769.58,7203.18
+C51_SHORT|30m|fixed_3_5r,C51_SHORT,30m,SHORT,fixed_3_5r,maker_taker,20,194,False,80.0,33.51,8623.36,1.6284,0.4445,0,-146.19,1297,8491.59,7935.66
+C35_SHORT|30m|hybrid_p50_2_0r_be_trail,C35_SHORT,30m,SHORT,hybrid_p50_2_0r_be_trail,taker_taker,20,176,False,45.0,36.36,535.26,1.0877,0.0304,0,10.34,307,468.5,355.66
+C35_SHORT|30m|hybrid_p50_2_0r_be_trail,C35_SHORT,30m,SHORT,hybrid_p50_2_0r_be_trail,maker_taker,20,176,False,55.0,36.36,1151.57,1.1984,0.0654,0,11.05,306,1083.25,968.71
+S20_SHORT|30m|hybrid_p50_2_0r_be_trail,S20_SHORT,30m,SHORT,hybrid_p50_2_0r_be_trail,taker_taker,20,109,False,25.0,27.52,-2311.74,0.5833,-0.2121,0,-1.93,208,-2361.29,-2464.27
+S20_SHORT|30m|hybrid_p50_2_0r_be_trail,S20_SHORT,30m,SHORT,hybrid_p50_2_0r_be_trail,maker_taker,20,108,False,40.0,29.63,-1656.55,0.6691,-0.1534,0,-0.97,210,-1709.54,-1817.45
