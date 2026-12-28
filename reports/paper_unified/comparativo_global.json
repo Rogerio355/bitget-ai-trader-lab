@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-28T11:22:02Z",
+  "generated_utc": "2026-12-28T11:24:36Z",
   "live_trading_enabled": false,
   "scanners": [
     {
@@ -50,7 +50,7 @@
           "win_rate_pct": 0.0
         }
       },
-      "sha256_verified": false,
+      "sha256_verified": true,
       "signals_detected_last_bar": 0,
       "state_sha256_short": "55bc0b0983900a6f",
       "strategy": "C43_SHORT_2R",
@@ -105,7 +105,7 @@
           "win_rate_pct": 0.0
         }
       },
-      "sha256_verified": false,
+      "sha256_verified": true,
       "signals_detected_last_bar": 0,
       "state_sha256_short": "c3cce23d0a643fbf",
       "strategy": "C09_SHORT_2R",
@@ -160,7 +160,7 @@
           "win_rate_pct": 0.0
         }
       },
-      "sha256_verified": false,
+      "sha256_verified": true,
       "signals_detected_last_bar": 0,
       "state_sha256_short": "b54ee684b6c1f8e9",
       "strategy": "S43_SHORT_ATR2R",
@@ -215,7 +215,7 @@
           "win_rate_pct": 0.0
         }
       },
-      "sha256_verified": false,
+      "sha256_verified": true,
       "signals_detected_last_bar": 0,
       "state_sha256_short": "dada4db3c273b625",
       "strategy": "COMBINED_1C_1O_SHORT_2R",
@@ -270,7 +270,7 @@
           "win_rate_pct": 0.0
         }
       },
-      "sha256_verified": false,
+      "sha256_verified": true,
       "signals_detected_last_bar": 0,
       "state_sha256_short": "a9631c79450932ee",
       "strategy": "S60_SHORT_ATR2R",
@@ -325,7 +325,7 @@
           "win_rate_pct": 0.0
         }
       },
-      "sha256_verified": false,
+      "sha256_verified": true,
       "signals_detected_last_bar": 0,
       "state_sha256_short": "982909910b3560c4",
       "strategy": "S32_SHORT_ATR2R",
