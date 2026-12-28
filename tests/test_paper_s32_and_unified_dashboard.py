@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -14,6 +13,7 @@ from bitget_lab.data import BitgetPublicClient
 from bitget_lab.paper.c43_scanner import (
     build_paper_observation_profiles,
     load_or_init_scanner_state,
+    save_scanner_state,
 )
 from bitget_lab.paper.s32_scanner import (
     S32_DEFAULT_LOOKBACK_1H_HOURS,
@@ -186,11 +186,7 @@ def test_unified_dashboard_aggregates_all_scanners_and_pf_er(tmp_path: Path) -> 
                 },
             }
         }
-        raw_state = json.dumps(state_obj, indent=2, sort_keys=True).encode("utf-8")
-        (sdir / "scanner_state.json").write_bytes(raw_state)
-        (sdir / "scanner_state.sha256").write_text(
-            hashlib.sha256(raw_state).hexdigest() + "\n", encoding="utf-8"
-        )
+        digest = save_scanner_state(sdir, state_obj)
         (rdir / "latest_status.json").write_text(
             json.dumps(
                 {
@@ -201,7 +197,7 @@ def test_unified_dashboard_aggregates_all_scanners_and_pf_er(tmp_path: Path) -> 
                     "symbols_scanned_with_closed_2h": 110,
                     "signals_detected_count": 0,
                     "forming_bars_discarded": 0,
-                    "state_sha256": hashlib.sha256(raw_state).hexdigest(),
+                    "state_sha256": digest,
                 }
             ),
             encoding="utf-8",

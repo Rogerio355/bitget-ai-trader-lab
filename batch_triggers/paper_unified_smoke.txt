@@ -1,1 +1,1 @@
-smoke: paper-unified-dashboard-6-scanners-read-only
+smoke: paper-unified-dashboard-6-scanners-sha256-verified

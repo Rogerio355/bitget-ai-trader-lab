@@ -7,7 +7,6 @@ Não altera nenhuma branch de scanner existente; lê snapshots locais extraídos
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -15,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from bitget_lab import LIVE_TRADING_ENABLED
+from bitget_lab.paper.c43_scanner import _canonical_sha256
 
 PROFILE_IDS: tuple[str, ...] = ("reference_50_5x", "reference_20_5x", "reference_50_5x_1pct")
 INITIAL_CAPITAL: dict[str, float] = {
@@ -123,9 +123,12 @@ def _verify_sha256(state_dir: Path) -> bool | None:
     sha_file = state_dir / "scanner_state.sha256"
     if not state_file.exists() or not sha_file.exists():
         return None
-    raw = state_file.read_bytes()
-    actual = hashlib.sha256(raw).hexdigest()
+    state_obj = json.loads(state_file.read_text(encoding="utf-8"))
+    embedded = state_obj.get("state_sha256")
+    actual = _canonical_sha256(state_obj)
     expected = sha_file.read_text(encoding="utf-8").strip().split()[0]
+    if embedded is not None and embedded != expected:
+        return False
     return actual == expected
 
 
@@ -247,15 +250,18 @@ def write_unified_reports(payload: dict[str, Any], output_dir: Path) -> None:
             f"{s['forming_bars_discarded']} | `{sha_flag}` |"
         )
 
-    for pid, label in (
-        ("reference_50_5x", "Perfil `reference_50_5x` (US\\$ 50,00 · 5x · risco 2%)"),
-        ("reference_20_5x", "Perfil `reference_20_5x` (US\\$ 20,00 · 5x · risco 2%)"),
-        ("reference_50_5x_1pct", "Perfil `reference_50_5x_1pct` (US\\$ 50,00 · 5x · risco 1%)"),
+    for sec_num, (pid, label) in enumerate(
+        (
+            ("reference_50_5x", "Perfil `reference_50_5x` (US\\$ 50,00 · 5x · risco 2%)"),
+            ("reference_20_5x", "Perfil `reference_20_5x` (US\\$ 20,00 · 5x · risco 2%)"),
+            ("reference_50_5x_1pct", "Perfil `reference_50_5x_1pct` (US\\$ 50,00 · 5x · risco 1%)"),
+        ),
+        start=2,
     ):
         lines.extend(
             [
                 "",
-                f"## 2. Comparativo — {label}",
+                f"## {sec_num}. Comparativo — {label}",
                 "",
                 (
                     "| Scanner | Equity Atual | Ret. Líq. | Abertas | Fechados | PF | `E[R]` | "
