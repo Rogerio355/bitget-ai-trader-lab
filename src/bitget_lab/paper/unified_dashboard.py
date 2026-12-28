@@ -33,6 +33,7 @@ class ScannerBranchSpec:
     state_rel: str
     cron_utc: str
     family: str
+    timeframe: str = "2H"
 
 
 DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
@@ -42,6 +43,7 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "state/paper_c43_short_2h",
         "5 */2 * * *",
         "CANDLES",
+        "2H",
     ),
     ScannerBranchSpec(
         "paper-state/c09-short-2h",
@@ -49,6 +51,7 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "state/paper_c09_short_2h",
         "10 */2 * * *",
         "CANDLES",
+        "2H",
     ),
     ScannerBranchSpec(
         "paper-state/s43-short-2h",
@@ -56,6 +59,7 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "state/paper_s43_short_2h",
         "15 */2 * * *",
         "OSCILLATOR",
+        "2H",
     ),
     ScannerBranchSpec(
         "paper-state/combined-1c-1o-2h",
@@ -63,6 +67,7 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "state/paper_combined_1c_1o_2h",
         "20 */2 * * *",
         "COMBINED_1C_1O",
+        "2H",
     ),
     ScannerBranchSpec(
         "paper-state/s60-short-2h",
@@ -70,6 +75,7 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "state/paper_s60_short_2h",
         "25 */2 * * *",
         "ICHIMOKU",
+        "2H",
     ),
     ScannerBranchSpec(
         "paper-state/s32-short-2h",
@@ -77,6 +83,39 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "state/paper_s32_short_2h",
         "30 */2 * * *",
         "MA_TRIPLE",
+        "2H",
+    ),
+    ScannerBranchSpec(
+        "paper-state/c43-ls-2h",
+        "reports/paper_c43_ls_2h",
+        "state/paper_c43_ls_2h",
+        "35 */2 * * *",
+        "CANDLES_LS",
+        "2H",
+    ),
+    ScannerBranchSpec(
+        "paper-state/c34-long-30m",
+        "reports/paper_c34_long_30m",
+        "state/paper_c34_long_30m",
+        "02,32 * * * *",
+        "CANDLES_LONG",
+        "30m",
+    ),
+    ScannerBranchSpec(
+        "paper-state/c51-short-30m",
+        "reports/paper_c51_short_30m",
+        "state/paper_c51_short_30m",
+        "07,37 * * * *",
+        "CANDLES_SHORT",
+        "30m",
+    ),
+    ScannerBranchSpec(
+        "paper-state/c35-short-30m",
+        "reports/paper_c35_short_30m",
+        "state/paper_c35_short_30m",
+        "12,42 * * * *",
+        "CANDLES_HYBRID",
+        "30m",
     ),
 )
 
@@ -190,12 +229,19 @@ def build_unified_snapshot(
             {
                 "strategy": status.get("strategy", slug),
                 "family": spec.family,
+                "timeframe": status.get("timeframe", spec.timeframe),
                 "branch": spec.branch,
                 "cron_utc": spec.cron_utc,
-                "last_closed_2h_close_utc": status.get("last_closed_2h_close_utc", ""),
+                "last_closed_2h_close_utc": (
+                    status.get("last_closed_bar_close_utc")
+                    or status.get("last_closed_2h_close_utc", "")
+                ),
                 "updated_utc": status.get("updated_utc", ""),
                 "cycles_completed": int(status.get("cycles_completed", 0)),
-                "symbols_scanned": int(status.get("symbols_scanned_with_closed_2h", 0)),
+                "symbols_scanned": int(
+                    status.get("symbols_scanned_with_closed_bar")
+                    or status.get("symbols_scanned_with_closed_2h", 0)
+                ),
                 "signals_detected_last_bar": int(status.get("signals_detected_count", 0)),
                 "forming_bars_discarded": int(status.get("forming_bars_discarded", 0)),
                 "sha256_verified": sha_ok,
@@ -224,27 +270,28 @@ def write_unified_reports(payload: dict[str, Any], output_dir: Path) -> None:
     )
 
     lines: list[str] = [
-        "# Painel Global Unificado — Scanners Paper Trading `2H` (Read-Only)",
+        "# Painel Global Unificado — Scanners Paper Trading `2H` & `30m` (Read-Only)",
         "",
         f"- **Gerado em (UTC):** `{payload['generated_utc']}`",
         f"- **Scanners consolidados:** `{payload['scanners_count']}`",
         "- **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)",
-        "- **Fonte:** branches `paper-state/*` (sem modificar nenhum scanner individual)",
+        "- **Fonte:** branches `paper-state/*` (descoberta automática, sem modificar scanners)",
         "",
         "## 1. Saúde Operacional dos Scanners",
         "",
         (
-            "| Scanner | Família | Cron (UTC) | Último Candle `2H` | Ciclos | Moedas | "
+            "| Scanner | TF | Família | Cron (UTC) | Último Candle | Ciclos | Moedas | "
             "Sinais | Forming Desc. | SHA-256 |"
         ),
-        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for s in payload["scanners"]:
         sha_flag = "OK" if s["sha256_verified"] is True else (
             "FALHA" if s["sha256_verified"] is False else "N/A"
         )
+        tf_val = s.get("timeframe", "2H")
         lines.append(
-            f"| `{s['strategy']}` | `{s['family']}` | `{s['cron_utc']}` | "
+            f"| `{s['strategy']}` | `{tf_val}` | `{s['family']}` | `{s['cron_utc']}` | "
             f"`{s['last_closed_2h_close_utc']}` | {s['cycles_completed']} | "
             f"{s['symbols_scanned']} | {s['signals_detected_last_bar']} | "
             f"{s['forming_bars_discarded']} | `{sha_flag}` |"

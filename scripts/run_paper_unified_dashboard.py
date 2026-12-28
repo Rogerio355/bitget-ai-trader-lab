@@ -12,24 +12,56 @@ from pathlib import Path
 from bitget_lab import LIVE_TRADING_ENABLED
 from bitget_lab.paper.unified_dashboard import (
     DEFAULT_SCANNER_SPECS,
+    ScannerBranchSpec,
     build_unified_snapshot,
     write_unified_reports,
 )
 
+_EXCLUDED_BRANCHES = frozenset({"paper-state/unified-dashboard"})
 
-def _fetch_branches_to_dir(target_root: Path) -> list[str]:
-    """Faz fetch read-only de cada branch paper-state/* existente no origin."""
-    fetched: list[str] = []
-    for spec in DEFAULT_SCANNER_SPECS:
-        slug = spec.branch.split("/")[-1]
-        chk = subprocess.run(
-            ["git", "ls-remote", "--exit-code", "--heads", "origin", spec.branch],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
+
+def _discover_remote_specs() -> list[ScannerBranchSpec]:
+    """Descobre automaticamente todas as branches paper-state/* existentes no origin."""
+    known = {s.branch: s for s in DEFAULT_SCANNER_SPECS}
+    res = subprocess.run(
+        ["git", "ls-remote", "--heads", "origin", "paper-state/*"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    remote_branches: set[str] = set()
+    for line in res.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) == 2 and parts[1].startswith("refs/heads/"):
+            br = parts[1].removeprefix("refs/heads/")
+            if br not in _EXCLUDED_BRANCHES:
+                remote_branches.add(br)
+
+    # Mantém a ordem canônica para as conhecidas e ordena alfabeticamente eventuais novas
+    ordered: list[ScannerBranchSpec] = [
+        s for s in DEFAULT_SCANNER_SPECS if s.branch in remote_branches
+    ]
+    for br in sorted(remote_branches - set(known.keys())):
+        slug = br.split("/")[-1].replace("-", "_")
+        ordered.append(
+            ScannerBranchSpec(
+                br,
+                f"reports/paper_{slug}",
+                f"state/paper_{slug}",
+                "auto",
+                "AUTO",
+                "auto",
+            )
         )
-        if chk.returncode != 0:
-            continue
+    return ordered
+
+
+def _fetch_branches_to_dir(target_root: Path) -> tuple[list[str], tuple[ScannerBranchSpec, ...]]:
+    """Faz fetch read-only de todas as branches paper-state/* descobertas no origin."""
+    specs = _discover_remote_specs()
+    fetched: list[str] = []
+    for spec in specs:
+        slug = spec.branch.split("/")[-1]
         subprocess.run(["git", "fetch", "-q", "origin", spec.branch], check=True)
         dest = target_root / slug
         dest.mkdir(parents=True, exist_ok=True)
@@ -43,7 +75,7 @@ def _fetch_branches_to_dir(target_root: Path) -> list[str]:
             archive.stdout.close()
         archive.wait()
         fetched.append(spec.branch)
-    return fetched
+    return fetched, tuple(specs)
 
 
 def main() -> None:
@@ -64,12 +96,13 @@ def main() -> None:
         if args.snapshots_root:
             root = Path(args.snapshots_root)
             fetched = []
+            specs = DEFAULT_SCANNER_SPECS
         else:
             tmp_dir = Path(tempfile.mkdtemp(prefix="paper_unified_"))
             root = tmp_dir
-            fetched = _fetch_branches_to_dir(root)
+            fetched, specs = _fetch_branches_to_dir(root)
 
-        payload = build_unified_snapshot(snapshots_root=root)
+        payload = build_unified_snapshot(snapshots_root=root, specs=specs)
         write_unified_reports(payload, Path(args.output_dir))
         summary = {
             "generated_utc": payload["generated_utc"],

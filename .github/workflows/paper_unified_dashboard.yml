@@ -11,8 +11,10 @@ on:
   push:
     branches:
       - feat/s32-scanner-e-painel-unificado
+      - feat/scanners-multi-regime-lote13
     paths:
       - batch_triggers/paper_unified_smoke.txt
+      - batch_triggers/paper_unified_lote13_smoke.txt
 
 permissions:
   contents: write
