@@ -1,0 +1,82 @@
+name: Paper Trading Unified Dashboard (Read-Only)
+
+# Painel global SOMENTE LEITURA consolidando todas as branches paper-state/* em
+# `reports/paper_unified/COMPARATIVO_GLOBAL.md` e `comparativo_global.json`.
+# Persiste EXCLUSIVAMENTE na branch dedicada `paper-state/unified-dashboard`.
+# Zero API keys; zero ordens reais; LIVE_TRADING_ENABLED = False.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 */6 * * *"
+  push:
+    branches:
+      - feat/s32-scanner-e-painel-unificado
+    paths:
+      - batch_triggers/paper_unified_smoke.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-unified-dashboard
+  cancel-in-progress: false
+
+jobs:
+  unified-dashboard:
+    name: Aggregate All paper-state/* Branches (Read-Only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Build COMPARATIVO_GLOBAL.md and comparativo_global.json
+        run: |
+          set -o pipefail
+          python scripts/run_paper_unified_dashboard.py --output-dir reports/paper_unified \
+            2>&1 | tee unified_dashboard.log
+
+      - name: Upload unified dashboard artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-unified-dashboard-${{ github.run_id }}
+          path: |
+            reports/paper_unified/
+            unified_dashboard.log
+          retention-days: 14
+
+      - name: Persist unified dashboard to branch paper-state/unified-dashboard
+        if: success()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/unified_pub
+          cp -r reports/paper_unified /tmp/unified_pub/reports_dir
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin paper-state/unified-dashboard >/dev/null 2>&1; then
+            git fetch -q origin paper-state/unified-dashboard
+            git checkout -B paper-state/unified-dashboard FETCH_HEAD
+          else
+            git checkout --orphan paper-state/unified-dashboard
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          mkdir -p reports/paper_unified
+          cp -r /tmp/unified_pub/reports_dir/* reports/paper_unified/
+          git add reports/paper_unified
+          if ! git diff --cached --quiet; then
+            git commit -m "paper(unified): global dashboard run ${RUN_ID} (read-only)"
+            git push origin paper-state/unified-dashboard
+          else
+            echo "No unified dashboard changes to push."
+          fi
