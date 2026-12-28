@@ -1,0 +1,10 @@
+{
+  "shard_index": 7,
+  "symbols_count": 2,
+  "symbols": "HOMEUSDT,MEUSDT",
+  "planned": 3000,
+  "executed": 3000,
+  "failed": 0,
+  "discarded": 0,
+  "accounted_ok": true
+}
