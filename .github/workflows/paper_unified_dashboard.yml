@@ -62,6 +62,7 @@ jobs:
         run: |
           mkdir -p /tmp/unified_pub
           cp -r reports/paper_unified /tmp/unified_pub/reports_dir
+          rm -rf reports/paper_unified
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin paper-state/unified-dashboard >/dev/null 2>&1; then
