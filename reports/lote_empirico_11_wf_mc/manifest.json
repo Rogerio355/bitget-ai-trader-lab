@@ -1,0 +1,39 @@
+{
+  "batch": "lote_empirico_11_wf_mc_2h",
+  "git_commit_sha": "9b32f2ef6941e94e7adc5cdfba4ce9233f8fa256",
+  "generated_at_utc": "2026-12-28T14:49:01Z",
+  "live_trading_enabled": false,
+  "all_holdouts_untouched": true,
+  "holdout_unlock_count": 0,
+  "timeframe": "2H",
+  "symbols_count": 50,
+  "calibration_start_utc": "2025-07-01T00:00:00Z",
+  "calibration_end_utc": "2026-09-07T14:00:00Z",
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "tie_breaker": "volume_24h",
+  "max_simultaneous_positions": 2,
+  "leverage": 5.0,
+  "exec_mode": "taker_taker",
+  "wf_folds": 4,
+  "mc_simulations": 1000,
+  "mc_mode": "permutation",
+  "target_arms": [
+    "C09_SHORT",
+    "S32_SHORT",
+    "S60_SHORT",
+    "C43_SHORT",
+    "S17_SHORT"
+  ],
+  "main_exit_modes": [
+    "fixed_2_0r",
+    "fixed_3_5r",
+    "fixed_4_0r",
+    "hybrid_p50_2_0r_be_trail"
+  ],
+  "counts": {
+    "summary_arms_rows": 40,
+    "walk_forward_folds_rows": 160,
+    "sensitivity_neighbors_rows": 45
+  },
+  "runtime_seconds": 140.04
+}
