@@ -1,0 +1,243 @@
+{
+  "batch": "lote_empirico_11_estudo_saidas_2h_30m",
+  "git_commit_sha": "2f1ed38e6a3b2eaf7767a8efe7e06954e917c15a",
+  "generated_at_utc": "2026-12-28T14:28:00Z",
+  "live_trading_enabled": false,
+  "holdout_unlock_count": 0,
+  "all_holdouts_untouched": true,
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "tie_breaker": "volume_24h",
+  "max_simultaneous_positions": 2,
+  "strategies": [
+    {
+      "arm_id": "S32_SHORT",
+      "strategy_id": "S32",
+      "family": "MA_TRIPLE"
+    },
+    {
+      "arm_id": "S60_SHORT",
+      "strategy_id": "S60",
+      "family": "ICHIMOKU"
+    },
+    {
+      "arm_id": "S43_SHORT",
+      "strategy_id": "S43",
+      "family": "OSCILLATOR"
+    },
+    {
+      "arm_id": "C43_SHORT",
+      "strategy_id": "C43",
+      "family": "CANDLES"
+    },
+    {
+      "arm_id": "C09_SHORT",
+      "strategy_id": "C09",
+      "family": "CANDLES"
+    },
+    {
+      "arm_id": "S17_SHORT",
+      "strategy_id": "S17",
+      "family": "MA_CROSS"
+    }
+  ],
+  "exit_modes": [
+    {
+      "mode_id": "fixed_2_0r",
+      "group": "1_fixed_2r",
+      "label": "Fixo 2.0R (baseline)",
+      "target_r_multiple": 2.0,
+      "partial_exit_r_multiple": null,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": null,
+      "use_signal_exit": false,
+      "use_time_stop": false
+    },
+    {
+      "mode_id": "fixed_3_5r",
+      "group": "2_extended_r",
+      "label": "Alvo estendido 3.5R",
+      "target_r_multiple": 3.5,
+      "partial_exit_r_multiple": null,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": null,
+      "use_signal_exit": false,
+      "use_time_stop": false
+    },
+    {
+      "mode_id": "fixed_4_0r",
+      "group": "2_extended_r",
+      "label": "Alvo estendido 4.0R",
+      "target_r_multiple": 4.0,
+      "partial_exit_r_multiple": null,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": null,
+      "use_signal_exit": false,
+      "use_time_stop": false
+    },
+    {
+      "mode_id": "trailing_atr_2_0",
+      "group": "3_trailing_atr",
+      "label": "Trailing ATR 2.0x puro",
+      "target_r_multiple": null,
+      "partial_exit_r_multiple": null,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": 2.0,
+      "use_signal_exit": false,
+      "use_time_stop": false
+    },
+    {
+      "mode_id": "hybrid_p50_1_5r_be_trail",
+      "group": "4_hybrid",
+      "label": "H\u00edbrido 50% 1.5R + BE + Trail 2.0x",
+      "target_r_multiple": null,
+      "partial_exit_r_multiple": 1.5,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": 2.0,
+      "use_signal_exit": false,
+      "use_time_stop": false
+    },
+    {
+      "mode_id": "hybrid_p50_2_0r_be_trail",
+      "group": "4_hybrid",
+      "label": "H\u00edbrido 50% 2.0R + BE + Trail 2.0x",
+      "target_r_multiple": null,
+      "partial_exit_r_multiple": 2.0,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": 2.0,
+      "use_signal_exit": false,
+      "use_time_stop": false
+    },
+    {
+      "mode_id": "signal_exit_time_stop",
+      "group": "5_signal_time_stop",
+      "label": "Sinal reverso / EMA20 + Time Stop",
+      "target_r_multiple": null,
+      "partial_exit_r_multiple": null,
+      "partial_exit_fraction": 0.5,
+      "trailing_atr_multiplier": null,
+      "use_signal_exit": true,
+      "use_time_stop": true
+    }
+  ],
+  "cost_model": {
+    "taker_taker": {
+      "entry_fee": 0.0006,
+      "exit_fee": 0.0006,
+      "one_way_slip_bps": 3.0
+    },
+    "maker_taker": {
+      "entry_fee": 0.0002,
+      "entry_slip_bps": 0.0,
+      "exit_fee_all_exits_including_stop": 0.0006,
+      "exit_slip_bps": 3.0
+    }
+  },
+  "timeframes": {
+    "2H": {
+      "timeframe": "2H",
+      "cache_dir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/a2b7371d-3bd7-43fa-bfa9-3b551221672b/scratch/merged_cache",
+      "symbols_count": 50,
+      "symbols": [
+        "ADAUSDT",
+        "ALGOUSDT",
+        "APTUSDT",
+        "ARBUSDT",
+        "AVAXUSDT",
+        "BATUSDT",
+        "BCHUSDT",
+        "BNBUSDT",
+        "BTCUSDT",
+        "CATIUSDT",
+        "CRVUSDT",
+        "DIAUSDT",
+        "DOGEUSDT",
+        "DOTUSDT",
+        "ENAUSDT",
+        "ETCUSDT",
+        "FARTCOINUSDT",
+        "FETUSDT",
+        "FILUSDT",
+        "HBARUSDT",
+        "HOMEUSDT",
+        "HYPEUSDT",
+        "ICPUSDT",
+        "IDOLUSDT",
+        "INITUSDT",
+        "INJUSDT",
+        "JTOUSDT",
+        "LTCUSDT",
+        "MEUSDT",
+        "MOVEUSDT",
+        "NEARUSDT",
+        "ONDOUSDT",
+        "PEPEUSDT",
+        "PIUSDT",
+        "PIXELUSDT",
+        "POWRUSDT",
+        "SHIBUSDT",
+        "SKYAIUSDT",
+        "STRKUSDT",
+        "SUIUSDT",
+        "SUPERUSDT",
+        "TAOUSDT",
+        "TIAUSDT",
+        "TRUMPUSDT",
+        "UNIUSDT",
+        "VVVUSDT",
+        "WLDUSDT",
+        "XLMUSDT",
+        "XRPUSDT",
+        "ZILUSDT"
+      ],
+      "window_start": "2025-07-01",
+      "window_end": "2026-12-25",
+      "exec_modes": [
+        "taker_taker"
+      ],
+      "calibration_start_utc": "2025-07-01T00:00:00Z",
+      "calibration_end_utc": "2026-09-07T14:00:00Z",
+      "holdout_start_utc": "2026-09-07T14:00:00Z",
+      "all_holdouts_untouched": true,
+      "max_holdout_unlock_count": 0
+    },
+    "30m": {
+      "timeframe": "30m",
+      "cache_dir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/a2b7371d-3bd7-43fa-bfa9-3b551221672b/scratch/batch5_merged_cache",
+      "symbols_count": 12,
+      "symbols": [
+        "BTCUSDT",
+        "CATIUSDT",
+        "DOGEUSDT",
+        "ENAUSDT",
+        "HOMEUSDT",
+        "HYPEUSDT",
+        "INITUSDT",
+        "MOVEUSDT",
+        "NEARUSDT",
+        "PEPEUSDT",
+        "SKYAIUSDT",
+        "XRPUSDT"
+      ],
+      "window_start": "2026-06-25",
+      "window_end": "2026-12-25",
+      "exec_modes": [
+        "taker_taker",
+        "maker_taker"
+      ],
+      "calibration_start_utc": "2026-06-25T00:00:00Z",
+      "calibration_end_utc": "2026-11-18T09:30:00Z",
+      "holdout_start_utc": "2026-11-18T09:30:00Z",
+      "all_holdouts_untouched": true,
+      "max_holdout_unlock_count": 0
+    }
+  },
+  "scope_note": "2H reutiliza cache completo de 50 moedas (eligible_universe_18m.csv, 18m). 30m reutiliza cache existente do Lote 5 (12 moedas l\u00edquidas, 6m, Run 51977098324), sem chamadas novas \u00e0 API da Bitget e com todos os holdouts 100% selados.",
+  "counts": {
+    "aggregate_2h_rows": 42,
+    "aggregate_30m_rows": 84,
+    "portfolio_2h_rows": 84,
+    "portfolio_30m_rows": 168,
+    "split_audit_rows": 62
+  },
+  "runtime_seconds": 434.94
+}
