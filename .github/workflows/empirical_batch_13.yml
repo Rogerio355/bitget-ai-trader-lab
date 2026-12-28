@@ -1,0 +1,118 @@
+name: Empirical Batch 13 Bidirectional Multi-Regime (2024 vs 2025-2026, LONG_AND_SHORT)
+
+# 20 moedas líquidas × 2 janelas opostas (W1 2025-07-01..2026-12-25 e W2 2024-01-01..2025-01-01)
+# × 12 braços LONG_AND_SHORT (8 em 2H, 4 em 30m TT/MT) × 3 filtros causais:
+# 4H_EMA200_CAUSAL, LOCAL_EMA100_CAUSAL e NO_MACRO_FILTER.
+# LIVE_TRADING_ENABLED = False. Zero API keys. Endpoints públicos read-only da Bitget.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/lote-13-bidirecional-multi-regime
+    paths:
+      - batch_triggers/batch13_bidirecional.txt
+
+permissions:
+  contents: write
+
+jobs:
+  collect-shard:
+    name: Collect Shard ${{ matrix.shard }} (4 coins × W1+W2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Collect W1+W2 shard ${{ matrix.shard }}
+        run: |
+          set -o pipefail
+          python -u scripts/run_batch13_bidirectional.py --step shard \
+            --shard-index "${{ matrix.shard }}" --num-shards 5 \
+            --output-dir reports/lote_empirico_13_bidirecional --cache-dir data_cache \
+            2>&1 | tee "batch13_shard_${{ matrix.shard }}.log"
+
+      - name: Upload shard cache and quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch13-shard-${{ matrix.shard }}
+          path: |
+            reports/lote_empirico_13_bidirecional/shards/shard_${{ matrix.shard }}/
+            data_cache/
+          retention-days: 7
+
+  aggregate-and-simulate:
+    name: Aggregate + Bidirectional Multi-Regime Simulation (W1 vs W2)
+    needs: collect-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download all 5 shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch13-shard-*
+          merge-multiple: true
+          path: .
+
+      - name: Run bidirectional multi-regime simulation
+        run: |
+          set -o pipefail
+          python -u scripts/run_batch13_bidirectional.py --step aggregate --num-shards 5 \
+            --output-dir reports/lote_empirico_13_bidirecional --cache-dir data_cache \
+            2>&1 | tee batch13_aggregate.log
+
+      - name: Upload consolidated Batch 13 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-13-consolidated-reports-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_13_bidirecional/*.csv
+            reports/lote_empirico_13_bidirecional/*.json
+            batch13_aggregate.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_13_bidirecional
+          cp reports/lote_empirico_13_bidirecional/*.csv /tmp/pub/lote_empirico_13_bidirecional/ 2>/dev/null || true
+          cp reports/lote_empirico_13_bidirecional/*.json /tmp/pub/lote_empirico_13_bidirecional/ 2>/dev/null || true
+          cp batch13_aggregate.log /tmp/pub/lote_empirico_13_bidirecional/batch13_aggregate.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-13-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_13_bidirecional
+          cp -r /tmp/pub/lote_empirico_13_bidirecional/* reports/lote_empirico_13_bidirecional/
+          git add reports/lote_empirico_13_bidirecional
+          git commit -m "results: lote empirico 13 run ${RUN_ID} (public data only)"
+          git push origin "results/lote-13-run-${RUN_ID}"
