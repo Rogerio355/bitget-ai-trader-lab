@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any
 
 from bitget_lab import LIVE_TRADING_ENABLED
-from bitget_lab.catalog import load_lab_config
+from bitget_lab.catalog import AccountProfile, load_lab_config
 from bitget_lab.data import BitgetPublicClient, MarketDataCache
 from bitget_lab.engine import EntrySignal, FundingEvent, OHLCVBar
 from bitget_lab.metrics import (
@@ -152,6 +152,7 @@ def run_batch6_validation_and_holdout(
     client: BitgetPublicClient | None = None,
     data_source: str = DATA_SOURCE,
     timeframes: tuple[str, ...] = ("1H", "2H"),
+    port_profiles_override: Sequence[AccountProfile] | None = None,
 ) -> dict[str, Any]:
     """Executa Etapa A (calibração 80%, holdout selado) e Etapa B (holdout 20% uso único)."""
     if LIVE_TRADING_ENABLED:
@@ -160,7 +161,11 @@ def run_batch6_validation_and_holdout(
     config = load_lab_config()
     profile_unc = config.account_profiles["research_unconstrained"]
     ref_20_5x, ref_50_5x = _derive_batch3_profiles(config.account_profiles["reference_baseline"])
-    port_profiles = (ref_20_5x, ref_50_5x)
+    port_profiles = (
+        tuple(port_profiles_override)
+        if port_profiles_override is not None
+        else (ref_20_5x, ref_50_5x)
+    )
     cost_model = CostModelConfig()
     tb = settings.tie_breaker
 

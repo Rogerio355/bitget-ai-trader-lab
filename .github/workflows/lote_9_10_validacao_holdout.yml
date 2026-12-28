@@ -1,0 +1,134 @@
+name: Lote 9+10 Validation (Stage A) + Single-Use Holdout (Stage B)
+
+# Fechamento do Lote 9+10: 50 moedas elegíveis (18m+) × 5 finalistas SHORT | 2H
+# (S14_SHORT_ATR2R, S32_SHORT_ATR2R, C13_SHORT_2R, C39_SHORT_2R, C02_SHORT_2R).
+# Teste hipotético de slots: reference_20_5x (5 slots, risco aberto 10%, margem estrita)
+# e reference_50_5x (2 slots, risco aberto 4%). Sem alterar nenhum dos 5 scanners ao vivo.
+# Somente endpoints públicos read-only (zero API keys). LIVE_TRADING_ENABLED = False.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Início UTC inclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2025-07-01"
+      end:
+        description: "Fim UTC exclusivo (YYYY-MM-DD)"
+        required: true
+        default: "2026-12-25"
+  push:
+    branches:
+      - feat/lote-9-10-validacao-e-holdout
+    paths:
+      - batch_triggers/batch9_10_validacao_holdout.txt
+
+permissions:
+  contents: write
+
+jobs:
+  collect-shard:
+    name: Collect Shard ${{ matrix.shard }} (10 coins + real funding)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Collect candles and real funding for shard ${{ matrix.shard }}
+        env:
+          START: ${{ inputs.start || '2025-07-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+        run: |
+          set -o pipefail
+          python scripts/run_batch9_10_validation_holdout.py --step collect-shard \
+            --shard-index "${{ matrix.shard }}" --num-shards 5 \
+            --start "$START" --end "$END" \
+            --cache-dir data_cache \
+            2>&1 | tee "collect_shard_${{ matrix.shard }}.log"
+
+      - name: Upload shard cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch9-10-val-cache-${{ matrix.shard }}
+          path: data_cache/
+          retention-days: 7
+
+  validate-and-holdout:
+    name: Stage A (WF + Sens + MC 1000) + Stage B (Holdout Single-Use)
+    needs: collect-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download all 5 shard caches
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch9-10-val-cache-*
+          merge-multiple: true
+          path: data_cache/
+
+      - name: Run Stage A and Stage B (single-use holdout)
+        env:
+          START: ${{ inputs.start || '2025-07-01' }}
+          END: ${{ inputs.end || '2026-12-25' }}
+        run: |
+          set -o pipefail
+          python scripts/run_batch9_10_validation_holdout.py --step validate-holdout \
+            --start "$START" --end "$END" \
+            --output-dir reports/lote_9_10_validacao_holdout \
+            --cache-dir data_cache --mc-simulations 1000 \
+            2>&1 | tee validate_holdout.log
+
+      - name: Upload consolidated validation & holdout reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-9-10-val-holdout-reports-${{ github.run_id }}
+          path: |
+            reports/lote_9_10_validacao_holdout/
+            validate_holdout.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_9_10_validacao_holdout
+          cp reports/lote_9_10_validacao_holdout/*.csv /tmp/pub/lote_9_10_validacao_holdout/ 2>/dev/null || true
+          cp reports/lote_9_10_validacao_holdout/*.json /tmp/pub/lote_9_10_validacao_holdout/ 2>/dev/null || true
+          cp validate_holdout.log /tmp/pub/lote_9_10_validacao_holdout/validate_holdout.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-9-10-val-holdout-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_9_10_validacao_holdout
+          cp -r /tmp/pub/lote_9_10_validacao_holdout/* reports/lote_9_10_validacao_holdout/
+          git add reports/lote_9_10_validacao_holdout
+          git commit -m "results: lote 9+10 validation & holdout run ${RUN_ID} (public data only)"
+          git push origin "results/lote-9-10-val-holdout-run-${RUN_ID}"

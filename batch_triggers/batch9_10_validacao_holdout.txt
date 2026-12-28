@@ -1,0 +1,1 @@
+trigger: lote-9-10-validacao-e-holdout-single-use-5-finalists-2h-ref20-5slots
