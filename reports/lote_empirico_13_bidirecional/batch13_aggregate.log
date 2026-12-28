@@ -1,0 +1,3 @@
+[W1_2025_2026_BEAR_MIX] Simulating 12 arms x 3 filters | 2H syms=20 30m syms=20
+[W2_2024_BULL_MIX] Simulating 12 arms x 3 filters | 2H syms=17 30m syms=17
+Batch 13 done: {'data_quality_rows': 200, 'availability_rows': 40, 'bidirectional_results_rows': 576}
