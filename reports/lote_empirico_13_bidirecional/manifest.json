@@ -1,0 +1,76 @@
+{
+  "batch": "lote_empirico_13_bidirecional_multi_regime",
+  "git_commit_sha": "374247418de236ac76a46776f45994dd53a1156e",
+  "generated_at_utc": "2026-12-28T22:56:04Z",
+  "live_trading_enabled": false,
+  "windows": [
+    {
+      "window_id": "W1_2025_2026_BEAR_MIX",
+      "label": "2025-2026 Vendedora/Mista",
+      "start": "2025-07-01",
+      "end": "2026-12-25"
+    },
+    {
+      "window_id": "W2_2024_BULL_MIX",
+      "label": "2024 Altista/Mista",
+      "start": "2024-01-01",
+      "end": "2025-01-01"
+    }
+  ],
+  "symbols_requested": [
+    "BTCUSDT",
+    "XRPUSDT",
+    "CATIUSDT",
+    "SKYAIUSDT",
+    "MOVEUSDT",
+    "HYPEUSDT",
+    "NEARUSDT",
+    "HOMEUSDT",
+    "PEPEUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "INITUSDT",
+    "STRKUSDT",
+    "WLDUSDT",
+    "SUIUSDT",
+    "ONDOUSDT",
+    "TAOUSDT",
+    "MEUSDT",
+    "BNBUSDT",
+    "ADAUSDT"
+  ],
+  "symbols_available_2024": 17,
+  "symbols_excluded_2024": [
+    "INITUSDT",
+    "HOMEUSDT",
+    "SKYAIUSDT"
+  ],
+  "filter_modes": [
+    "4H_EMA200_CAUSAL",
+    "LOCAL_EMA100_CAUSAL",
+    "NO_MACRO_FILTER"
+  ],
+  "arms": [
+    "C09_LS|2H|hybrid_p50_2_0r",
+    "C09_LS|2H|fixed_2_0r",
+    "S60_LS|2H|hybrid_p50_2_0r",
+    "S60_LS|2H|fixed_2_0r",
+    "S32_LS|2H|fixed_2_0r",
+    "S32_LS|2H|fixed_4_0r",
+    "C43_LS|2H|fixed_2_0r",
+    "S43_LS|2H|fixed_2_0r",
+    "C34_LS|30m|fixed_3_5r",
+    "C51_LS|30m|fixed_3_5r",
+    "C35_LS|30m|hybrid_p50_2_0r",
+    "S20_LS|30m|hybrid_p50_2_0r"
+  ],
+  "caveats": [
+    "maker_taker_ohlcv: simula\u00e7\u00e3o em barras OHLCV n\u00e3o modela posi\u00e7\u00e3o na fila do livro, execu\u00e7\u00e3o parcial nem n\u00e3o-preenchimento (non-fill) de ordens limite maker.",
+    "availability_2024: moedas listadas ap\u00f3s 2024-01-01 participam apenas a partir de seus candles reais dispon\u00edveis (zero imputa\u00e7\u00e3o); moedas inexistentes em 2024 s\u00e3o exclu\u00eddas exclusivamente da janela W2_2024 e documentadas em availability_2024.csv."
+  ],
+  "counts": {
+    "data_quality_rows": 200,
+    "availability_rows": 40,
+    "bidirectional_results_rows": 576
+  }
+}
