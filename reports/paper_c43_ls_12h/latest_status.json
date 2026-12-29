@@ -1,0 +1,56 @@
+{
+  "already_processed_bar": false,
+  "cycles_completed": 1,
+  "exit_mode": "fixed_3_5r",
+  "forming_bars_discarded": 0,
+  "incomplete_htf_windows_discarded": 141,
+  "last_closed_2h_close_utc": "2026-12-29T00:00:00Z",
+  "last_closed_bar_close_utc": "2026-12-29T00:00:00Z",
+  "live_trading_enabled": false,
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "misaligned_1h_bars_discarded": 0,
+  "nan_convergence_skipped": 0,
+  "profiles_summary": {
+    "reference_20_5x": {
+      "cash_usdt": 20.0,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.0,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 0,
+      "total_real_funding_usdt": 0.0
+    },
+    "reference_50_5x": {
+      "cash_usdt": 50.0,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.0,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 0,
+      "total_real_funding_usdt": 0.0
+    },
+    "reference_50_5x_1pct": {
+      "cash_usdt": 50.0,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.0,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 0,
+      "total_real_funding_usdt": 0.0
+    }
+  },
+  "side_mode": "LONG_AND_SHORT",
+  "signals_detected_count": 0,
+  "signals_top5": [],
+  "state_sha256": "bfa661abe2b402668222acb1e4a95ad82e9c97cdbb8fa3f4d24370635162d181",
+  "strategy": "C43_LS_3_5R",
+  "strategy_id": "C43",
+  "symbols_scanned_with_closed_2h": 137,
+  "symbols_scanned_with_closed_bar": 137,
+  "tie_breaker": "volume_24h",
+  "timeframe": "12H",
+  "universe_funnel": {
+    "clean_crypto_perpetuals": 904,
+    "eligible_dynamic_universe": 139,
+    "total_active_usdt_futures": 927,
+    "vol_24h_ge_1m": 146
+  },
+  "updated_utc": "2026-12-29T10:43:02Z"
+}
