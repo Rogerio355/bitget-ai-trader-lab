@@ -1,0 +1,1 @@
+smoke_run=2026-12-29T10:42:00Z lote15_htf_scanners=C43_LS_3_5R,S32_LS_HYBRID,S14_LS_2R
