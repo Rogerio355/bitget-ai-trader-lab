@@ -1,10 +1,10 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 1,
+  "cycles_completed": 2,
   "exit_mode": "hybrid_p50_2_0r_be_trail",
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-28T23:00:00Z",
-  "last_closed_bar_close_utc": "2026-12-28T23:00:00Z",
+  "last_closed_2h_close_utc": "2026-12-29T06:30:00Z",
+  "last_closed_bar_close_utc": "2026-12-29T06:30:00Z",
   "live_trading_enabled": false,
   "macro_filter": "LOCAL_EMA100_CAUSAL",
   "profiles_summary": {
@@ -36,18 +36,18 @@
   "side_mode": "SHORT",
   "signals_detected_count": 0,
   "signals_top5": [],
-  "state_sha256": "6f44698322643ffec362a7584deace6844fb91a984aaf3cfa2b67e28a586bb1e",
+  "state_sha256": "ce670ee5cbad98535e7b506587908425d822ed1763b100a7c6e6ce5a93cfa49a",
   "strategy": "C35_SHORT_HYBRID",
   "strategy_id": "C35",
-  "symbols_scanned_with_closed_2h": 147,
-  "symbols_scanned_with_closed_bar": 147,
+  "symbols_scanned_with_closed_2h": 141,
+  "symbols_scanned_with_closed_bar": 141,
   "tie_breaker": "volume_24h",
   "timeframe": "30m",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 147,
+    "eligible_dynamic_universe": 141,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 154
+    "vol_24h_ge_1m": 148
   },
-  "updated_utc": "2026-12-28T23:26:15Z"
+  "updated_utc": "2026-12-29T06:58:37Z"
 }
