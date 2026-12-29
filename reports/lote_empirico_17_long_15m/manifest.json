@@ -1,0 +1,128 @@
+{
+  "batch": "lote_empirico_17_long_15m_multi_regime",
+  "git_commit_sha": "d1562501d07e846bba2ecc6835c6f4f7b5f65419",
+  "generated_at_utc": "2026-12-29T17:22:38Z",
+  "live_trading_enabled": false,
+  "holdout_unlocked": false,
+  "timeframe": "15m",
+  "side_mode": "LONG",
+  "symbols_available_by_window": {
+    "W1_2025_2026_BEAR_MIX": 20,
+    "W2_2024_BULL_MIX": 17
+  },
+  "symbols_excluded_2024": [
+    "INITUSDT",
+    "SKYAIUSDT",
+    "HOMEUSDT"
+  ],
+  "filters": [
+    "4H_EMA200_CAUSAL",
+    "LOCAL_EMA100_CAUSAL"
+  ],
+  "exit_modes": [
+    "fixed_2_0r",
+    "fixed_3_5r",
+    "hybrid_p50_2_0r_be_trail"
+  ],
+  "exec_modes": [
+    "taker_taker",
+    "maker_taker"
+  ],
+  "phase2_selected": [
+    [
+      "C28",
+      "fixed_3_5r",
+      "4H_EMA200_CAUSAL"
+    ],
+    [
+      "C50",
+      "fixed_3_5r",
+      "4H_EMA200_CAUSAL"
+    ],
+    [
+      "C34",
+      "fixed_3_5r",
+      "4H_EMA200_CAUSAL"
+    ]
+  ],
+  "caveats": [
+    "maker_taker_ohlcv: simula\u00e7\u00e3o em barras OHLCV n\u00e3o modela posi\u00e7\u00e3o na fila do livro de ofertas, execu\u00e7\u00e3o parcial nem n\u00e3o-preenchimento (non-fill) de ordens limite maker; stop-loss, trailing e breakeven s\u00e3o sempre executados como taker (0,06% / 3 bps).",
+    "availability_2024: moedas listadas ap\u00f3s 2024-01-01 participam apenas com seus candles reais dispon\u00edveis (zero imputa\u00e7\u00e3o); INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024 e s\u00e3o documentadas em availability_2024.csv.",
+    "no_new_holdout_unlocked: estudo multi-regime sobre W1_2025_2026_BEAR_MIX e W2_2024_BULL_MIX sem desbloquear nenhum holdout novo.",
+    "baseline_30m_reference: deltas contra C34_LONG_3_5R | 30m utilizam os resultados exatos auditados no Lote 16 (mesmas janelas W1/W2, mesmas moedas, mesmos perfis e custos)."
+  ],
+  "counts": {
+    "data_quality_rows": 120,
+    "availability_rows": 40,
+    "phase1_templates": 122,
+    "phase1_configs_evaluated": 1464,
+    "phase1_per_symbol_rows": 41674,
+    "phase1_survivors_total": 2,
+    "phase1_survivors_taker_taker": 0,
+    "phase1_survivors_maker_taker": 2,
+    "phase2_candidates_count": 3,
+    "phase2_portfolio_simulations": 24,
+    "phase2_liquidations": 0
+  },
+  "top_10_taker_taker": [],
+  "top_10_maker_taker": [
+    {
+      "strategy_id": "C28",
+      "exit_mode": "fixed_3_5r",
+      "filter_mode": "4H_EMA200_CAUSAL",
+      "exec_mode": "maker_taker",
+      "passes_phase1_gate": true,
+      "both_st03_positive": false,
+      "min_er": 0.0032,
+      "min_pf": 1.0038,
+      "avg_er": 0.0419,
+      "w1_trades": 2002,
+      "w1_pct_coins_pos": 60.0,
+      "w1_win_rate_pct": 24.98,
+      "w1_net_usdt": 635.47,
+      "w1_pf": 1.0038,
+      "w1_er": 0.0032,
+      "w1_st01_usdt": -836.73,
+      "w1_st03_usdt": -3781.13,
+      "w1_liqs": 0,
+      "w2_trades": 1258,
+      "w2_pct_coins_pos": 64.71,
+      "w2_win_rate_pct": 26.07,
+      "w2_net_usdt": 10153.77,
+      "w2_pf": 1.1001,
+      "w2_er": 0.0807,
+      "w2_st01_usdt": 9209.92,
+      "w2_st03_usdt": 7322.23,
+      "w2_liqs": 0
+    },
+    {
+      "strategy_id": "C50",
+      "exit_mode": "fixed_3_5r",
+      "filter_mode": "4H_EMA200_CAUSAL",
+      "exec_mode": "maker_taker",
+      "passes_phase1_gate": true,
+      "both_st03_positive": false,
+      "min_er": 0.0005,
+      "min_pf": 1.0006,
+      "avg_er": 0.0611,
+      "w1_trades": 1113,
+      "w1_pct_coins_pos": 65.0,
+      "w1_win_rate_pct": 23.63,
+      "w1_net_usdt": 50.76,
+      "w1_pf": 1.0006,
+      "w1_er": 0.0005,
+      "w1_st01_usdt": -893.82,
+      "w1_st03_usdt": -2782.99,
+      "w1_liqs": 0,
+      "w2_trades": 585,
+      "w2_pct_coins_pos": 58.82,
+      "w2_win_rate_pct": 26.15,
+      "w2_net_usdt": 7118.61,
+      "w2_pf": 1.1562,
+      "w2_er": 0.1217,
+      "w2_st01_usdt": 6555.27,
+      "w2_st03_usdt": 5428.59,
+      "w2_liqs": 0
+    }
+  ]
+}
