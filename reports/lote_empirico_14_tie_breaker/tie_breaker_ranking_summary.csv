@@ -1,0 +1,6 @@
+scope,tie_breaker,slices_count,avg_rank_ret,wins_rank_1,beats_vol24h_count,avg_trades,avg_net_return_pct,avg_delta_ret_pct_vs_vol24h,avg_pf,avg_delta_pf_vs_vol24h,avg_expectancy_r,avg_delta_er_vs_vol24h,avg_max_dd_pct,avg_delta_dd_vs_vol24h,total_liquidations,avg_stress_001_pct,avg_stress_003_pct,avg_delta_st03_pct_vs_vol24h,total_rej_maxP
+ALL_WINDOWS,adx_14_desc,44,2.909,7,24,405.4,349.42,154.12,1.1684,0.0142,0.1134,0.0052,36.54,0.69,0,332.61,298.99,139.22,43516
+ALL_WINDOWS,signal_body_atr_desc,44,2.909,11,24,404.0,200.15,4.84,1.1766,0.0224,0.1146,0.0065,36.61,0.76,0,187.67,162.71,2.94,43558
+ALL_WINDOWS,distance_ema200_4h_desc,44,2.932,1,28,410.0,324.63,129.33,1.1729,0.0187,0.1128,0.0046,35.77,-0.08,0,310.85,283.3,123.53,43303
+ALL_WINDOWS,atr_pct_desc,44,2.955,14,25,407.8,358.27,162.96,1.1613,0.0071,0.1119,0.0038,35.24,-0.61,0,342.31,310.39,150.62,43372
+ALL_WINDOWS,volume_24h,44,3.295,11,0,404.9,195.3,0.0,1.1542,0.0,0.1081,0.0,35.86,0.0,0,183.46,159.77,0.0,43549
