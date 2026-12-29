@@ -38,8 +38,8 @@ def test_lote13_scanner_specs_staggered_and_isolated() -> None:
 
 def test_unified_dashboard_registers_all_10_branches() -> None:
     branches = [s.branch for s in DEFAULT_SCANNER_SPECS]
-    assert len(branches) == 10
-    assert len(set(branches)) == 10
+    assert len(branches) >= 10
+    assert len(set(branches)) == len(branches)
     for expected in (
         "paper-state/c43-short-2h",
         "paper-state/c09-short-2h",

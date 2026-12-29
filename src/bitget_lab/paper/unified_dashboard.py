@@ -117,6 +117,30 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "CANDLES_HYBRID",
         "30m",
     ),
+    ScannerBranchSpec(
+        "paper-state/c43-ls-12h",
+        "reports/paper_c43_ls_12h",
+        "state/paper_c43_ls_12h",
+        "40 */12 * * *",
+        "CANDLES_HTF",
+        "12H",
+    ),
+    ScannerBranchSpec(
+        "paper-state/s32-ls-6h",
+        "reports/paper_s32_ls_6h",
+        "state/paper_s32_ls_6h",
+        "50 */6 * * *",
+        "MA_TRIPLE_HTF",
+        "6H",
+    ),
+    ScannerBranchSpec(
+        "paper-state/s14-ls-6h",
+        "reports/paper_s14_ls_6h",
+        "state/paper_s14_ls_6h",
+        "55 */6 * * *",
+        "MA_CROSS_HTF",
+        "6H",
+    ),
 )
 
 
@@ -270,7 +294,7 @@ def write_unified_reports(payload: dict[str, Any], output_dir: Path) -> None:
     )
 
     lines: list[str] = [
-        "# Painel Global Unificado — Scanners Paper Trading `2H` & `30m` (Read-Only)",
+        "# Painel Global Unificado — Scanners Paper Trading `HTF`, `2H` & `30m` (Read-Only)",
         "",
         f"- **Gerado em (UTC):** `{payload['generated_utc']}`",
         f"- **Scanners consolidados:** `{payload['scanners_count']}`",
