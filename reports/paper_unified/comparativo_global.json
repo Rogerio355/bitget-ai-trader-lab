@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-28T23:33:39Z",
+  "generated_utc": "2026-12-29T02:05:41Z",
   "live_trading_enabled": false,
   "scanners": [
     {
       "branch": "paper-state/c43-short-2h",
       "cron_utc": "5 */2 * * *",
-      "cycles_completed": 9,
+      "cycles_completed": 10,
       "family": "CANDLES",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-28T16:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-29T00:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -52,11 +52,11 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "441d25d5a91491ec",
+      "state_sha256_short": "4392ad112d248c81",
       "strategy": "C43_SHORT_2R",
-      "symbols_scanned": 143,
+      "symbols_scanned": 146,
       "timeframe": "2H",
-      "updated_utc": "2026-12-28T16:19:02Z"
+      "updated_utc": "2026-12-29T01:46:05Z"
     },
     {
       "branch": "paper-state/c09-short-2h",
@@ -285,10 +285,10 @@
     {
       "branch": "paper-state/s32-short-2h",
       "cron_utc": "30 */2 * * *",
-      "cycles_completed": 1,
+      "cycles_completed": 2,
       "family": "MA_TRIPLE",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-28T10:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-28T22:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -332,11 +332,11 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "982909910b3560c4",
+      "state_sha256_short": "6174e4903b61ea2e",
       "strategy": "S32_SHORT_ATR2R",
-      "symbols_scanned": 126,
+      "symbols_scanned": 148,
       "timeframe": "2H",
-      "updated_utc": "2026-12-28T11:14:58Z"
+      "updated_utc": "2026-12-28T23:55:41Z"
     },
     {
       "branch": "paper-state/c43-ls-2h",
