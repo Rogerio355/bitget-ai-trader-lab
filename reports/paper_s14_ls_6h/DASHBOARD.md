@@ -1,21 +1,21 @@
 # Paper Trading Scanner — `S14_LS_2R` `6H` (Read-Only)
 
-- **Atualizado em (UTC):** `2026-12-29T10:43:07Z`
-- **Último candle `6H` fechado (UTC):** `2026-12-29T06:00:00Z`
+- **Atualizado em (UTC):** `2026-12-29T20:31:43Z`
+- **Último candle `6H` fechado (UTC):** `2026-12-29T18:00:00Z`
 - **Estratégia / Lado:** `S14` (`LONG_AND_SHORT`)
 - **Saída:** `fixed_2_0r` (Fixo 2.0R)
 - **Filtro causal:** `4H_EMA200_CAUSAL` | **Desempate:** `volume_24h`
-- **Agregação:** `aggregate_1h_to_htf(hours=6)` (lookback `1800h`, incompletas desc.: `142`, 1H desalinhadas: `0`)
+- **Agregação:** `aggregate_1h_to_htf(hours=6)` (lookback `1800h`, incompletas desc.: `138`, 1H desalinhadas: `0`)
 - **Cron UTC:** `55 */6 * * *` | **Branch:** `paper-state/s14-ls-6h`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)
-- **Ciclos concluídos:** `1`
-- **SHA-256 estado:** `9330265272d3ad7921a5c3e475b9d5b55a90cb0c6d45c6cf6ebb42b46c24c660`
+- **Ciclos concluídos:** `2`
+- **SHA-256 estado:** `ce6d57c519bd5ab92cd77986484d46859daecac3cc941b3b9694e282bd331bfb`
 
 ## Funil de Universo Dinâmico
 - Contratos USDT-FUTURES ativos: `927`
 - Perpétuos cripto limpos: `904`
-- Vol 24h >= US\$ 1M: `146`
-- Elegíveis (vol 24h >= US\$ 1M e min_notional <= US\$ 5,00): `139`
+- Vol 24h >= US\$ 1M: `144`
+- Elegíveis (vol 24h >= US\$ 1M e min_notional <= US\$ 5,00): `137`
 
 ## Perfis de Observação (máx. 2 posições simultâneas, `taker_taker`)
 
