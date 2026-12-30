@@ -1,8 +1,8 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 12,
+  "cycles_completed": 13,
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-30T10:00:00Z",
+  "last_closed_2h_close_utc": "2026-12-30T18:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -33,16 +33,16 @@
   },
   "signals_detected_count": 0,
   "signals_top5": [],
-  "state_sha256": "f23af3dedc4ade8ed1938a51f8a5773165b32a57e1811cae6fb754199b460586",
+  "state_sha256": "ccd9d522b52e439c1a9634b4ba3b1915921afe2fe85c1ff90c17efb7a9421832",
   "strategy": "C09_SHORT_2R",
-  "symbols_scanned_with_closed_2h": 127,
+  "symbols_scanned_with_closed_2h": 135,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 127,
+    "eligible_dynamic_universe": 135,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 135
+    "vol_24h_ge_1m": 144
   },
-  "updated_utc": "2026-12-30T11:46:09Z"
+  "updated_utc": "2026-12-30T19:26:12Z"
 }
