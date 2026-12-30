@@ -1,12 +1,12 @@
 # Paper Trading Scanner — `S60_SHORT_ATR2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2026-12-30T02:51:46Z`
-- **Último candle 2H fechado avaliado (UTC):** `2026-12-30T02:00:00Z`
-- **Ciclos concluídos:** `7`
+- **Última atualização (UTC):** `2026-12-30T12:03:49Z`
+- **Último candle 2H fechado avaliado (UTC):** `2026-12-30T12:00:00Z`
+- **Ciclos concluídos:** `8`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `S60_SHORT_ATR2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `122` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `d561cf2ef44d9133...`
+- **Universo dinâmico:** `131` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `4e07c3caa493f25c...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
