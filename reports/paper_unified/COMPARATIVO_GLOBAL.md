@@ -1,7 +1,7 @@
 # Painel Global Unificado — Scanners Paper Trading `HTF`, `2H` & `30m` (Read-Only)
 
-- **Gerado em (UTC):** `2026-12-30T07:14:19Z`
-- **Scanners consolidados:** `13`
+- **Gerado em (UTC):** `2026-12-30T10:13:45Z`
+- **Scanners consolidados:** `14`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)
 - **Fonte:** branches `paper-state/*` (descoberta automática, sem modificar scanners)
 
@@ -16,12 +16,13 @@
 | `S60_SHORT_ATR2R` | `2H` | `ICHIMOKU` | `25 */2 * * *` | `2026-12-30T02:00:00Z` | 7 | 122 | 0 | 0 | `OK` |
 | `S32_SHORT_ATR2R` | `2H` | `MA_TRIPLE` | `30 */2 * * *` | `2026-12-30T06:00:00Z` | 6 | 122 | 0 | 0 | `OK` |
 | `C43_LS_2R` | `2H` | `CANDLES_LS` | `35 */2 * * *` | `2026-12-30T06:00:00Z` | 5 | 122 | 0 | 0 | `OK` |
-| `C34_LONG_3_5R` | `30m` | `CANDLES_LONG` | `02,32 * * * *` | `2026-12-30T02:00:00Z` | 5 | 125 | 0 | 0 | `OK` |
+| `C34_LONG_3_5R` | `30m` | `CANDLES_LONG` | `02,32 * * * *` | `2026-12-30T09:00:00Z` | 6 | 125 | 0 | 0 | `OK` |
 | `C51_SHORT_3_5R` | `30m` | `CANDLES_SHORT` | `07,37 * * * *` | `2026-12-30T02:30:00Z` | 5 | 122 | 0 | 0 | `OK` |
-| `C35_SHORT_HYBRID` | `30m` | `CANDLES_HYBRID` | `12,42 * * * *` | `2026-12-30T02:30:00Z` | 5 | 123 | 0 | 0 | `OK` |
-| `C43_LS_3_5R` | `12H` | `CANDLES_HTF` | `40 */12 * * *` | `2026-12-29T12:00:00Z` | 2 | 136 | 0 | 0 | `OK` |
-| `S32_LS_HYBRID` | `6H` | `MA_TRIPLE_HTF` | `50 */6 * * *` | `2026-12-29T18:00:00Z` | 2 | 134 | 0 | 0 | `OK` |
-| `S14_LS_2R` | `6H` | `MA_CROSS_HTF` | `55 */6 * * *` | `2026-12-29T18:00:00Z` | 2 | 136 | 0 | 0 | `OK` |
+| `C35_SHORT_HYBRID` | `30m` | `CANDLES_HYBRID` | `12,42 * * * *` | `2026-12-30T09:30:00Z` | 6 | 125 | 0 | 0 | `OK` |
+| `C43_LS_3_5R` | `12H` | `CANDLES_HTF` | `40 */12 * * *` | `2026-12-30T00:00:00Z` | 3 | 123 | 0 | 0 | `OK` |
+| `S32_LS_HYBRID` | `6H` | `MA_TRIPLE_HTF` | `50 */6 * * *` | `2026-12-30T06:00:00Z` | 3 | 122 | 0 | 0 | `OK` |
+| `S14_LS_2R` | `6H` | `MA_CROSS_HTF` | `55 */6 * * *` | `2026-12-30T06:00:00Z` | 3 | 122 | 0 | 0 | `OK` |
+| `C05_LONG_HYBRID` | `4H` | `CANDLES_LONG_HTF` | `22 */4 * * *` | `2026-12-30T08:00:00Z` | 1 | 124 | 0 | 0 | `OK` |
 
 ## 2. Comparativo — Perfil `reference_50_5x` (US\$ 50,00 · 5x · risco 2%)
 
@@ -40,6 +41,7 @@
 | `C43_LS_3_5R` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 | `S32_LS_HYBRID` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 | `S14_LS_2R` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
+| `C05_LONG_HYBRID` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 
 ## 3. Comparativo — Perfil `reference_20_5x` (US\$ 20,00 · 5x · risco 2%)
 
@@ -58,6 +60,7 @@
 | `C43_LS_3_5R` | US\$ 20.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 | `S32_LS_HYBRID` | US\$ 20.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 | `S14_LS_2R` | US\$ 20.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
+| `C05_LONG_HYBRID` | US\$ 20.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 
 ## 4. Comparativo — Perfil `reference_50_5x_1pct` (US\$ 50,00 · 5x · risco 1%)
 
@@ -76,3 +79,4 @@
 | `C43_LS_3_5R` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 | `S32_LS_HYBRID` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
 | `S14_LS_2R` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
+| `C05_LONG_HYBRID` | US\$ 50.00 | +0.00% | 0/2 | 0 | — | — | +0.0000 | 0.00% | 0 |
