@@ -78,7 +78,7 @@ class HtfPaperScannerSpec:
 
     scanner_id: str
     strategy_id: str
-    timeframe: Literal["6H", "12H"]
+    timeframe: Literal["4H", "6H", "12H"]
     hours_per_bar: int
     side_mode: SideMode
     exit_mode: ExitModeSpec
@@ -278,7 +278,8 @@ def run_lote15_paper_scanner_cycle(
     scan_syms = sorted(set(contracts_map.keys()) | open_syms)
 
     start_ms = last_close_ms - spec.lookback_1h_hours * ONE_HOUR_MS
-    start_4h_ms = last_close_ms - 260 * FOUR_HOURS_MS
+    macro_4h_bars = max(260, spec.lookback_1h_hours // 4)
+    start_4h_ms = last_close_ms - macro_4h_bars * FOUR_HOURS_MS
 
     latest_bar_by_sym: dict[str, OHLCVBar] = {}
     atr_by_sym: dict[str, float] = {}
