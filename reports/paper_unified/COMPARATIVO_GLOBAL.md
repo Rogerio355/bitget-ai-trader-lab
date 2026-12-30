@@ -1,6 +1,6 @@
 # Painel Global Unificado — Scanners Paper Trading `HTF`, `2H` & `30m` (Read-Only)
 
-- **Gerado em (UTC):** `2026-12-30T10:13:45Z`
+- **Gerado em (UTC):** `2026-12-30T19:53:35Z`
 - **Scanners consolidados:** `14`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)
 - **Fonte:** branches `paper-state/*` (descoberta automática, sem modificar scanners)
@@ -9,16 +9,16 @@
 
 | Scanner | TF | Família | Cron (UTC) | Último Candle | Ciclos | Moedas | Sinais | Forming Desc. | SHA-256 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `C43_SHORT_2R` | `2H` | `CANDLES` | `5 */2 * * *` | `2026-12-30T06:00:00Z` | 14 | 122 | 0 | 0 | `OK` |
-| `C09_SHORT_2R` | `2H` | `CANDLES` | `10 */2 * * *` | `2026-12-30T02:00:00Z` | 11 | 123 | 0 | 0 | `OK` |
-| `S43_SHORT_ATR2R` | `2H` | `OSCILLATOR` | `15 */2 * * *` | `2026-12-30T02:00:00Z` | 11 | 121 | 0 | 0 | `OK` |
-| `COMBINED_1C_1O_SHORT_2R` | `2H` | `COMBINED_1C_1O` | `20 */2 * * *` | `2026-12-30T02:00:00Z` | 9 | 121 | 0 | 0 | `OK` |
-| `S60_SHORT_ATR2R` | `2H` | `ICHIMOKU` | `25 */2 * * *` | `2026-12-30T02:00:00Z` | 7 | 122 | 0 | 0 | `OK` |
-| `S32_SHORT_ATR2R` | `2H` | `MA_TRIPLE` | `30 */2 * * *` | `2026-12-30T06:00:00Z` | 6 | 122 | 0 | 0 | `OK` |
-| `C43_LS_2R` | `2H` | `CANDLES_LS` | `35 */2 * * *` | `2026-12-30T06:00:00Z` | 5 | 122 | 0 | 0 | `OK` |
-| `C34_LONG_3_5R` | `30m` | `CANDLES_LONG` | `02,32 * * * *` | `2026-12-30T09:00:00Z` | 6 | 125 | 0 | 0 | `OK` |
-| `C51_SHORT_3_5R` | `30m` | `CANDLES_SHORT` | `07,37 * * * *` | `2026-12-30T02:30:00Z` | 5 | 122 | 0 | 0 | `OK` |
-| `C35_SHORT_HYBRID` | `30m` | `CANDLES_HYBRID` | `12,42 * * * *` | `2026-12-30T09:30:00Z` | 6 | 125 | 0 | 0 | `OK` |
+| `C43_SHORT_2R` | `2H` | `CANDLES` | `5 */2 * * *` | `2026-12-30T14:00:00Z` | 15 | 132 | 0 | 0 | `OK` |
+| `C09_SHORT_2R` | `2H` | `CANDLES` | `10 */2 * * *` | `2026-12-30T18:00:00Z` | 13 | 135 | 0 | 0 | `OK` |
+| `S43_SHORT_ATR2R` | `2H` | `OSCILLATOR` | `15 */2 * * *` | `2026-12-30T18:00:00Z` | 13 | 134 | 0 | 0 | `OK` |
+| `COMBINED_1C_1O_SHORT_2R` | `2H` | `COMBINED_1C_1O` | `20 */2 * * *` | `2026-12-30T18:00:00Z` | 11 | 135 | 0 | 0 | `OK` |
+| `S60_SHORT_ATR2R` | `2H` | `ICHIMOKU` | `25 */2 * * *` | `2026-12-30T18:00:00Z` | 9 | 135 | 0 | 0 | `OK` |
+| `S32_SHORT_ATR2R` | `2H` | `MA_TRIPLE` | `30 */2 * * *` | `2026-12-30T16:00:00Z` | 7 | 129 | 0 | 0 | `OK` |
+| `C43_LS_2R` | `2H` | `CANDLES_LS` | `35 */2 * * *` | `2026-12-30T16:00:00Z` | 6 | 129 | 0 | 0 | `OK` |
+| `C34_LONG_3_5R` | `30m` | `CANDLES_LONG` | `02,32 * * * *` | `2026-12-30T17:00:00Z` | 7 | 131 | 0 | 0 | `OK` |
+| `C51_SHORT_3_5R` | `30m` | `CANDLES_SHORT` | `07,37 * * * *` | `2026-12-30T18:00:00Z` | 7 | 132 | 0 | 0 | `OK` |
+| `C35_SHORT_HYBRID` | `30m` | `CANDLES_HYBRID` | `12,42 * * * *` | `2026-12-30T17:30:00Z` | 7 | 132 | 0 | 0 | `OK` |
 | `C43_LS_3_5R` | `12H` | `CANDLES_HTF` | `40 */12 * * *` | `2026-12-30T00:00:00Z` | 3 | 123 | 0 | 0 | `OK` |
 | `S32_LS_HYBRID` | `6H` | `MA_TRIPLE_HTF` | `50 */6 * * *` | `2026-12-30T06:00:00Z` | 3 | 122 | 0 | 0 | `OK` |
 | `S14_LS_2R` | `6H` | `MA_CROSS_HTF` | `55 */6 * * *` | `2026-12-30T06:00:00Z` | 3 | 122 | 0 | 0 | `OK` |
