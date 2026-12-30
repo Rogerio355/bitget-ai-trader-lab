@@ -1,0 +1,99 @@
+name: Paper Trading Shadow Scanner — E2_HTF_ONLY (4H+6H, Read-Only)
+
+# 15º scanner multi-ativo independente em Paper Trading SOMENTE LEITURA (LIVE_TRADING_ENABLED = False).
+# Ensemble E2_HTF_ONLY (C05_LONG_HYBRID 4H + S32_LS_HYBRID 6H + S14_LS_2R 6H) disputando os mesmos 2 slots.
+# Zero API keys; zero ordens reais; 4H_EMA200_CAUSAL, tie_breaker="volume_24h", taker_taker.
+# Lookback 1H de 1800h (900x 2H, 450x 4H, 300x 6H -> SMA200/EMA200 convergidas sem NaN).
+# Cron "33 */2 * * *" (MDC de 4H e 6H = 2H, captura todos os fechamentos 00/04/06/08/12/16/18/20Z sem colisão).
+on:
+  workflow_dispatch:
+    inputs:
+      max_symbols:
+        description: "Opcional: limitar universo (vazio = universo dinâmico completo)"
+        required: false
+        default: ""
+      persist_state:
+        description: "Persistir estado/dashboard na branch paper-state/e2-htf-only-shadow"
+        required: true
+        type: boolean
+        default: true
+  schedule:
+    - cron: "33 */2 * * *"
+  push:
+    branches:
+      - feat/scanner-e2-htf-only-shadow
+    paths:
+      - batch_triggers/paper_e2_htf_only_shadow_smoke.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-e2-htf-only-shadow-scanner
+  cancel-in-progress: false
+
+jobs:
+  paper-scanner:
+    name: E2_HTF_ONLY Shadow Paper Scanner (3 Profiles, Read-Only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Restore previous SHA-256 state from paper-state/e2-htf-only-shadow (if exists)
+        run: |
+          if git ls-remote --exit-code --heads origin paper-state/e2-htf-only-shadow >/dev/null 2>&1; then
+            git fetch -q origin paper-state/e2-htf-only-shadow
+            git checkout FETCH_HEAD -- state/paper_e2_htf_only_shadow reports/paper_e2_htf_only_shadow 2>/dev/null || true
+          fi
+      - name: Run E2_HTF_ONLY shadow cycle (read-only)
+        env:
+          MAX_SYMBOLS: ${{ inputs.max_symbols || '' }}
+        run: |
+          set -o pipefail
+          EXTRA_ARGS=""
+          if [ -n "$MAX_SYMBOLS" ]; then EXTRA_ARGS="--max-symbols $MAX_SYMBOLS"; fi
+          python scripts/run_paper_e2_htf_only_shadow.py $EXTRA_ARGS 2>&1 | tee paper_e2_htf_only_shadow.log
+      - name: Upload snapshot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-e2-htf-only-shadow-${{ github.run_id }}
+          path: |
+            state/paper_e2_htf_only_shadow/
+            reports/paper_e2_htf_only_shadow/
+            paper_e2_htf_only_shadow.log
+          retention-days: 14
+      - name: Persist state and DASHBOARD.md to paper-state/e2-htf-only-shadow
+        if: success() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.persist_state == true)
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/paper_pub
+          cp -r state/paper_e2_htf_only_shadow /tmp/paper_pub/state_dir
+          cp -r reports/paper_e2_htf_only_shadow /tmp/paper_pub/reports_dir
+          rm -rf state/paper_e2_htf_only_shadow reports/paper_e2_htf_only_shadow
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin paper-state/e2-htf-only-shadow >/dev/null 2>&1; then
+            git fetch -q origin paper-state/e2-htf-only-shadow
+            git checkout -B paper-state/e2-htf-only-shadow FETCH_HEAD
+          else
+            git checkout --orphan paper-state/e2-htf-only-shadow
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          mkdir -p state/paper_e2_htf_only_shadow reports/paper_e2_htf_only_shadow
+          cp -r /tmp/paper_pub/state_dir/* state/paper_e2_htf_only_shadow/
+          cp -r /tmp/paper_pub/reports_dir/* reports/paper_e2_htf_only_shadow/
+          git add state/paper_e2_htf_only_shadow reports/paper_e2_htf_only_shadow
+          if ! git diff --cached --quiet; then
+            git commit -m "paper(e2-htf-only-shadow): cycle run ${RUN_ID} (read-only, SHA-256 verified)"
+            git push origin paper-state/e2-htf-only-shadow
+          fi

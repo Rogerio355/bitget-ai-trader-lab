@@ -73,14 +73,15 @@ def test_lote15_specs_crons_branches_and_workflows() -> None:
         assert cron in txt
 
 
-def test_unified_dashboard_registers_all_14_scanners() -> None:
-    assert len(DEFAULT_SCANNER_SPECS) == 14
+def test_unified_dashboard_registers_all_15_scanners() -> None:
+    assert len(DEFAULT_SCANNER_SPECS) == 15
     branches = {s.branch for s in DEFAULT_SCANNER_SPECS}
     assert {
         "paper-state/c43-ls-12h",
         "paper-state/s32-ls-6h",
         "paper-state/s14-ls-6h",
         "paper-state/c05-long-4h",
+        "paper-state/e2-htf-only-shadow",
     }.issubset(branches)
 
 
