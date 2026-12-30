@@ -1,0 +1,53 @@
+{
+  "batch": "lote_empirico_20_risco_ensembles",
+  "git_commit_sha": "3f145cd2b96618dec393de268f0659535d2bfbb1",
+  "generated_at_utc": "2026-12-30T20:50:56Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "holdout_unlocked": false,
+  "exec_mode": "taker_taker",
+  "exec_grid_timeframe": "30m",
+  "leverage": 5.0,
+  "max_simultaneous_positions": 2,
+  "tie_breaker": "volume_24h",
+  "capitals_usdt": [
+    50.0,
+    20.0
+  ],
+  "risk_pct_grid": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "mc_simulations": 1000,
+  "mc_seed": 20261230,
+  "symbols_by_window": {
+    "W1_2025_2026_BEAR_MIX": 20,
+    "W2_2024_BULL_MIX": 17
+  },
+  "ensembles": {
+    "E2_CORE_BALANCEADO": [
+      "C05_LONG_HYBRID_4H",
+      "C34_LONG_3_5R_30M",
+      "C51_SHORT_3_5R_30M",
+      "C35_SHORT_HYBRID_30M"
+    ],
+    "E2_HTF_ONLY": [
+      "C05_LONG_HYBRID_4H",
+      "S32_LS_HYBRID_6H",
+      "S14_LS_2R_6H"
+    ]
+  },
+  "counts": {
+    "portfolio_rows": 24,
+    "attribution_rows": 84,
+    "monte_carlo_rows": 24
+  },
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP \u00e0 Bitget; 100% cache local do Lote 13.",
+    "native_production_stops: C05/C34/C51/C35 usam stop expl\u00edcito nativo; S32/S14 usam ATR(14)*2.0x nativo.",
+    "mixed_tf_execution_grid: ambos os ensembles rodam na grade fechada de 30m com arm_ts = close_timestamp_ms da barra nativa e trailing apenas no fechamento nativo.",
+    "mc_compounded_r_vs_additive: simula\u00e7\u00e3o composta em R aplica risco % constante sobre o equity corrente usando r_mult real dos trades fechados; bootstrap aditivo soma PnL em USDT (onde perdas compostas tardias podem atingir piso 0).",
+    "availability_2024: INITUSDT, HOMEUSDT e SKYAIUSDT ausentes em W2_2024 (zero imputa\u00e7\u00e3o)."
+  ]
+}
