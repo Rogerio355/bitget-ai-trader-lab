@@ -141,6 +141,14 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "MA_CROSS_HTF",
         "6H",
     ),
+    ScannerBranchSpec(
+        "paper-state/c05-long-4h",
+        "reports/paper_c05_long_4h",
+        "state/paper_c05_long_4h",
+        "22 */4 * * *",
+        "CANDLES_LONG_HTF",
+        "4H",
+    ),
 )
 
 
