@@ -75,7 +75,11 @@ def _make_fake_http(hours_back: int) -> Any:
         st = int(params["startTime"])
         en = int(params["endTime"])
         lim = int(params["limit"])
-        stamps = [t for t in range(start_ms, LAST_2H_CLOSE, step) if st <= t <= en][-lim:]
+        # Emula borda real da Bitget: omite o último candle fechado se end_ms <= last_close_ms
+        stamps = [
+            t for t in range(start_ms, LAST_2H_CLOSE + step, step)
+            if (st - step) <= t <= en and (en >= LAST_2H_CLOSE or t + step < LAST_2H_CLOSE)
+        ][-lim:]
         rows = []
         for t in stamps:
             i = (t - start_ms) / ONE_HOUR

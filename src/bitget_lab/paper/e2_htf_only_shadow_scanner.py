@@ -372,12 +372,12 @@ def run_e2_htf_only_shadow_cycle(
             continue
         try:
             raw_mkt, _ = api.fetch_candles(
-                symbol=sym, timeframe="1H", start_ms=start_ms, end_ms=last_close_ms,
-                use_cache=False,
+                symbol=sym, timeframe="1H", start_ms=start_ms,
+                end_ms=last_close_ms + ONE_HOUR_MS, use_cache=False,
             )
             raw_mark, _ = api.fetch_candles(
-                symbol=sym, timeframe="1H", start_ms=start_ms, end_ms=last_close_ms,
-                is_mark_price=True, use_cache=False,
+                symbol=sym, timeframe="1H", start_ms=start_ms,
+                end_ms=last_close_ms + ONE_HOUR_MS, is_mark_price=True, use_cache=False,
             )
             cl_mkt = _filter_strictly_closed(raw_mkt, last_close_ms)
             cl_mark = _filter_strictly_closed(raw_mark, last_close_ms)
@@ -401,8 +401,8 @@ def run_e2_htf_only_shadow_cycle(
             misaligned_1h += r2.discarded_misaligned_bars
 
             raw_4h, _ = api.fetch_candles(
-                symbol=sym, timeframe="4H", start_ms=start_4h_ms, end_ms=last_close_ms,
-                use_cache=False,
+                symbol=sym, timeframe="4H", start_ms=start_4h_ms,
+                end_ms=last_close_ms + FOUR_HOURS_MS, use_cache=False,
             )
             cl_4h = tuple(_filter_strictly_closed(raw_4h, last_close_ms))
             skipped_forming += len(raw_4h) - len(cl_4h)
