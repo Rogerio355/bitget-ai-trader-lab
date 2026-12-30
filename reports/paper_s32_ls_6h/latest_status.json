@@ -1,11 +1,11 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 3,
+  "cycles_completed": 4,
   "exit_mode": "hybrid_p50_2_0r_be_trail",
   "forming_bars_discarded": 0,
-  "incomplete_htf_windows_discarded": 124,
-  "last_closed_2h_close_utc": "2026-12-30T06:00:00Z",
-  "last_closed_bar_close_utc": "2026-12-30T06:00:00Z",
+  "incomplete_htf_windows_discarded": 135,
+  "last_closed_2h_close_utc": "2026-12-30T18:00:00Z",
+  "last_closed_bar_close_utc": "2026-12-30T18:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "misaligned_1h_bars_discarded": 0,
@@ -39,18 +39,18 @@
   "side_mode": "LONG_AND_SHORT",
   "signals_detected_count": 0,
   "signals_top5": [],
-  "state_sha256": "28adf6ac2e2e0b6f3629a7bc6bf3cfce5f770b1aac755a4ce5015b8c13f57753",
+  "state_sha256": "dc91fc5a59acb53a2a99caa3bc56875e429d97cc0c27c2f2eede3e080007a7e4",
   "strategy": "S32_LS_HYBRID",
   "strategy_id": "S32",
-  "symbols_scanned_with_closed_2h": 122,
-  "symbols_scanned_with_closed_bar": 122,
+  "symbols_scanned_with_closed_2h": 133,
+  "symbols_scanned_with_closed_bar": 133,
   "tie_breaker": "volume_24h",
   "timeframe": "6H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 123,
+    "eligible_dynamic_universe": 134,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 130
+    "vol_24h_ge_1m": 142
   },
-  "updated_utc": "2026-12-30T07:23:27Z"
+  "updated_utc": "2026-12-30T19:56:42Z"
 }
