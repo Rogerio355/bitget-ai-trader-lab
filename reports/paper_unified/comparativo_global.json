@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-29T23:56:15Z",
+  "generated_utc": "2026-12-30T07:14:19Z",
   "live_trading_enabled": false,
   "scanners": [
     {
       "branch": "paper-state/c43-short-2h",
       "cron_utc": "5 */2 * * *",
-      "cycles_completed": 13,
+      "cycles_completed": 14,
       "family": "CANDLES",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T22:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T06:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -52,19 +52,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "5936f799eeb043af",
+      "state_sha256_short": "3c53325137d1ab91",
       "strategy": "C43_SHORT_2R",
-      "symbols_scanned": 138,
+      "symbols_scanned": 122,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T23:26:59Z"
+      "updated_utc": "2026-12-30T06:00:07Z"
     },
     {
       "branch": "paper-state/c09-short-2h",
       "cron_utc": "10 */2 * * *",
-      "cycles_completed": 10,
+      "cycles_completed": 11,
       "family": "CANDLES",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T22:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -108,19 +108,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "caeb4ab747919c35",
+      "state_sha256_short": "5b8adeede3087e25",
       "strategy": "C09_SHORT_2R",
-      "symbols_scanned": 138,
+      "symbols_scanned": 123,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T22:09:55Z"
+      "updated_utc": "2026-12-30T02:40:04Z"
     },
     {
       "branch": "paper-state/s43-short-2h",
       "cron_utc": "15 */2 * * *",
-      "cycles_completed": 10,
+      "cycles_completed": 11,
       "family": "OSCILLATOR",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T20:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -164,19 +164,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "9fc99b666818a635",
+      "state_sha256_short": "a44777e84e45117a",
       "strategy": "S43_SHORT_ATR2R",
-      "symbols_scanned": 139,
+      "symbols_scanned": 121,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T21:15:40Z"
+      "updated_utc": "2026-12-30T02:44:24Z"
     },
     {
       "branch": "paper-state/combined-1c-1o-2h",
       "cron_utc": "20 */2 * * *",
-      "cycles_completed": 8,
+      "cycles_completed": 9,
       "family": "COMBINED_1C_1O",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T20:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -220,19 +220,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "50b233d282ee92e3",
+      "state_sha256_short": "782f4048d305c509",
       "strategy": "COMBINED_1C_1O_SHORT_2R",
-      "symbols_scanned": 139,
+      "symbols_scanned": 121,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T21:22:02Z"
+      "updated_utc": "2026-12-30T02:48:53Z"
     },
     {
       "branch": "paper-state/s60-short-2h",
       "cron_utc": "25 */2 * * *",
-      "cycles_completed": 6,
+      "cycles_completed": 7,
       "family": "ICHIMOKU",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T20:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -276,19 +276,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "db715640103ce32d",
+      "state_sha256_short": "d561cf2ef44d9133",
       "strategy": "S60_SHORT_ATR2R",
-      "symbols_scanned": 139,
+      "symbols_scanned": 122,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T21:25:09Z"
+      "updated_utc": "2026-12-30T02:51:46Z"
     },
     {
       "branch": "paper-state/s32-short-2h",
       "cron_utc": "30 */2 * * *",
-      "cycles_completed": 4,
+      "cycles_completed": 6,
       "family": "MA_TRIPLE",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T16:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T06:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -332,19 +332,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "5dc76c8ac91e2bfc",
+      "state_sha256_short": "de0aad21e8eb16ee",
       "strategy": "S32_SHORT_ATR2R",
-      "symbols_scanned": 134,
+      "symbols_scanned": 122,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T16:43:23Z"
+      "updated_utc": "2026-12-30T07:00:50Z"
     },
     {
       "branch": "paper-state/c43-ls-2h",
       "cron_utc": "35 */2 * * *",
-      "cycles_completed": 3,
+      "cycles_completed": 5,
       "family": "CANDLES_LS",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T16:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T06:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -388,19 +388,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "13bb78252c54abcc",
+      "state_sha256_short": "84b9826cd48d128e",
       "strategy": "C43_LS_2R",
-      "symbols_scanned": 134,
+      "symbols_scanned": 122,
       "timeframe": "2H",
-      "updated_utc": "2026-12-29T16:43:00Z"
+      "updated_utc": "2026-12-30T06:59:55Z"
     },
     {
       "branch": "paper-state/c34-long-30m",
       "cron_utc": "02,32 * * * *",
-      "cycles_completed": 4,
+      "cycles_completed": 5,
       "family": "CANDLES_LONG",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T21:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -444,19 +444,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "0d858a8582b4cded",
+      "state_sha256_short": "523639a7cad06dc2",
       "strategy": "C34_LONG_3_5R",
-      "symbols_scanned": 139,
+      "symbols_scanned": 125,
       "timeframe": "30m",
-      "updated_utc": "2026-12-29T21:25:50Z"
+      "updated_utc": "2026-12-30T02:01:04Z"
     },
     {
       "branch": "paper-state/c51-short-30m",
       "cron_utc": "07,37 * * * *",
-      "cycles_completed": 4,
+      "cycles_completed": 5,
       "family": "CANDLES_SHORT",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T22:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:30:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -500,19 +500,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "7cb25f2da45dc662",
+      "state_sha256_short": "21741de79ee96d9f",
       "strategy": "C51_SHORT_3_5R",
-      "symbols_scanned": 138,
+      "symbols_scanned": 122,
       "timeframe": "30m",
-      "updated_utc": "2026-12-29T22:11:45Z"
+      "updated_utc": "2026-12-30T02:59:06Z"
     },
     {
       "branch": "paper-state/c35-short-30m",
       "cron_utc": "12,42 * * * *",
-      "cycles_completed": 4,
+      "cycles_completed": 5,
       "family": "CANDLES_HYBRID",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-29T22:00:00Z",
+      "last_closed_2h_close_utc": "2026-12-30T02:30:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -556,11 +556,11 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "35fd6ff8b6b11b5d",
+      "state_sha256_short": "e12606d4f6bf2682",
       "strategy": "C35_SHORT_HYBRID",
-      "symbols_scanned": 138,
+      "symbols_scanned": 123,
       "timeframe": "30m",
-      "updated_utc": "2026-12-29T22:12:05Z"
+      "updated_utc": "2026-12-30T02:41:32Z"
     },
     {
       "branch": "paper-state/c43-ls-12h",
