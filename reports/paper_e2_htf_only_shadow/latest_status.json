@@ -1,5 +1,5 @@
 {
-  "already_processed_bar": false,
+  "already_processed_bar": true,
   "attribution": {
     "reference_20_5x": {
       "alias": "reference_20_5x_2pct",
@@ -154,7 +154,7 @@
   ],
   "forming_bars_discarded": 0,
   "incomplete_htf_windows_discarded": {
-    "2H": 139,
+    "2H": 1,
     "4H": 276,
     "6H": 276
   },
@@ -164,7 +164,7 @@
   "lookback_1h_hours": 1800,
   "macro_filter": "4H_EMA200_CAUSAL",
   "misaligned_1h_bars_discarded": 0,
-  "nan_convergence_skipped": 0,
+  "nan_convergence_skipped": 1,
   "profile_aliases": {
     "reference_20_5x": "reference_20_5x_2pct",
     "reference_50_5x": "reference_50_5x_2pct",
@@ -203,8 +203,8 @@
   "signals_top5": [],
   "state_sha256": "41e16f9e9ef40a9b53ea607d95c26872adb703705f3e65efdf89ee2a63428baa",
   "strategy": "E2_HTF_ONLY_SHADOW",
-  "symbols_scanned_with_closed_2h": 0,
-  "symbols_scanned_with_closed_bar": 0,
+  "symbols_scanned_with_closed_2h": 138,
+  "symbols_scanned_with_closed_bar": 138,
   "tie_breaker": "volume_24h",
   "timeframe": "4H+6H",
   "universe_funnel": {
@@ -213,5 +213,5 @@
     "total_active_usdt_futures": 927,
     "vol_24h_ge_1m": 146
   },
-  "updated_utc": "2026-12-30T23:14:34Z"
+  "updated_utc": "2026-12-30T23:34:10Z"
 }

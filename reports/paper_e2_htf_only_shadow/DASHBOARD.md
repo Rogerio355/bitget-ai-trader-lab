@@ -1,11 +1,11 @@
 # Paper Trading Shadow Scanner — `E2_HTF_ONLY_SHADOW` (Read-Only)
 
-- **Atualizado em (UTC):** `2026-12-30T23:14:34Z`
+- **Atualizado em (UTC):** `2026-12-30T23:34:10Z`
 - **Último candle `2H` (clock mestre) fechado (UTC):** `2026-12-30T22:00:00Z`
 - **Componentes (mesmos 2 slots globais):** `C05_LONG_HYBRID | 4H`, `S32_LS_HYBRID | 6H`, `S14_LS_2R | 6H`
 - **Filtro causal:** `4H_EMA200_CAUSAL` | **Desempate:** `volume_24h` | **Execução:** `taker_taker`
-- **Lookback 1H:** `1800h` (900x 2H, 450x 4H, 300x 6H -> SMA200/EMA200 sem NaN; puladas NaN: `0`)
-- **Incompletas desc.:** `{'2H': 139, '4H': 276, '6H': 276}` | **1H desalinhadas:** `0`
+- **Lookback 1H:** `1800h` (900x 2H, 450x 4H, 300x 6H -> SMA200/EMA200 sem NaN; puladas NaN: `1`)
+- **Incompletas desc.:** `{'2H': 1, '4H': 276, '6H': 276}` | **1H desalinhadas:** `0`
 - **Cron UTC:** `33 */2 * * *` | **Branch:** `paper-state/e2-htf-only-shadow`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)
 - **Ciclos concluídos:** `1`
