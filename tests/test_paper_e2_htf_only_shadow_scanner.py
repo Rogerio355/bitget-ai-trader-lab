@@ -122,10 +122,10 @@ def test_e2_shadow_spec_cron_isolation_and_dashboard_15() -> None:
     assert E2_BRANCH in wf_txt
 
     existing_crons = [s.cron_utc for s in DEFAULT_SCANNER_SPECS if s.branch != E2_BRANCH]
-    assert len(existing_crons) == 14
+    assert len(existing_crons) == 15
     assert E2_CRON_UTC.split()[0] not in {c.split()[0] for c in existing_crons}
 
-    assert len(DEFAULT_SCANNER_SPECS) == 15
+    assert len(DEFAULT_SCANNER_SPECS) == 16
     assert E2_BRANCH in {s.branch for s in DEFAULT_SCANNER_SPECS}
 
 
