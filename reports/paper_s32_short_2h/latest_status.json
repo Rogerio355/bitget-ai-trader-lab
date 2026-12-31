@@ -1,8 +1,8 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 9,
+  "cycles_completed": 10,
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-31T02:00:00Z",
+  "last_closed_2h_close_utc": "2026-12-31T12:00:00Z",
   "live_trading_enabled": false,
   "lookback_1h_hours": 600,
   "macro_filter": "4H_EMA200_CAUSAL",
@@ -32,30 +32,18 @@
       "total_real_funding_usdt": 0.0
     }
   },
-  "signals_detected_count": 1,
-  "signals_top5": [
-    {
-      "atr14": 0.69801172,
-      "bar_close": 54.04,
-      "bar_open_utc": "2026-12-31T00:00:00Z",
-      "cycle_2h_close_utc": "2026-12-31T02:00:00Z",
-      "observed_last_px": 54.3,
-      "observed_mark_px": 54.3,
-      "strategy": "S32_SHORT_ATR2R",
-      "symbol": "ZHONGJIUSDT",
-      "volume_24h_usdt": 1420229.58
-    }
-  ],
-  "state_sha256": "20430fa95af0839c5628206b97667ab6cc082473939fe6a1cafeb4c33cd42854",
+  "signals_detected_count": 0,
+  "signals_top5": [],
+  "state_sha256": "4961a38207381427dcc2453195887f96fbc89e3797c3f443458210770d1a93bb",
   "strategy": "S32_SHORT_ATR2R",
-  "symbols_scanned_with_closed_2h": 148,
+  "symbols_scanned_with_closed_2h": 132,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 148,
+    "eligible_dynamic_universe": 132,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 158
+    "vol_24h_ge_1m": 142
   },
-  "updated_utc": "2026-12-31T02:56:35Z"
+  "updated_utc": "2026-12-31T12:38:25Z"
 }

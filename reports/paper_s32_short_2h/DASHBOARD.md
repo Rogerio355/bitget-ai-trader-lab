@@ -1,12 +1,12 @@
 # Paper Trading Scanner — `S32_SHORT_ATR2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2026-12-31T02:56:35Z`
-- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T02:00:00Z`
-- **Ciclos concluídos:** `9`
+- **Última atualização (UTC):** `2026-12-31T12:38:25Z`
+- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T12:00:00Z`
+- **Ciclos concluídos:** `10`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `S32_SHORT_ATR2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `148` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `20430fa95af0839c...`
+- **Universo dinâmico:** `132` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `4961a38207381427...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
@@ -24,6 +24,4 @@
 
 ## Sinais `S32_SHORT_ATR2R` Detectados Neste Candle 2H (Top 10 por `volume_24h`)
 
-| Rank | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) | Last Pr | Mark Pr |
-|---:|---|---:|---:|---:|---:|---:|
-| 1 | `ZHONGJIUSDT` | 1,420,230 | 54.04 | 0.698012 | 54.3 | 54.3 |
+- Nenhum sinal `S32_SHORT_ATR2R` (com `4H_EMA200_CAUSAL`) neste candle 2H fechado.
