@@ -1,0 +1,1 @@
+batch24_funding_oi: W1_2025_2026_BEAR_MIX (20 coins) + W2_2024_BULL_MIX (17 coins) | Bitget real funding/OI probe + explicit Binance proxy (REST/Vision) | offline backtest (_forbid_http) on 4 active champions + 1 contrarian 4H trigger

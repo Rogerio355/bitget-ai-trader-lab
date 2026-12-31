@@ -1,0 +1,129 @@
+name: Empirical Batch 24 Funding Rate & Open Interest (Read-Only)
+
+# Lote Empírico 24: sonda pública de Funding Rate e Open Interest na Bitget (W1/W2) +
+# proxy explícito via Binance Futures (REST com fallback CloudFront data.binance.vision),
+# seguido de backtest 100% offline (`_forbid_http`) sobre os 4 campeões ativos.
+# LIVE_TRADING_ENABLED = False; zero API keys; sem tocar nos 15 scanners ativos ou paper-state/*.
+on:
+  workflow_dispatch:
+    inputs:
+      skip_vision_oi:
+        description: "Pular download de daily/metrics (OI) em data.binance.vision"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - feat/lote-24-funding-oi-offline
+    paths:
+      - batch_triggers/batch24_funding_oi.txt
+
+permissions:
+  contents: write
+
+jobs:
+  collect-shard:
+    name: Collect Shard ${{ matrix.shard }} (Bitget candles/funding/OI + Binance proxy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Collect shard ${{ matrix.shard }} (public read-only)
+        env:
+          SKIP_VISION_OI: ${{ inputs.skip_vision_oi || false }}
+        run: |
+          set -o pipefail
+          EXTRA=""
+          if [ "$SKIP_VISION_OI" = "true" ]; then
+            EXTRA="--skip-vision-oi"
+          fi
+          python scripts/run_batch24_funding_oi.py --step collect-shard \
+            --shard-index "${{ matrix.shard }}" --num-shards 5 \
+            --cache-dir data_cache $EXTRA \
+            2>&1 | tee "batch24_collect_shard_${{ matrix.shard }}.log"
+
+      - name: Upload shard cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch24-cache-${{ matrix.shard }}
+          path: data_cache/
+          retention-days: 7
+
+  offline-backtest:
+    name: Offline Backtest (_forbid_http) — Funding/OI Filters & Contrarian 4H
+    needs: collect-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download all 5 shard caches
+        uses: actions/download-artifact@v4
+        with:
+          pattern: batch24-cache-*
+          merge-multiple: true
+          path: data_cache/
+
+      - name: Run Lote 24 offline backtest (_forbid_http)
+        run: |
+          set -o pipefail
+          python scripts/run_batch24_funding_oi.py --step offline-backtest \
+            --num-shards 5 --cache-dir data_cache \
+            --output-dir reports/lote_empirico_24_funding_oi \
+            2>&1 | tee batch24_offline_backtest.log
+
+      - name: Upload consolidated Batch 24 reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-24-funding-oi-reports-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_24_funding_oi/
+            batch24_offline_backtest.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_24_funding_oi
+          cp reports/lote_empirico_24_funding_oi/*.csv /tmp/pub/lote_empirico_24_funding_oi/ 2>/dev/null || true
+          cp reports/lote_empirico_24_funding_oi/*.json /tmp/pub/lote_empirico_24_funding_oi/ 2>/dev/null || true
+          cp reports/lote_empirico_24_funding_oi/*.md /tmp/pub/lote_empirico_24_funding_oi/ 2>/dev/null || true
+          cp batch24_offline_backtest.log /tmp/pub/lote_empirico_24_funding_oi/batch24_offline_backtest.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-24-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_24_funding_oi
+          cp -r /tmp/pub/lote_empirico_24_funding_oi/* reports/lote_empirico_24_funding_oi/
+          git add reports/lote_empirico_24_funding_oi
+          git commit -m "results: lote empirico 24 run ${RUN_ID} (public read-only data)"
+          git push origin "results/lote-24-run-${RUN_ID}"
