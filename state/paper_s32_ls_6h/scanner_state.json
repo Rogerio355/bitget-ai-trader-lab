@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 5,
-  "last_processed_2h_close_ms": 1798696800000,
+  "cycles_completed": 6,
+  "last_processed_2h_close_ms": 1798740000000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 16.730032,
+      "cash_usdt": 16.730654,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -13,11 +13,15 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000,
+            1798732800000
+          ],
           "entry_fee": 0.003782,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.00094,
           "initial_risk_usdt": 0.362749,
           "liq_price": 56.34030571,
           "margin_usdt": 1.260936,
@@ -32,11 +36,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000,
+            1798732800000
+          ],
           "entry_fee": 0.005996,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.001562,
           "initial_risk_usdt": 0.357602,
           "liq_price": 1148.51971038,
           "margin_usdt": 1.999254,
@@ -45,10 +53,10 @@
           "qty": 0.007,
           "risk_usdt": 0.357602,
           "side": "LONG",
-          "stop_price": 1379.05,
+          "stop_price": 1405.35,
           "symbol": "XPTUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         }
       ],
       "peak_equity_usdt": 20.0,
@@ -57,12 +65,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.009778,
-      "total_real_funding_usdt": 0.0,
+      "total_real_funding_usdt": 0.000622,
       "total_slippage_usdt": 0.004887,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 41.184599,
+      "cash_usdt": 41.186331,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -70,11 +78,15 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000,
+            1798732800000
+          ],
           "entry_fee": 0.010084,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.002507,
           "initial_risk_usdt": 0.967329,
           "liq_price": 56.34030571,
           "margin_usdt": 3.362496,
@@ -89,11 +101,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000,
+            1798732800000
+          ],
           "entry_fee": 0.016275,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.004239,
           "initial_risk_usdt": 0.970634,
           "liq_price": 1148.51971038,
           "margin_usdt": 5.426545,
@@ -102,10 +118,10 @@
           "qty": 0.019,
           "risk_usdt": 0.970634,
           "side": "LONG",
-          "stop_price": 1379.05,
+          "stop_price": 1405.35,
           "symbol": "XPTUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -114,12 +130,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.026359,
-      "total_real_funding_usdt": 0.0,
+      "total_real_funding_usdt": 0.001732,
       "total_slippage_usdt": 0.013176,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 45.735532,
+      "cash_usdt": 45.736287,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -127,11 +143,15 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000,
+            1798732800000
+          ],
           "entry_fee": 0.005042,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.001253,
           "initial_risk_usdt": 0.483665,
           "liq_price": 56.34030571,
           "margin_usdt": 1.681248,
@@ -146,11 +166,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000,
+            1798732800000
+          ],
           "entry_fee": 0.007709,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.002008,
           "initial_risk_usdt": 0.459774,
           "liq_price": 1148.51971038,
           "margin_usdt": 2.570469,
@@ -159,10 +183,10 @@
           "qty": 0.009,
           "risk_usdt": 0.459774,
           "side": "LONG",
-          "stop_price": 1379.05,
+          "stop_price": 1405.35,
           "symbol": "XPTUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -171,13 +195,13 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.012751,
-      "total_real_funding_usdt": 0.0,
+      "total_real_funding_usdt": 0.000755,
       "total_slippage_usdt": 0.006373,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "fe4e0e6314c0d1b0aa8a99774c69d4179fdf016b7ab6e585766d31d6a84f818f",
+  "state_sha256": "51d821a75d885ceb6d409781c3b1b572d38411bbfb424cba5eacd543ae5dbf58",
   "strategy": "S32_LS_HYBRID",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
