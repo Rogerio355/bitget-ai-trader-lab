@@ -1,14 +1,14 @@
 # Paper Trading Scanner — `C51_SHORT_3_5R` `30m` (Read-Only)
 
-- **Atualizado em (UTC):** `2026-12-30T23:32:33Z`
-- **Último candle `30m` fechado (UTC):** `2026-12-30T23:30:00Z`
+- **Atualizado em (UTC):** `2026-12-31T03:52:06Z`
+- **Último candle `30m` fechado (UTC):** `2026-12-31T03:30:00Z`
 - **Estratégia / Lado:** `C51` (`SHORT`)
 - **Saída:** `fixed_3_5r` (Fixo 3.5R)
 - **Filtro causal:** `4H_EMA200_CAUSAL` | **Desempate:** `volume_24h`
 - **Cron UTC:** `07,37 * * * *` | **Branch:** `paper-state/c51-short-30m`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)
-- **Ciclos concluídos:** `8`
-- **SHA-256 estado:** `f5b74ed6d528c27915526312cc4f164a5139ea8af307ca7c1f84c65b4ee1bb3c`
+- **Ciclos concluídos:** `9`
+- **SHA-256 estado:** `355ae85022da3fed8d98cb72a57c3f9f0076fbb9a6491f0ade6d3a5b454fdf1f`
 
 ## Funil de Universo Dinâmico
 - Contratos USDT-FUTURES: `0`
