@@ -1,0 +1,7 @@
+cycle_2h_close_utc,profile_id,symbol,event,sim_ref_px,observed_last_px,observed_mark_px,price_divergence_bps,real_funding_applied_usdt,real_funding_events,ambiguous_bar
+2026-12-31T08:00:00Z,reference_50_5x,SOXLUSDT,OPEN_SHORT_SIMULATED,34.249722,34.37,34.37,32.0,0.0,0,False
+2026-12-31T08:00:00Z,reference_50_5x,SNDKUSDT,OPEN_SHORT_SIMULATED,85.244419,85.21,85.19,7.04,0.0,0,False
+2026-12-31T08:00:00Z,reference_20_5x,SOXLUSDT,OPEN_SHORT_SIMULATED,34.249722,34.37,34.37,32.0,0.0,0,False
+2026-12-31T08:00:00Z,reference_20_5x,SNDKUSDT,OPEN_SHORT_SIMULATED,85.244419,85.21,85.19,7.04,0.0,0,False
+2026-12-31T08:00:00Z,reference_50_5x_1pct,SOXLUSDT,OPEN_SHORT_SIMULATED,34.249722,34.37,34.37,32.0,0.0,0,False
+2026-12-31T08:00:00Z,reference_50_5x_1pct,SNDKUSDT,OPEN_SHORT_SIMULATED,85.244419,85.21,85.19,7.04,0.0,0,False
