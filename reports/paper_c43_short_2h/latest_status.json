@@ -1,8 +1,8 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 18,
+  "cycles_completed": 19,
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-31T12:00:00Z",
+  "last_closed_2h_close_utc": "2026-12-31T20:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -12,7 +12,7 @@
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.001668
+      "total_real_funding_usdt": 0.002725
     },
     "reference_50_5x": {
       "cash_usdt": 44.22692,
@@ -20,7 +20,7 @@
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.004191
+      "total_real_funding_usdt": 0.004357
     },
     "reference_50_5x_1pct": {
       "cash_usdt": 45.243616,
@@ -28,72 +28,72 @@
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.002095
+      "total_real_funding_usdt": 0.003416
     }
   },
-  "signals_detected_count": 15,
+  "signals_detected_count": 20,
   "signals_top5": [
     {
-      "atr14": 0.01045377,
-      "bar_close": 0.5678,
-      "bar_mark_close": 0.5678,
-      "cycle_2h_close_utc": "2026-12-31T12:00:00Z",
-      "observed_last_px": 0.5672,
-      "observed_mark_px": 0.5672,
+      "atr14": 1.01740137,
+      "bar_close": 33.26,
+      "bar_mark_close": 33.26,
+      "cycle_2h_close_utc": "2026-12-31T20:00:00Z",
+      "observed_last_px": 32.94,
+      "observed_mark_px": 32.94,
+      "symbol": "SOXLUSDT",
+      "volume_24h_usdt": 390949709.05
+    },
+    {
+      "atr14": 0.00960532,
+      "bar_close": 0.7405,
+      "bar_mark_close": 0.7405,
+      "cycle_2h_close_utc": "2026-12-31T20:00:00Z",
+      "observed_last_px": 0.7386,
+      "observed_mark_px": 0.7386,
+      "symbol": "XRPUSDT",
+      "volume_24h_usdt": 88162255.69
+    },
+    {
+      "atr14": 1.03919186,
+      "bar_close": 42.438,
+      "bar_mark_close": 42.439,
+      "cycle_2h_close_utc": "2026-12-31T20:00:00Z",
+      "observed_last_px": 42.808,
+      "observed_mark_px": 42.814,
+      "symbol": "SOXSUSDT",
+      "volume_24h_usdt": 65311805.11
+    },
+    {
+      "atr14": 0.0111296,
+      "bar_close": 0.5476,
+      "bar_mark_close": 0.5476,
+      "cycle_2h_close_utc": "2026-12-31T20:00:00Z",
+      "observed_last_px": 0.5461,
+      "observed_mark_px": 0.5461,
       "symbol": "SUIUSDT",
-      "volume_24h_usdt": 14301468.17
+      "volume_24h_usdt": 15780971.91
     },
     {
-      "atr14": 4.65828898,
-      "bar_close": 473.87,
-      "bar_mark_close": 474.02,
-      "cycle_2h_close_utc": "2026-12-31T12:00:00Z",
-      "observed_last_px": 473.89,
-      "observed_mark_px": 473.99,
-      "symbol": "BNBUSDT",
-      "volume_24h_usdt": 5727792.64
-    },
-    {
-      "atr14": 0.00191895,
-      "bar_close": 0.0991,
-      "bar_mark_close": 0.09911,
-      "cycle_2h_close_utc": "2026-12-31T12:00:00Z",
-      "observed_last_px": 0.09872,
-      "observed_mark_px": 0.09872,
-      "symbol": "ARBUSDT",
-      "volume_24h_usdt": 5695939.6
-    },
-    {
-      "atr14": 0.00579591,
-      "bar_close": 0.3351,
-      "bar_mark_close": 0.3351,
-      "cycle_2h_close_utc": "2026-12-31T12:00:00Z",
-      "observed_last_px": 0.3348,
-      "observed_mark_px": 0.3348,
-      "symbol": "APTUSDT",
-      "volume_24h_usdt": 5451943.61
-    },
-    {
-      "atr14": 0.00156633,
-      "bar_close": 0.10895,
-      "bar_mark_close": 0.10895,
-      "cycle_2h_close_utc": "2026-12-31T12:00:00Z",
-      "observed_last_px": 0.10869,
-      "observed_mark_px": 0.10869,
-      "symbol": "XLMUSDT",
-      "volume_24h_usdt": 5320941.83
+      "atr14": 0.00207699,
+      "bar_close": 0.124,
+      "bar_mark_close": 0.124,
+      "cycle_2h_close_utc": "2026-12-31T20:00:00Z",
+      "observed_last_px": 0.1232,
+      "observed_mark_px": 0.1232,
+      "symbol": "ADAUSDT",
+      "volume_24h_usdt": 13594062.01
     }
   ],
-  "state_sha256": "f95c6bc3a0616e0532d292ec104bd386d64d7ecb105e3b3ca3c3fa5078db02cb",
+  "state_sha256": "3f8fac963a876fdbcccfe1626744994784b64ae6156c7ad581c650e2c4ecc772",
   "strategy": "C43_SHORT_2R",
-  "symbols_scanned_with_closed_2h": 135,
+  "symbols_scanned_with_closed_2h": 130,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 135,
+    "eligible_dynamic_universe": 130,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 145
+    "vol_24h_ge_1m": 138
   },
-  "updated_utc": "2026-12-31T12:08:45Z"
+  "updated_utc": "2026-12-31T20:52:38Z"
 }

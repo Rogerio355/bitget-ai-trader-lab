@@ -1,20 +1,20 @@
 # Paper Trading Scanner — `C43_SHORT_2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2026-12-31T12:08:45Z`
-- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T12:00:00Z`
-- **Ciclos concluídos:** `18`
+- **Última atualização (UTC):** `2026-12-31T20:52:38Z`
+- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T20:00:00Z`
+- **Ciclos concluídos:** `19`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `C43_SHORT_2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `135` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `f95c6bc3a0616e05...`
+- **Universo dinâmico:** `130` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `3f8fac963a876fdb...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
 | Perfil | Capital Inicial | Equity Atual | Ret. Líq. | Trades | Win Rate | Max DD | Posições Abertas | Funding Real | Taxas + Slip | Liq. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0042 | 0.0087 | 0 |
-| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0017 | 0.0057 | 0 |
-| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0021 | 0.0071 | 0 |
+| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0044 | 0.0087 | 0 |
+| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0027 | 0.0057 | 0 |
+| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0034 | 0.0071 | 0 |
 
 ## Posições Abertas Atualmente
 
@@ -29,13 +29,13 @@
 
 | Rank | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) | Last Pr | Mark Pr |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | `SUIUSDT` | 14,301,468 | 0.5678 | 0.0104538 | 0.5672 | 0.5672 |
-| 2 | `BNBUSDT` | 5,727,793 | 473.87 | 4.65829 | 473.89 | 473.99 |
-| 3 | `ARBUSDT` | 5,695,940 | 0.0991 | 0.00191895 | 0.09872 | 0.09872 |
-| 4 | `APTUSDT` | 5,451,944 | 0.3351 | 0.00579591 | 0.3348 | 0.3348 |
-| 5 | `XLMUSDT` | 5,320,942 | 0.10895 | 0.00156633 | 0.10869 | 0.10869 |
-| 6 | `ONDOUSDT` | 5,138,336 | 0.1438 | 0.00331539 | 0.1434 | 0.1434 |
-| 7 | `BLESSUSDT` | 2,293,091 | 0.011133 | 0.00053565 | 0.011009 | 0.011008 |
-| 8 | `FARTCOINUSDT` | 2,008,434 | 0.06387 | 0.00176149 | 0.06352 | 0.06352 |
-| 9 | `HBARUSDT` | 1,864,942 | 0.04514 | 0.00074772 | 0.04495 | 0.04495 |
-| 10 | `TRUMPUSDT` | 1,659,540 | 0.7658 | 0.0113092 | 0.765 | 0.765 |
+| 1 | `SOXLUSDT` | 390,949,709 | 33.26 | 1.0174 | 32.94 | 32.94 |
+| 2 | `XRPUSDT` | 88,162,256 | 0.7405 | 0.00960532 | 0.7386 | 0.7386 |
+| 3 | `SOXSUSDT` | 65,311,805 | 42.438 | 1.03919 | 42.808 | 42.814 |
+| 4 | `SUIUSDT` | 15,780,972 | 0.5476 | 0.0111296 | 0.5461 | 0.5461 |
+| 5 | `ADAUSDT` | 13,594,062 | 0.124 | 0.00207699 | 0.1232 | 0.1232 |
+| 6 | `BNBUSDT` | 6,716,396 | 461.69 | 4.81262 | 458.71 | 458.83 |
+| 7 | `APTUSDT` | 6,436,454 | 0.3198 | 0.00624127 | 0.3191 | 0.3191 |
+| 8 | `ARBUSDT` | 6,386,057 | 0.09455 | 0.00204737 | 0.09409 | 0.0941 |
+| 9 | `HBARUSDT` | 5,462,989 | 0.04311 | 0.0007842 | 0.04314 | 0.04314 |
+| 10 | `LTCUSDT` | 4,199,590 | 39.84 | 0.580642 | 39.69 | 39.69 |
