@@ -113,13 +113,13 @@ def test_c05_spec_workflow_and_unified_dashboard_14() -> None:
     assert "22 */4 * * *" in wf_txt
     assert "paper-state/c05-long-4h" in wf_txt
 
-    # Cron não colide com os minutos de nenhum dos 13 scanners existentes
+    # Cron não colide com os minutos de nenhum dos outros scanners registrados
     existing_crons = [s.cron_utc for s in DEFAULT_SCANNER_SPECS if s.branch != spec.branch]
-    assert len(existing_crons) == 13
+    assert len(existing_crons) >= 13
     existing_mins = {c.split()[0] for c in existing_crons}
     assert spec.cron_utc.split()[0] not in existing_mins
 
-    assert len(DEFAULT_SCANNER_SPECS) == 14
+    assert len(DEFAULT_SCANNER_SPECS) == 15
     assert "paper-state/c05-long-4h" in {s.branch for s in DEFAULT_SCANNER_SPECS}
 
 

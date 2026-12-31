@@ -149,6 +149,14 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "CANDLES_LONG_HTF",
         "4H",
     ),
+    ScannerBranchSpec(
+        "paper-state/e2-htf-only-shadow",
+        "reports/paper_e2_htf_only_shadow",
+        "state/paper_e2_htf_only_shadow",
+        "33 */2 * * *",
+        "ENSEMBLE_HTF_SHADOW",
+        "4H+6H",
+    ),
 )
 
 
