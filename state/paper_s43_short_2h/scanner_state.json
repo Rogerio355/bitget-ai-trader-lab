@@ -1,35 +1,87 @@
 {
-  "cycles_completed": 14,
-  "last_processed_2h_close_ms": 1798675200000,
+  "cycles_completed": 15,
+  "last_processed_2h_close_ms": 1798704000000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 20.0,
+      "cash_usdt": 18.697881,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.003908,
+          "entry_price": 0.11841447,
+          "entry_ts": 1798704000000,
+          "last_funding_ts_applied": 1798704000000,
+          "liq_price": 0.14130072,
+          "margin_usdt": 1.302119,
+          "qty": 55.0,
+          "risk_usdt": 0.394317,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 1528475.57,
+          "stop_price": 0.12536,
+          "symbol": "PONSUSDT",
+          "target_price": 0.10452
+        }
+      ],
       "peak_equity_usdt": 20.0,
       "profile_id": "reference_20_5x",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
-      "rejections": {},
+      "rejections": {
+        "BELOW_MIN_NOTIONAL": 1
+      },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.001954,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 44.712751,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.005991,
+          "entry_price": 0.01110667,
+          "entry_ts": 1798704000000,
+          "last_funding_ts_applied": 1798704000000,
+          "liq_price": 0.01325418,
+          "margin_usdt": 1.996439,
+          "qty": 899.0,
+          "risk_usdt": 0.999665,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 2148545.78,
+          "stop_price": 0.012198,
+          "symbol": "BLESSUSDT",
+          "target_price": 0.008924
+        },
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.009876,
+          "entry_price": 0.11841447,
+          "entry_ts": 1798704000000,
+          "last_funding_ts_applied": 1798704000000,
+          "liq_price": 0.14130072,
+          "margin_usdt": 3.29081,
+          "qty": 139.0,
+          "risk_usdt": 0.996546,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 1528475.57,
+          "stop_price": 0.12536,
+          "symbol": "PONSUSDT",
+          "target_price": 0.10452
+        }
+      ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
       "real_funding_events_applied": 0,
@@ -37,30 +89,49 @@
       "rejections": {},
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.007935,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 48.366432,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.004902,
+          "entry_price": 0.11841447,
+          "entry_ts": 1798704000000,
+          "last_funding_ts_applied": 1798704000000,
+          "liq_price": 0.14130072,
+          "margin_usdt": 1.633568,
+          "qty": 69.0,
+          "risk_usdt": 0.494688,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 1528475.57,
+          "stop_price": 0.12536,
+          "symbol": "PONSUSDT",
+          "target_price": 0.10452
+        }
+      ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x_1pct",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
-      "rejections": {},
+      "rejections": {
+        "BELOW_MIN_NOTIONAL": 1
+      },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.002452,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "cee8110a4cf0afb0206b4df5c619dfb81f0670c3b4fa3a22feddf2455a9d7b0f",
+  "state_sha256": "2d6b2cc2ec6615d270d98ae1f3b4dc244e7cfc395db4214a8f2cf86939bc3b3b",
   "strategy": "S43_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
