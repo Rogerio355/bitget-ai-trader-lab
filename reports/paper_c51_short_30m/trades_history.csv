@@ -1,0 +1,2 @@
+closed_utc,profile_id,strategy,side,symbol,entry_ts_utc,entry_price,exit_price,qty,exit_reason,net_pnl_usdt,risk_usdt,r_multiple,funding_usdt
+2026-12-31T20:00:00Z,reference_50_5x,C51_SHORT_3_5R,SHORT,BTWUSDT,2026-12-31T12:00:00Z,0.2589123,0.30896181,32.0,LIQUIDATION,-1.656527,0.984105,-1.6833,-0.002444

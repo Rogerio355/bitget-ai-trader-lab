@@ -1,2 +1,3 @@
 cycle_close_utc,profile_id,symbol,side,event,sim_ref_px,real_funding_applied_usdt,real_funding_events
 2026-12-31T12:00:00Z,reference_50_5x,BTWUSDT,SHORT,OPEN_SHORT_SIMULATED,0.2589123,0.0,0
+2026-12-31T20:00:00Z,reference_50_5x,BTWUSDT,SHORT,CLOSE_LIQUIDATION,0.30896181,-0.002444,8

@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 10,
-  "last_processed_2h_close_ms": 1798718400000,
+  "cycles_completed": 11,
+  "last_processed_2h_close_ms": 1798747200000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -23,40 +23,20 @@
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 48.338502,
-      "closed_trades_count": 0,
+      "cash_usdt": 48.336058,
+      "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
-      "liquidations_count": 0,
-      "max_drawdown_pct": 0.01,
-      "net_realized_pnl_usdt": 0.0,
-      "open_positions": [
-        {
-          "applied_funding_ts": [],
-          "entry_fee": 0.004971,
-          "entry_price": 0.2589123,
-          "entry_ts": 1798718400000,
-          "funding_accum_usdt": 0.0,
-          "initial_risk_usdt": 0.984105,
-          "liq_price": 0.30896181,
-          "margin_usdt": 1.656527,
-          "partial_executed": false,
-          "partial_target_price": null,
-          "qty": 32.0,
-          "risk_usdt": 0.984105,
-          "side": "SHORT",
-          "stop_price": 0.28917,
-          "symbol": "BTWUSDT",
-          "target_price": 0.15301,
-          "trailing_activated": false
-        }
-      ],
+      "liquidations_count": 1,
+      "max_drawdown_pct": 3.33,
+      "net_realized_pnl_usdt": -1.656527,
+      "open_positions": [],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.004971,
-      "total_real_funding_usdt": 0.0,
+      "total_fees_usdt": 0.010903,
+      "total_real_funding_usdt": -0.002444,
       "total_slippage_usdt": 0.002486,
       "winning_trades_count": 0
     },
@@ -80,7 +60,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "2b64d292fd959f6a2511fbff7623f0ea35f8afac8228c4c702f56b1420200513",
+  "state_sha256": "067581b490ed83467693e70b14addb19add4d85c3b5a876e28185d0393296083",
   "strategy": "C51_SHORT_3_5R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
