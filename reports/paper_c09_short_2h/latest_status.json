@@ -1,8 +1,8 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 16,
+  "cycles_completed": 17,
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-31T16:00:00Z",
+  "last_closed_2h_close_utc": "2026-12-31T22:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -31,60 +31,9 @@
       "total_real_funding_usdt": 0.001826
     }
   },
-  "signals_detected_count": 36,
-  "signals_top5": [
-    {
-      "atr14": 676.4030106,
-      "bar_close": 49621.9,
-      "bar_mark_close": 49619.1,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "observed_last_px": 49089.3,
-      "observed_mark_px": 49089.3,
-      "symbol": "BTCUSDT",
-      "volume_24h_usdt": 3005586594.06
-    },
-    {
-      "atr14": 0.00956358,
-      "bar_close": 0.7438,
-      "bar_mark_close": 0.7438,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "observed_last_px": 0.7342,
-      "observed_mark_px": 0.7342,
-      "symbol": "XRPUSDT",
-      "volume_24h_usdt": 80817411.93
-    },
-    {
-      "atr14": 0.01166955,
-      "bar_close": 0.546,
-      "bar_mark_close": 0.5461,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "observed_last_px": 0.5409,
-      "observed_mark_px": 0.5409,
-      "symbol": "SUIUSDT",
-      "volume_24h_usdt": 15977568.34
-    },
-    {
-      "atr14": 0.00070628,
-      "bar_close": 0.04649,
-      "bar_mark_close": 0.04649,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "observed_last_px": 0.04594,
-      "observed_mark_px": 0.04594,
-      "symbol": "DOGEUSDT",
-      "volume_24h_usdt": 15583379.87
-    },
-    {
-      "atr14": 0.00207542,
-      "bar_close": 0.126,
-      "bar_mark_close": 0.126,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "observed_last_px": 0.1235,
-      "observed_mark_px": 0.1235,
-      "symbol": "ADAUSDT",
-      "volume_24h_usdt": 12996517.48
-    }
-  ],
-  "state_sha256": "03d86115a975e25b27d4cd391140b1101df2c1d1707683b089cd00f73773197a",
+  "signals_detected_count": 0,
+  "signals_top5": [],
+  "state_sha256": "2152e5d2be1cd3c2953caef2f2ee55b3a2b5f34e9412677271ecdf199aa93f26",
   "strategy": "C09_SHORT_2R",
   "symbols_scanned_with_closed_2h": 129,
   "tie_breaker": "volume_24h",
@@ -95,5 +44,5 @@
     "total_active_usdt_futures": 927,
     "vol_24h_ge_1m": 137
   },
-  "updated_utc": "2026-12-31T17:50:40Z"
+  "updated_utc": "2026-12-31T23:27:35Z"
 }
