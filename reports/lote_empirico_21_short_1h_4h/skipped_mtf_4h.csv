@@ -1,0 +1,6 @@
+timeframe,strategy_id,reason
+4H,S67,MTF strategy requires closed HTF > 4H series (not in Lote 13 cache)
+4H,S68,MTF strategy requires closed HTF > 4H series (not in Lote 13 cache)
+4H,S69,MTF strategy requires closed HTF > 4H series (not in Lote 13 cache)
+4H,S70,MTF strategy requires closed HTF > 4H series (not in Lote 13 cache)
+4H,S71,MTF strategy requires closed HTF > 4H series (not in Lote 13 cache)
