@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/scripts/run_batch24_funding_oi.py", line 53, in <module>
+    main()
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/scripts/run_batch24_funding_oi.py", line 44, in main
+    manifest = run_batch24_offline_backtest(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/research/batch24_funding_oi.py", line 1220, in run_batch24_offline_backtest
+    assets_tf, macro_map, atr_tf, qvol_tf, _ = _load_window_tf_data(
+                                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/research/batch23_confluences_exits.py", line 793, in _load_window_tf_data
+    mark_1h, _ = api.fetch_candles(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/data/bitget_client.py", line 223, in fetch_candles
+    page = self._get_with_retry(endpoint, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/data/bitget_client.py", line 110, in _get_with_retry
+    payload = self._http_get(url, dict(params))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/research/batch23_confluences_exits.py", line 188, in _forbid_http
+    raise RuntimeError(f"OFFLINE_CACHE_ONLY: HTTP call forbidden ({url}, {params})")
+RuntimeError: OFFLINE_CACHE_ONLY: HTTP call forbidden (https://api.bitget.com/api/v2/mix/market/history-mark-candles, {'symbol': 'SKYAIUSDT', 'productType': 'USDT-FUTURES', 'granularity': '1H', 'startTime': '1704067200000', 'endTime': '1704787199999', 'limit': '200'})
