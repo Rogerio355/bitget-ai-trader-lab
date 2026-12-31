@@ -10,13 +10,13 @@
     "C09_SHORT_2R",
     "S43_SHORT_ATR2R"
   ],
-  "cycles_completed": 14,
+  "cycles_completed": 15,
   "family_caps": {
     "CANDLES": 1,
     "OSCILLATOR": 1
   },
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-31T16:00:00Z",
+  "last_closed_2h_close_utc": "2026-12-31T22:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -30,9 +30,9 @@
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 55
+        "MAX_POSITIONS_REACHED": 66
       },
-      "total_real_funding_usdt": 0.00115
+      "total_real_funding_usdt": 0.001456
     },
     "reference_50_5x": {
       "arm_trade_counts": {},
@@ -43,9 +43,9 @@
       "open_positions_count": 2,
       "rejections": {
         "FAMILY_CAP_REACHED": 14,
-        "MAX_POSITIONS_REACHED": 62
+        "MAX_POSITIONS_REACHED": 73
       },
-      "total_real_funding_usdt": 0.002387
+      "total_real_funding_usdt": 0.002876
     },
     "reference_50_5x_1pct": {
       "arm_trade_counts": {},
@@ -57,80 +57,80 @@
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 55
+        "MAX_POSITIONS_REACHED": 66
       },
-      "total_real_funding_usdt": 0.001447
+      "total_real_funding_usdt": 0.00183
     }
   },
-  "signals_detected_count": 48,
+  "signals_detected_count": 11,
   "signals_top5": [
     {
-      "arm_id": "C09_SHORT_2R",
-      "arm_priority": 1,
-      "atr14": 673.56886105,
-      "bar_close": 49621.9,
-      "bar_mark_close": 49619.1,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
+      "arm_id": "C43_SHORT_2R",
+      "arm_priority": 0,
+      "atr14": 0.00929124,
+      "bar_close": 0.7414,
+      "bar_mark_close": 0.7414,
+      "cycle_2h_close_utc": "2026-12-31T22:00:00Z",
       "family": "CANDLES",
-      "observed_last_px": 49050.3,
-      "observed_mark_px": 49053.3,
-      "symbol": "BTCUSDT",
-      "volume_24h_usdt": 3005586594.06
-    },
-    {
-      "arm_id": "C09_SHORT_2R",
-      "arm_priority": 1,
-      "atr14": 0.00952429,
-      "bar_close": 0.7438,
-      "bar_mark_close": 0.7438,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "family": "CANDLES",
-      "observed_last_px": 0.735,
-      "observed_mark_px": 0.7353,
+      "observed_last_px": 0.7391,
+      "observed_mark_px": 0.7391,
       "symbol": "XRPUSDT",
-      "volume_24h_usdt": 80817411.93
+      "volume_24h_usdt": 87454209.73
     },
     {
-      "arm_id": "C09_SHORT_2R",
-      "arm_priority": 1,
-      "atr14": 0.01162956,
-      "bar_close": 0.546,
-      "bar_mark_close": 0.5461,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
+      "arm_id": "C43_SHORT_2R",
+      "arm_priority": 0,
+      "atr14": 0.77515127,
+      "bar_close": 80.787,
+      "bar_mark_close": 80.787,
+      "cycle_2h_close_utc": "2026-12-31T22:00:00Z",
       "family": "CANDLES",
-      "observed_last_px": 0.5427,
-      "observed_mark_px": 0.5427,
-      "symbol": "SUIUSDT",
-      "volume_24h_usdt": 15977568.34
+      "observed_last_px": 81.165,
+      "observed_mark_px": 81.165,
+      "symbol": "CLUSDT",
+      "volume_24h_usdt": 22203082.49
     },
     {
-      "arm_id": "S43_SHORT_ATR2R",
-      "arm_priority": 2,
-      "atr14": 0.01162956,
-      "bar_close": 0.546,
-      "bar_mark_close": 0.5461,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
-      "family": "OSCILLATOR",
-      "observed_last_px": 0.5427,
-      "observed_mark_px": 0.5427,
-      "symbol": "SUIUSDT",
-      "volume_24h_usdt": 15977568.34
-    },
-    {
-      "arm_id": "C09_SHORT_2R",
-      "arm_priority": 1,
-      "atr14": 0.00070288,
-      "bar_close": 0.04649,
-      "bar_mark_close": 0.04649,
-      "cycle_2h_close_utc": "2026-12-31T16:00:00Z",
+      "arm_id": "C43_SHORT_2R",
+      "arm_priority": 0,
+      "atr14": 0.03615736,
+      "bar_close": 2.703,
+      "bar_mark_close": 2.702,
+      "cycle_2h_close_utc": "2026-12-31T22:00:00Z",
       "family": "CANDLES",
-      "observed_last_px": 0.04592,
-      "observed_mark_px": 0.04593,
-      "symbol": "DOGEUSDT",
-      "volume_24h_usdt": 15583379.87
+      "observed_last_px": 2.699,
+      "observed_mark_px": 2.699,
+      "symbol": "NATGASUSDT",
+      "volume_24h_usdt": 5956001.61
+    },
+    {
+      "arm_id": "C43_SHORT_2R",
+      "arm_priority": 0,
+      "atr14": 0.0192028,
+      "bar_close": 0.9561,
+      "bar_mark_close": 0.9564,
+      "cycle_2h_close_utc": "2026-12-31T22:00:00Z",
+      "family": "CANDLES",
+      "observed_last_px": 0.949,
+      "observed_mark_px": 0.9495,
+      "symbol": "ATOMUSDT",
+      "volume_24h_usdt": 2860624.69
+    },
+    {
+      "arm_id": "C43_SHORT_2R",
+      "arm_priority": 0,
+      "atr14": 0.00202312,
+      "bar_close": 0.06018,
+      "bar_mark_close": 0.06018,
+      "cycle_2h_close_utc": "2026-12-31T22:00:00Z",
+      "family": "CANDLES",
+      "observed_last_px": 0.05944,
+      "observed_mark_px": 0.05948,
+      "symbol": "FARTCOINUSDT",
+      "volume_24h_usdt": 2716251.64
     }
   ],
-  "state_sha256": "d75e089db97ffa11daf57d8be722da8ed919b3a5a08cbba30d82cc27e8a166ad",
+  "state_sha256": "d0f7b21be698965680833b74b0e8441fb109fed492424caf8b23c214249fcee0",
   "strategy": "COMBINED_1C_1O_SHORT_2R",
   "symbols_scanned_with_closed_2h": 129,
   "tie_breaker": "volume_24h",
@@ -141,5 +141,5 @@
     "total_active_usdt_futures": 927,
     "vol_24h_ge_1m": 137
   },
-  "updated_utc": "2026-12-31T17:58:28Z"
+  "updated_utc": "2026-12-31T23:44:42Z"
 }
