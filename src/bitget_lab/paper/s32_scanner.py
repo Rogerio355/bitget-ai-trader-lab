@@ -134,14 +134,14 @@ def run_paper_s32_scanner_cycle(
                 symbol=sym,
                 timeframe="1H",
                 start_ms=start_1h_ms,
-                end_ms=last_closed_2h_close_ms,
+                end_ms=last_closed_2h_close_ms + ONE_HOUR_MS,
                 use_cache=False,
             )
             raw_1h_m, _ = api.fetch_candles(
                 symbol=sym,
                 timeframe="1H",
                 start_ms=start_1h_ms,
-                end_ms=last_closed_2h_close_ms,
+                end_ms=last_closed_2h_close_ms + ONE_HOUR_MS,
                 is_mark_price=True,
                 use_cache=False,
             )
@@ -149,7 +149,7 @@ def run_paper_s32_scanner_cycle(
                 symbol=sym,
                 timeframe="4H",
                 start_ms=start_4h_ms,
-                end_ms=last_closed_2h_close_ms,
+                end_ms=last_closed_2h_close_ms + FOUR_HOURS_MS,
                 use_cache=False,
             )
         except Exception:
@@ -171,9 +171,9 @@ def run_paper_s32_scanner_cycle(
             continue
 
         latest_bar = bars_2h[-1]
-        latest_2h_bar_by_sym[sym] = latest_bar
         if latest_bar.close_timestamp_ms != last_closed_2h_close_ms:
             continue
+        latest_2h_bar_by_sym[sym] = latest_bar
 
         atr_vals = atr(
             [b.high for b in bars_2h],

@@ -283,11 +283,13 @@ def run_lote13_paper_scanner_cycle(
             if spec.timeframe == "2H":
                 start_ms = last_close_ms - spec.lookback_1h_hours * ONE_HOUR_MS
                 raw_mkt, _ = api.fetch_candles(
-                    symbol=sym, timeframe="1H", start_ms=start_ms, end_ms=last_close_ms,
+                    symbol=sym, timeframe="1H", start_ms=start_ms,
+                    end_ms=last_close_ms + ONE_HOUR_MS,
                     use_cache=False,
                 )
                 raw_mark, _ = api.fetch_candles(
-                    symbol=sym, timeframe="1H", start_ms=start_ms, end_ms=last_close_ms,
+                    symbol=sym, timeframe="1H", start_ms=start_ms,
+                    end_ms=last_close_ms + ONE_HOUR_MS,
                     is_mark_price=True, use_cache=False,
                 )
                 cl_mkt = _filter_strictly_closed(raw_mkt, last_close_ms)
@@ -299,11 +301,13 @@ def run_lote13_paper_scanner_cycle(
             else:
                 start_ms = last_close_ms - spec.lookback_30m_bars * THIRTY_MIN_MS
                 raw_mkt, _ = api.fetch_candles(
-                    symbol=sym, timeframe="30m", start_ms=start_ms, end_ms=last_close_ms,
+                    symbol=sym, timeframe="30m", start_ms=start_ms,
+                    end_ms=last_close_ms + THIRTY_MIN_MS,
                     use_cache=False,
                 )
                 raw_mark, _ = api.fetch_candles(
-                    symbol=sym, timeframe="30m", start_ms=start_ms, end_ms=last_close_ms,
+                    symbol=sym, timeframe="30m", start_ms=start_ms,
+                    end_ms=last_close_ms + THIRTY_MIN_MS,
                     is_mark_price=True, use_cache=False,
                 )
                 cl_mkt = _filter_strictly_closed(raw_mkt, last_close_ms)
@@ -314,7 +318,8 @@ def run_lote13_paper_scanner_cycle(
             cl_4h: tuple[OHLCVBar, ...] = ()
             if need_4h:
                 raw_4h, _ = api.fetch_candles(
-                    symbol=sym, timeframe="4H", start_ms=start_4h_ms, end_ms=last_close_ms,
+                    symbol=sym, timeframe="4H", start_ms=start_4h_ms,
+                    end_ms=last_close_ms + FOUR_HOURS_MS,
                     use_cache=False,
                 )
                 cl_4h = tuple(_filter_strictly_closed(raw_4h, last_close_ms))
@@ -325,9 +330,9 @@ def run_lote13_paper_scanner_cycle(
         if len(bars) < spec.min_bars:
             continue
         latest_bar = bars[-1]
-        latest_bar_by_sym[sym] = latest_bar
         if latest_bar.close_timestamp_ms != last_close_ms:
             continue
+        latest_bar_by_sym[sym] = latest_bar
 
         atr_vals = atr(
             [b.high for b in bars], [b.low for b in bars], [b.close for b in bars], 14
