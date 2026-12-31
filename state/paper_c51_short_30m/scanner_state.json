@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 9,
-  "last_processed_2h_close_ms": 1798687800000,
+  "cycles_completed": 10,
+  "last_processed_2h_close_ms": 1798718400000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -23,21 +23,41 @@
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 48.338502,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.01,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "applied_funding_ts": [],
+          "entry_fee": 0.004971,
+          "entry_price": 0.2589123,
+          "entry_ts": 1798718400000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.984105,
+          "liq_price": 0.30896181,
+          "margin_usdt": 1.656527,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 32.0,
+          "risk_usdt": 0.984105,
+          "side": "SHORT",
+          "stop_price": 0.28917,
+          "symbol": "BTWUSDT",
+          "target_price": 0.15301,
+          "trailing_activated": false
+        }
+      ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.0,
+      "total_fees_usdt": 0.004971,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.002486,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
@@ -60,7 +80,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "355ae85022da3fed8d98cb72a57c3f9f0076fbb9a6491f0ade6d3a5b454fdf1f",
+  "state_sha256": "2b64d292fd959f6a2511fbff7623f0ea35f8afac8228c4c702f56b1420200513",
   "strategy": "C51_SHORT_3_5R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

@@ -1,0 +1,2 @@
+cycle_close_utc,symbol,strategy,side,stop_mode,explicit_stop_price,volume_24h_usdt,bar_open_utc,bar_close,atr14,observed_last_px,observed_mark_px
+2026-12-31T12:00:00Z,BTWUSDT,C51_SHORT_3_5R,SHORT,explicit,0.2891634764705546,7969294.65,2026-12-31T11:30:00Z,0.25899,0.01233476,0.2606,0.2606
