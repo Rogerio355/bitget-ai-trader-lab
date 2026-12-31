@@ -1,0 +1,2 @@
+cycle_2h_close_utc,symbol,strategy,volume_24h_usdt,bar_open_utc,bar_close,atr14,observed_last_px,observed_mark_px
+2026-12-31T02:00:00Z,ZHONGJIUSDT,S32_SHORT_ATR2R,1420229.58,2026-12-31T00:00:00Z,54.04,0.69801172,54.3,54.3

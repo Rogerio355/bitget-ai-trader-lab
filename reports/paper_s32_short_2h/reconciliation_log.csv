@@ -1,0 +1,4 @@
+cycle_2h_close_utc,profile_id,symbol,event,sim_ref_px,observed_last_px,observed_mark_px,price_divergence_bps,real_funding_applied_usdt,real_funding_events,ambiguous_bar
+2026-12-31T02:00:00Z,reference_50_5x,ZHONGJIUSDT,OPEN_SHORT_SIMULATED,54.023788,54.3,54.3,47.88,0.0,0,False
+2026-12-31T02:00:00Z,reference_20_5x,ZHONGJIUSDT,OPEN_SHORT_SIMULATED,54.023788,54.3,54.3,47.88,0.0,0,False
+2026-12-31T02:00:00Z,reference_50_5x_1pct,ZHONGJIUSDT,OPEN_SHORT_SIMULATED,54.023788,54.3,54.3,47.88,0.0,0,False
