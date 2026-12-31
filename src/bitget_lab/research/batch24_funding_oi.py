@@ -48,7 +48,6 @@ from bitget_lab.research.batch23_confluences_exits import (
     W1_ID,
     W2_ID,
     _forbid_http,
-    _load_window_tf_data,
     simulate_batch23_portfolio,
 )
 from bitget_lab.risk import ContractSpec, ExitManagementConfig, StopModelConfig
@@ -1170,6 +1169,64 @@ def _write_delta_markdown(
     (output_dir / "DELTA_VS_BASELINE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _load_window_tf_data_safe(
+    api: BitgetPublicClient,
+    contracts: dict[str, ContractSpec],
+    start_ms: int,
+    end_ms: int,
+    macro_warmup_days: int = 45,
+) -> tuple[
+    dict[str, dict[str, tuple[ContractSpec, tuple[OHLCVBar, ...]]]],
+    dict[str, tuple[OHLCVBar, ...]],
+    dict[str, dict[str, list[float]]],
+    dict[str, dict[str, list[float]]],
+]:
+    """Carrega cache local 1H/4H sem tentar ler `mark_1h` para ativos inexistentes em W2."""
+    from bitget_lab.research.batch5_maker_taker import _merge_mark_bars
+    from bitget_lab.research.batch11_exits import _compute_atr_filled
+    from bitget_lab.research.batch15_htf import aggregate_1h_to_htf
+    from bitget_lab.research.batch23_confluences_exits import _HOURS_BY_TF, BATCH23_TIMEFRAMES
+
+    assets_tf: dict[str, dict[str, tuple[ContractSpec, tuple[OHLCVBar, ...]]]] = {
+        tf: {} for tf in BATCH23_TIMEFRAMES
+    }
+    macro_map: dict[str, tuple[OHLCVBar, ...]] = {}
+    atr_tf: dict[str, dict[str, list[float]]] = {tf: {} for tf in BATCH23_TIMEFRAMES}
+    qvol_tf: dict[str, dict[str, list[float]]] = {tf: {} for tf in BATCH23_TIMEFRAMES}
+
+    start_4h = start_ms - macro_warmup_days * ONE_DAY_MS
+    for sym in BATCH12_SYMBOLS:
+        if sym not in contracts:
+            continue
+        mkt_1h, _ = api.fetch_candles(
+            symbol=sym, timeframe="1H", start_ms=start_ms, end_ms=end_ms, is_mark_price=False
+        )
+        if len(mkt_1h) < 100:
+            continue
+        mark_1h, _ = api.fetch_candles(
+            symbol=sym, timeframe="1H", start_ms=start_ms, end_ms=end_ms, is_mark_price=True
+        )
+        merged_1h = _merge_mark_bars(mkt_1h, mark_1h)
+        if len(merged_1h) < 100:
+            continue
+        m4h, _ = api.fetch_candles(
+            symbol=sym, timeframe="4H", start_ms=start_4h, end_ms=end_ms, is_mark_price=False
+        )
+        macro_map[sym] = m4h
+        ct = contracts[sym]
+        for tf in BATCH23_TIMEFRAMES:
+            bars, _ = aggregate_1h_to_htf(merged_1h, hours=_HOURS_BY_TF[tf])
+            if len(bars) < 50:
+                continue
+            assets_tf[tf][sym] = (ct, bars)
+            atr_tf[tf][sym] = _compute_atr_filled(bars, ct.tick_size, 14)
+            pq = [0.0] * (len(bars) + 1)
+            for bi, b in enumerate(bars):
+                pq[bi + 1] = pq[bi] + max(0.0, b.volume * b.close)
+            qvol_tf[tf][sym] = pq
+    return assets_tf, macro_map, atr_tf, qvol_tf
+
+
 def run_batch24_offline_backtest(
     *,
     cache_dir: Path,
@@ -1217,7 +1274,7 @@ def run_batch24_offline_backtest(
     contrarian_rows: list[dict[str, Any]] = []
 
     for win in BATCH13_WINDOWS:
-        assets_tf, macro_map, atr_tf, qvol_tf, _ = _load_window_tf_data(
+        assets_tf, macro_map, atr_tf, qvol_tf = _load_window_tf_data_safe(
             api, contracts, win.start_ms, win.end_ms
         )
 
