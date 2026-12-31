@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 2,
-  "last_processed_2h_close_ms": 1798696800000,
+  "cycles_completed": 3,
+  "last_processed_2h_close_ms": 1798732800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 16.730032,
+      "cash_usdt": 16.730971,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -13,12 +13,15 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000
+          ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.003782,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.000632,
           "initial_risk_usdt": 0.362749,
           "liq_price": 56.34030571,
           "margin_usdt": 1.260936,
@@ -34,12 +37,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000
+          ],
           "component_id": "S14_LS_2R",
           "entry_fee": 0.005996,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.001571,
           "initial_risk_usdt": 0.357602,
           "liq_price": 1148.51971038,
           "margin_usdt": 1.999254,
@@ -63,7 +69,7 @@
       "side_attribution": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": 0.000939,
           "net_pnl_usdt": 0.0,
           "wins": 0
         },
@@ -83,37 +89,40 @@
         },
         "S14_LS_2R": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": 0.001571,
           "net_pnl_usdt": 0.0,
           "wins": 0
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": -0.000632,
           "net_pnl_usdt": 0.0,
           "wins": 0
         }
       },
       "total_fees_usdt": 0.009778,
-      "total_real_funding_usdt": 0.0,
+      "total_real_funding_usdt": 0.000939,
       "total_slippage_usdt": 0.004887,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 44.971107,
-      "closed_trades_count": 0,
+      "cash_usdt": 45.67639,
+      "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.03,
-      "net_realized_pnl_usdt": 0.0,
+      "max_drawdown_pct": 1.92,
+      "net_realized_pnl_usdt": -0.991257,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000
+          ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.010084,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.001685,
           "initial_risk_usdt": 0.967329,
           "liq_price": 56.34030571,
           "margin_usdt": 3.362496,
@@ -127,27 +136,6 @@
           "target_price": null,
           "timeframe": "6H",
           "trailing_activated": false
-        },
-        {
-          "applied_funding_ts": [],
-          "component_id": "S14_LS_2R",
-          "entry_fee": 0.004952,
-          "entry_price": 0.02352706,
-          "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
-          "initial_risk_usdt": 0.999719,
-          "liq_price": 0.01893001,
-          "margin_usdt": 1.65136,
-          "partial_executed": false,
-          "partial_target_price": null,
-          "qty": 350.8,
-          "risk_usdt": 0.999719,
-          "side": "LONG",
-          "stop_price": 0.02072,
-          "symbol": "ENJUSDT",
-          "target_price": 0.02915,
-          "timeframe": "6H",
-          "trailing_activated": false
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -157,9 +145,9 @@
       "rejections": {},
       "side_attribution": {
         "LONG": {
-          "closed_count": 0,
-          "funding_usdt": 0.0,
-          "net_pnl_usdt": 0.0,
+          "closed_count": 1,
+          "funding_usdt": 0.04518,
+          "net_pnl_usdt": -0.991257,
           "wins": 0
         },
         "SHORT": {
@@ -177,25 +165,25 @@
           "wins": 0
         },
         "S14_LS_2R": {
-          "closed_count": 0,
-          "funding_usdt": 0.0,
-          "net_pnl_usdt": 0.0,
+          "closed_count": 1,
+          "funding_usdt": 0.046865,
+          "net_pnl_usdt": -0.991257,
           "wins": 0
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": -0.001685,
           "net_pnl_usdt": 0.0,
           "wins": 0
         }
       },
-      "total_fees_usdt": 0.015036,
-      "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.007516,
+      "total_fees_usdt": 0.019396,
+      "total_real_funding_usdt": 0.04518,
+      "total_slippage_usdt": 0.009697,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 45.735532,
+      "cash_usdt": 45.736709,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -203,12 +191,15 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000
+          ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.005042,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.000842,
           "initial_risk_usdt": 0.483665,
           "liq_price": 56.34030571,
           "margin_usdt": 1.681248,
@@ -224,12 +215,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798704000000,
+            1798718400000
+          ],
           "component_id": "S14_LS_2R",
           "entry_fee": 0.007709,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.002019,
           "initial_risk_usdt": 0.459774,
           "liq_price": 1148.51971038,
           "margin_usdt": 2.570469,
@@ -253,7 +247,7 @@
       "side_attribution": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": 0.001177,
           "net_pnl_usdt": 0.0,
           "wins": 0
         },
@@ -273,25 +267,25 @@
         },
         "S14_LS_2R": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": 0.002019,
           "net_pnl_usdt": 0.0,
           "wins": 0
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": 0.0,
+          "funding_usdt": -0.000842,
           "net_pnl_usdt": 0.0,
           "wins": 0
         }
       },
       "total_fees_usdt": 0.012751,
-      "total_real_funding_usdt": 0.0,
+      "total_real_funding_usdt": 0.001177,
       "total_slippage_usdt": 0.006373,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "905e99e3156416477fc9d8c84eeced81d5f7c0d7e59bed26d037e5e8b4eec6cc",
+  "state_sha256": "35b1a93198232ff610a517a52f9994a5104c5da46ac9c01937c95fd79ef6976a",
   "strategy": "E2_HTF_ONLY_SHADOW",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

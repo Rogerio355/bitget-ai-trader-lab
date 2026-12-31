@@ -1,0 +1,2 @@
+closed_utc,profile_id,strategy,component_id,timeframe,side,symbol,entry_ts_utc,entry_price,exit_price,qty,exit_reason,net_pnl_usdt,risk_usdt,r_multiple,funding_usdt
+2026-12-31T16:00:00Z,reference_50_5x,E2_HTF_ONLY_SHADOW,S14_LS_2R,6H,LONG,ENJUSDT,2026-12-31T06:00:00Z,0.02352706,0.02071378,350.8,STOP_LOSS,-0.991257,0.999719,-0.9915,0.046865
