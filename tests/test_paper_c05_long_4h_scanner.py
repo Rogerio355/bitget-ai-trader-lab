@@ -119,7 +119,7 @@ def test_c05_spec_workflow_and_unified_dashboard_14() -> None:
     existing_mins = {c.split()[0] for c in existing_crons}
     assert spec.cron_utc.split()[0] not in existing_mins
 
-    assert len(DEFAULT_SCANNER_SPECS) == 15
+    assert len(DEFAULT_SCANNER_SPECS) == 16
     assert "paper-state/c05-long-4h" in {s.branch for s in DEFAULT_SCANNER_SPECS}
 
 
