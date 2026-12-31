@@ -1,0 +1,44 @@
+{
+  "batch": "lote_empirico_25_blindagem_liquidacao",
+  "git_commit_sha": "82d5544260d0f2b358911bf100ffc2724af8ac71",
+  "generated_at_utc": "2026-12-31T23:59:34Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "champions": [
+    "C43_LS_2R",
+    "C05_LONG_HYBRID",
+    "C05_LONG_HYBRID_SWING5",
+    "S32_LS_HYBRID",
+    "S14_LS_2R"
+  ],
+  "rules": [
+    "NONE",
+    "MIN_STOP_1_5PCT",
+    "MIN_STOP_2_5PCT",
+    "CAP_MARGIN_50PCT",
+    "TIE_LOW_ATR_PCT"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "taker_taker_5x_isolated: 2 slots globais, custos taker/taker e estresse de funding 0.01% e 0.03%/8h contra a posi\u00e7\u00e3o.",
+    "cap_margin_50pct: limita `available_margin_usdt` a 50% do caixa livre antes de `size_position`, reduzindo `qty` sem alterar `stop_price` nem `liq_price`.",
+    "tie_low_atr_pct: usa `ATR(14) / close` no fechamento causal da barra de sinal `i`."
+  ],
+  "counts": {
+    "simulations": 100,
+    "comparison_rows": 300,
+    "delta_rows": 40,
+    "total_liquidations": 0
+  }
+}
