@@ -1,0 +1,38 @@
+{
+  "batch_id": "lote_empirico_24_funding_oi",
+  "git_commit_sha": "93bd16ba20d58e044f9e40511a16d9d4beb71ec4",
+  "live_trading_enabled": false,
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "symbols_count": 20,
+  "champions": [
+    "C05_LONG_HYBRID",
+    "C43_LS_2R",
+    "S32_LS_HYBRID",
+    "S14_LS_2R"
+  ],
+  "coverage_summary": {
+    "bitget_real|W1_2025_2026_BEAR_MIX|funding": 25.46,
+    "bitget_real|W1_2025_2026_BEAR_MIX|oi": 0.01,
+    "bitget_real|W2_2024_BULL_MIX|funding": 0.0,
+    "bitget_real|W2_2024_BULL_MIX|oi": 0.01,
+    "binance_proxy|W1_2025_2026_BEAR_MIX|funding": 98.01,
+    "binance_proxy|W1_2025_2026_BEAR_MIX|oi": 100.0,
+    "binance_proxy|W2_2024_BULL_MIX|funding": 86.28,
+    "binance_proxy|W2_2024_BULL_MIX|oi": 74.51
+  },
+  "counts": {
+    "availability_rows": 154,
+    "comparison_rows": 336,
+    "delta_rows": 24,
+    "contrarian_rows": 0
+  },
+  "caveats": [
+    "bitget_oi_snapshot_only: /api/v2/mix/market/open-interest \u00e9 apenas snapshot atual.",
+    "binance_proxy_research_only: proxy Binance Futures \u00e9 apenas pesquisa de conceito e nunca aprova scanner ao vivo sem valida\u00e7\u00e3o nos dados/paper trading da Bitget.",
+    "zero_imputation: sinais sem funding/OI fechado s\u00e3o contados como NO_DATA.",
+    "offline_backtest_lock: simula\u00e7\u00e3o usa `_forbid_http` (somente cache SHA-256)."
+  ]
+}
