@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 10,
-  "last_processed_2h_close_ms": 1798718400000,
+  "cycles_completed": 11,
+  "last_processed_2h_close_ms": 1798747200000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 17.191803,
+      "cash_usdt": 11.776078,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -14,12 +14,13 @@
       "open_positions": [
         {
           "applied_funding_ts": [
-            1798704000000
+            1798704000000,
+            1798732800000
           ],
           "entry_fee": 0.008428,
           "entry_price": 54.023788,
           "entry_ts": 1798682400000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.00095,
           "liq_price": 64.46300716,
           "margin_usdt": 2.808197,
           "qty": 0.26,
@@ -27,6 +28,20 @@
           "stop_price": 55.42,
           "symbol": "ZHONGJIUSDT",
           "target_price": 51.23
+        },
+        {
+          "applied_funding_ts": [],
+          "entry_fee": 0.01625,
+          "entry_price": 123.103058,
+          "entry_ts": 1798747200000,
+          "funding_accum_usdt": 0.0,
+          "liq_price": 146.8973747,
+          "margin_usdt": 5.414775,
+          "qty": 0.22,
+          "risk_usdt": 0.396661,
+          "stop_price": 124.68,
+          "symbol": "EWYUSDT",
+          "target_price": 119.94
         }
       ],
       "peak_equity_usdt": 20.0,
@@ -35,12 +50,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.004215,
+      "total_real_funding_usdt": -0.00095,
+      "total_slippage_usdt": 0.012342,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 42.871499,
+      "cash_usdt": 41.714874,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -49,12 +64,13 @@
       "open_positions": [
         {
           "applied_funding_ts": [
-            1798704000000
+            1798704000000,
+            1798732800000
           ],
           "entry_fee": 0.021393,
           "entry_price": 54.023788,
           "entry_ts": 1798682400000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.002411,
           "liq_price": 64.46300716,
           "margin_usdt": 7.128501,
           "qty": 0.66,
@@ -62,6 +78,20 @@
           "stop_price": 55.42,
           "symbol": "ZHONGJIUSDT",
           "target_price": 51.23
+        },
+        {
+          "applied_funding_ts": [],
+          "entry_fee": 0.003464,
+          "entry_price": 0.26242125,
+          "entry_ts": 1798747200000,
+          "funding_accum_usdt": 0.0,
+          "liq_price": 0.31312649,
+          "margin_usdt": 1.154214,
+          "qty": 22.0,
+          "risk_usdt": 0.959445,
+          "stop_price": 0.3055,
+          "symbol": "ICNTUSDT",
+          "target_price": 0.1762
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -70,12 +100,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0107,
+      "total_real_funding_usdt": -0.002411,
+      "total_slippage_usdt": 0.012433,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 46.43575,
+      "cash_usdt": 39.789138,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -84,12 +114,13 @@
       "open_positions": [
         {
           "applied_funding_ts": [
-            1798704000000
+            1798704000000,
+            1798732800000
           ],
           "entry_fee": 0.010697,
           "entry_price": 54.023788,
           "entry_ts": 1798682400000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": -0.001206,
           "liq_price": 64.46300716,
           "margin_usdt": 3.56425,
           "qty": 0.33,
@@ -97,6 +128,20 @@
           "stop_price": 55.42,
           "symbol": "ZHONGJIUSDT",
           "target_price": 51.23
+        },
+        {
+          "applied_funding_ts": [],
+          "entry_fee": 0.019943,
+          "entry_price": 123.103058,
+          "entry_ts": 1798747200000,
+          "funding_accum_usdt": 0.0,
+          "liq_price": 146.8973747,
+          "margin_usdt": 6.645406,
+          "qty": 0.27,
+          "risk_usdt": 0.486811,
+          "stop_price": 124.68,
+          "symbol": "EWYUSDT",
+          "target_price": 119.94
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -105,13 +150,13 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.00535,
+      "total_real_funding_usdt": -0.001206,
+      "total_slippage_usdt": 0.015324,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "4961a38207381427dcc2453195887f96fbc89e3797c3f443458210770d1a93bb",
+  "state_sha256": "0ac4c82d19634bb48dbf3e047499d8058dcc6e66fdc1d68ec83383686a5d57a1",
   "strategy": "S32_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

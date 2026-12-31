@@ -1,27 +1,33 @@
 # Paper Trading Scanner — `S32_SHORT_ATR2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2026-12-31T12:38:25Z`
-- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T12:00:00Z`
-- **Ciclos concluídos:** `10`
+- **Última atualização (UTC):** `2026-12-31T20:59:57Z`
+- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T20:00:00Z`
+- **Ciclos concluídos:** `11`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `S32_SHORT_ATR2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `132` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `4961a38207381427...`
+- **Universo dinâmico:** `130` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `0ac4c82d19634bb4...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
 | Perfil | Capital Inicial | Equity Atual | Ret. Líq. | Trades | Win Rate | Max DD | Posições Abertas | Funding Real | Taxas + Slip | Liq. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 1/2 | +0.0000 | 0.0107 | 0 |
-| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | +0.00% | 0 | 0.0% | 0.00% | 1/2 | +0.0000 | 0.0042 | 0 |
-| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 1/2 | +0.0000 | 0.0053 | 0 |
+| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | -0.00% | 0 | 0.0% | 0.00% | 2/2 | -0.0024 | 0.0124 | 0 |
+| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | -0.00% | 0 | 0.0% | 0.00% | 2/2 | -0.0009 | 0.0123 | 0 |
+| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | -0.00% | 0 | 0.0% | 0.00% | 2/2 | -0.0012 | 0.0153 | 0 |
 
 ## Posições Abertas Atualmente
 
 - **`reference_50_5x`** | `ZHONGJIUSDT` **SHORT** | entrada `54.0238` em `2026-12-31T02:00:00Z` | qty `0.66` | stop `55.42` | alvo `51.23` | liq `64.463`
+- **`reference_50_5x`** | `ICNTUSDT` **SHORT** | entrada `0.262421` em `2026-12-31T20:00:00Z` | qty `22.0` | stop `0.3055` | alvo `0.1762` | liq `0.313126`
 - **`reference_20_5x`** | `ZHONGJIUSDT` **SHORT** | entrada `54.0238` em `2026-12-31T02:00:00Z` | qty `0.26` | stop `55.42` | alvo `51.23` | liq `64.463`
+- **`reference_20_5x`** | `EWYUSDT` **SHORT** | entrada `123.103` em `2026-12-31T20:00:00Z` | qty `0.22` | stop `124.68` | alvo `119.94` | liq `146.897`
 - **`reference_50_5x_1pct`** | `ZHONGJIUSDT` **SHORT** | entrada `54.0238` em `2026-12-31T02:00:00Z` | qty `0.33` | stop `55.42` | alvo `51.23` | liq `64.463`
+- **`reference_50_5x_1pct`** | `EWYUSDT` **SHORT** | entrada `123.103` em `2026-12-31T20:00:00Z` | qty `0.27` | stop `124.68` | alvo `119.94` | liq `146.897`
 
 ## Sinais `S32_SHORT_ATR2R` Detectados Neste Candle 2H (Top 10 por `volume_24h`)
 
-- Nenhum sinal `S32_SHORT_ATR2R` (com `4H_EMA200_CAUSAL`) neste candle 2H fechado.
+| Rank | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) | Last Pr | Mark Pr |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | `ICNTUSDT` | 3,842,242 | 0.2625 | 0.0214934 | 0.2664 | 0.2665 |
+| 2 | `EWYUSDT` | 2,901,063 | 123.14 | 0.786175 | 123.54 | 123.54 |
