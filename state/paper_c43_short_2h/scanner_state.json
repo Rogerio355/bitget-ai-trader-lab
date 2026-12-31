@@ -1,66 +1,141 @@
 {
-  "cycles_completed": 16,
-  "last_processed_2h_close_ms": 1798660800000,
+  "cycles_completed": 17,
+  "last_processed_2h_close_ms": 1798682400000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 20.0,
+      "cash_usdt": 18.255663,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.005234,
+          "entry_price": 11.1846436,
+          "entry_ts": 1798682400000,
+          "last_funding_ts_applied": 1798682400000,
+          "liq_price": 13.34725537,
+          "margin_usdt": 1.744337,
+          "qty": 0.78,
+          "risk_usdt": 0.397467,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 3066998.37,
+          "stop_price": 11.674,
+          "symbol": "MUUUSDT",
+          "target_price": 10.205
+        }
+      ],
       "peak_equity_usdt": 20.0,
       "profile_id": "reference_20_5x",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
-      "rejections": {},
+      "rejections": {
+        "BELOW_MIN_NOTIONAL": 1,
+        "STOP_BEYOND_LIQUIDATION": 1
+      },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.002618,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 44.22692,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.013153,
+          "entry_price": 11.1846436,
+          "entry_ts": 1798682400000,
+          "last_funding_ts_applied": 1798682400000,
+          "liq_price": 13.34725537,
+          "margin_usdt": 4.383205,
+          "qty": 1.96,
+          "risk_usdt": 0.998763,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 3066998.37,
+          "stop_price": 11.674,
+          "symbol": "MUUUSDT",
+          "target_price": 10.205
+        },
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.00417,
+          "entry_price": 0.01381585,
+          "entry_ts": 1798682400000,
+          "last_funding_ts_applied": 1798682400000,
+          "liq_price": 0.01649165,
+          "margin_usdt": 1.389875,
+          "qty": 503.0,
+          "risk_usdt": 0.99928,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 2438053.3,
+          "stop_price": 0.01578,
+          "symbol": "CETUSUSDT",
+          "target_price": 0.00988
+        }
+      ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
-      "rejections": {},
+      "rejections": {
+        "STOP_BEYOND_LIQUIDATION": 1
+      },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.008664,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 47.808398,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions": [],
+      "open_positions": [
+        {
+          "accrued_funding_usdt": 0.0,
+          "entry_fee": 0.006577,
+          "entry_price": 11.1846436,
+          "entry_ts": 1798682400000,
+          "last_funding_ts_applied": 1798682400000,
+          "liq_price": 13.34725537,
+          "margin_usdt": 2.191602,
+          "qty": 0.98,
+          "risk_usdt": 0.499382,
+          "side": "SHORT",
+          "signal_volume_24h_usdt": 3066998.37,
+          "stop_price": 11.674,
+          "symbol": "MUUUSDT",
+          "target_price": 10.205
+        }
+      ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x_1pct",
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
-      "rejections": {},
+      "rejections": {
+        "BELOW_MIN_NOTIONAL": 1,
+        "STOP_BEYOND_LIQUIDATION": 1
+      },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.0,
-      "total_slippage_usdt": 0.0,
+      "total_slippage_usdt": 0.003289,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "7ad35088c48b6ad67751078375ffb5440418ee41e3dbe0d285b15c1f656e18e6",
+  "state_sha256": "65448a1d2b36925c3fe64817ed765235b70c0c116fae08240f91f6fcfbe43981",
   "strategy": "C43_SHORT_2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
