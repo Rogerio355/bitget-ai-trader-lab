@@ -297,14 +297,14 @@ def run_lote15_paper_scanner_cycle(
                 symbol=sym,
                 timeframe="1H",
                 start_ms=start_ms,
-                end_ms=last_close_ms,
+                end_ms=last_close_ms + ONE_HOUR_MS,
                 use_cache=False,
             )
             raw_mark, _ = api.fetch_candles(
                 symbol=sym,
                 timeframe="1H",
                 start_ms=start_ms,
-                end_ms=last_close_ms,
+                end_ms=last_close_ms + ONE_HOUR_MS,
                 is_mark_price=True,
                 use_cache=False,
             )
@@ -322,7 +322,7 @@ def run_lote15_paper_scanner_cycle(
                 symbol=sym,
                 timeframe="4H",
                 start_ms=start_4h_ms,
-                end_ms=last_close_ms,
+                end_ms=last_close_ms + FOUR_HOURS_MS,
                 use_cache=False,
             )
             cl_4h = tuple(_filter_strictly_closed(raw_4h, last_close_ms))
@@ -333,9 +333,9 @@ def run_lote15_paper_scanner_cycle(
         if len(bars) < spec.min_bars:
             continue
         latest_bar = bars[-1]
-        latest_bar_by_sym[sym] = latest_bar
         if latest_bar.close_timestamp_ms != last_close_ms:
             continue
+        latest_bar_by_sym[sym] = latest_bar
 
         if not _check_indicator_converged(bars, spec.convergence_check):
             nan_convergence_skipped += 1

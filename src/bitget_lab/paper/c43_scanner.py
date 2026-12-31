@@ -496,7 +496,7 @@ def run_paper_c43_scanner_cycle(
                 symbol=sym,
                 timeframe="1H",
                 start_ms=start_1h_ms,
-                end_ms=last_closed_2h_close_ms,
+                end_ms=last_closed_2h_close_ms + ONE_HOUR_MS,
                 is_mark_price=False,
                 use_cache=False,
             )
@@ -504,7 +504,7 @@ def run_paper_c43_scanner_cycle(
                 symbol=sym,
                 timeframe="1H",
                 start_ms=start_1h_ms,
-                end_ms=last_closed_2h_close_ms,
+                end_ms=last_closed_2h_close_ms + ONE_HOUR_MS,
                 is_mark_price=True,
                 use_cache=False,
             )
@@ -512,16 +512,16 @@ def run_paper_c43_scanner_cycle(
                 symbol=sym,
                 timeframe="4H",
                 start_ms=start_4h_ms,
-                end_ms=last_closed_2h_close_ms,
+                end_ms=last_closed_2h_close_ms + FOUR_HOURS_MS,
                 is_mark_price=False,
                 use_cache=False,
             )
         except Exception:
             continue
 
-        closed_1h_mkt = _filter_strictly_closed(raw_1h_mkt, now_ms)
-        closed_1h_mark = _filter_strictly_closed(raw_1h_mark, now_ms)
-        closed_4h_mkt = _filter_strictly_closed(raw_4h_mkt, now_ms)
+        closed_1h_mkt = _filter_strictly_closed(raw_1h_mkt, last_closed_2h_close_ms)
+        closed_1h_mark = _filter_strictly_closed(raw_1h_mark, last_closed_2h_close_ms)
+        closed_4h_mkt = _filter_strictly_closed(raw_4h_mkt, last_closed_2h_close_ms)
         skipped_forming_bars_total += (
             (len(raw_1h_mkt) - len(closed_1h_mkt))
             + (len(raw_1h_mark) - len(closed_1h_mark))
@@ -535,9 +535,9 @@ def run_paper_c43_scanner_cycle(
             continue
 
         last_bar = bars_2h[-1]
-        latest_2h_bar_by_sym[sym] = last_bar
         if last_bar.close_timestamp_ms != last_closed_2h_close_ms:
             continue
+        latest_2h_bar_by_sym[sym] = last_bar
         if len(bars_2h) < min_2h_bars:
             continue
 
