@@ -1,14 +1,14 @@
 # Paper Trading Scanner — `C43_LS_2R` `2H` (Read-Only)
 
-- **Atualizado em (UTC):** `2026-12-31T12:38:07Z`
-- **Último candle `2H` fechado (UTC):** `2026-12-31T12:00:00Z`
+- **Atualizado em (UTC):** `2026-12-31T20:59:31Z`
+- **Último candle `2H` fechado (UTC):** `2026-12-31T20:00:00Z`
 - **Estratégia / Lado:** `C43` (`LONG_AND_SHORT`)
 - **Saída:** `fixed_2_0r` (Fixo 2.0R)
 - **Filtro causal:** `4H_EMA200_CAUSAL` | **Desempate:** `volume_24h`
 - **Cron UTC:** `35 */2 * * *` | **Branch:** `paper-state/c43-ls-2h`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens)
-- **Ciclos concluídos:** `9`
-- **SHA-256 estado:** `e38f4ea44dc5b27b4b0dfd69144f6782533a08e9fd8f8572433dbeb8c8a55cef`
+- **Ciclos concluídos:** `10`
+- **SHA-256 estado:** `f39c7f1339207c6dde6ee3b20f08c9e114146fd9714467ea14cdcfda43b30752`
 
 ## Funil de Universo Dinâmico
 - Contratos USDT-FUTURES: `0`
@@ -18,26 +18,26 @@
 
 | Perfil | Capital | Equity | Ret. Líq. | Abertas | Fechados | PF | Funding | Max DD | Liq. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `reference_50_5x` | US\$ 50.00 | US\$ 41.35 | -17.31% | 2/2 | 1 | — | -0.0020 | 17.31% | 1 |
-| `reference_20_5x` | US\$ 20.00 | US\$ 17.08 | -14.61% | 2/2 | 2 | — | +0.0089 | 14.61% | 1 |
-| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 45.67 | -8.66% | 2/2 | 1 | — | -0.0010 | 8.66% | 1 |
+| `reference_50_5x` | US\$ 50.00 | US\$ 39.70 | -20.60% | 2/2 | 3 | — | -0.0043 | 20.60% | 1 |
+| `reference_20_5x` | US\$ 20.00 | US\$ 16.81 | -15.93% | 2/2 | 3 | — | +0.0780 | 15.93% | 1 |
+| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 44.78 | -10.43% | 2/2 | 3 | — | -0.0025 | 10.43% | 1 |
 
-## Sinais no último candle `2H` (23)
+## Sinais no último candle `2H` (35)
 
 | Moeda | Lado | Close | ATR14 | Volume 24h (USDT) |
 |---|---|---:|---:|---:|
-| `NEARUSDT` | `LONG` | 2.6569 | 0.06304486 | 31816677 |
-| `REDUSDT` | `LONG` | 0.1014 | 0.0101499 | 19378334 |
-| `SUIUSDT` | `SHORT` | 0.5678 | 0.01039818 | 14651397 |
-| `ALGOUSDT` | `LONG` | 0.11694 | 0.0031247 | 8439423 |
-| `WLDUSDT` | `LONG` | 0.2554 | 0.00550674 | 6600918 |
-| `BNBUSDT` | `SHORT` | 473.87 | 4.62098274 | 5778308 |
-| `ARBUSDT` | `SHORT` | 0.0991 | 0.00190582 | 5705015 |
-| `APTUSDT` | `SHORT` | 0.3351 | 0.00576439 | 5576105 |
-| `XLMUSDT` | `SHORT` | 0.10895 | 0.00155636 | 5073760 |
-| `ONDOUSDT` | `SHORT` | 0.1438 | 0.00329968 | 5069350 |
-| `BIOUSDT` | `LONG` | 0.01418 | 0.00041544 | 2409831 |
-| `OPUSDT` | `LONG` | 0.06542 | 0.00128511 | 2339126 |
-| `BLESSUSDT` | `SHORT` | 0.011133 | 0.0005284 | 2295014 |
-| `DASHUSDT` | `LONG` | 36.3 | 0.97203507 | 2059666 |
-| `BEATUSDT` | `LONG` | 0.05316 | 0.00215394 | 2058125 |
+| `SOXLUSDT` | `SHORT` | 33.26 | 0.98750902 | 385506072 |
+| `ZECUSDT` | `LONG` | 1028.65 | 31.35880036 | 271348063 |
+| `XRPUSDT` | `SHORT` | 0.7405 | 0.00954441 | 88328258 |
+| `SOXSUSDT` | `SHORT` | 42.438 | 1.00988742 | 64328887 |
+| `STRKUSDT` | `LONG` | 0.074698 | 0.00405864 | 21506344 |
+| `ENAUSDT` | `LONG` | 0.12181 | 0.00319995 | 20342625 |
+| `PEPEUSDT` | `LONG` | 3.7314e-06 | 7e-08 | 20152052 |
+| `MINAUSDT` | `LONG` | 0.04219 | 0.0020657 | 16574468 |
+| `SUIUSDT` | `SHORT` | 0.5476 | 0.01108365 | 15578367 |
+| `ADAUSDT` | `SHORT` | 0.124 | 0.00207029 | 13629491 |
+| `REDUSDT` | `LONG` | 0.1007 | 0.00858322 | 11428044 |
+| `PUMPUSDT` | `LONG` | 0.003649 | 0.00012178 | 10911638 |
+| `COPPERUSDT` | `LONG` | 6.05 | 0.10515732 | 9578817 |
+| `BNBUSDT` | `SHORT` | 461.69 | 4.77670496 | 6749972 |
+| `APTUSDT` | `SHORT` | 0.3198 | 0.00620711 | 6450392 |
