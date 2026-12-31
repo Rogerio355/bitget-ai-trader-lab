@@ -1,0 +1,2 @@
+cycle_close_utc,symbol,strategy,side,stop_mode,swing5_level,volume_24h_usdt,bar_open_utc,bar_close,atr14,observed_last_px,observed_mark_px
+2026-12-31T20:00:00Z,AVGOUSDT,C05_LONG_HYBRID_SWING5,LONG,swing5_cap_3atr,385.95,1860904.56,2026-12-31T16:00:00Z,388.47,4.16960806,388.6,388.35
