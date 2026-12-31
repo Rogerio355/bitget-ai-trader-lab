@@ -1,0 +1,3 @@
+cycle_close_utc,symbol,strategy,side,stop_mode,explicit_stop_price,volume_24h_usdt,bar_open_utc,bar_close,atr14,observed_last_px,observed_mark_px
+2026-12-31T06:00:00Z,HYPEUSDT,S32_LS_HYBRID,LONG,atr,,39514793.35,2026-12-31T00:00:00Z,70.01,1.95371775,70.268,70.292
+2026-12-31T06:00:00Z,XPTUSDT,S32_LS_HYBRID,LONG,atr,,1474668.8,2026-12-31T00:00:00Z,1427.18,24.27518603,1427.29,1427.29
