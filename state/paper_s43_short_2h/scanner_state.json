@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 18,
-  "last_processed_2h_close_ms": 1798783200000,
+  "cycles_completed": 19,
+  "last_processed_2h_close_ms": 1798819200000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -29,11 +29,11 @@
           "target_price": 0.10452
         },
         {
-          "accrued_funding_usdt": 0.00040523580000000005,
+          "accrued_funding_usdt": 0.0010864294800000001,
           "entry_fee": 0.005371,
           "entry_price": 0.5458362,
           "entry_ts": 1798732800000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 0.65131265,
           "margin_usdt": 1.789687,
           "qty": 16.4,
@@ -47,14 +47,14 @@
       ],
       "peak_equity_usdt": 20.0,
       "profile_id": "reference_20_5x",
-      "real_funding_events_applied": 6,
+      "real_funding_events_applied": 8,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
-        "MAX_POSITIONS_REACHED": 10
+        "MAX_POSITIONS_REACHED": 11
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.001495,
+      "total_real_funding_usdt": 0.002176,
       "total_slippage_usdt": 0.00464,
       "winning_trades_count": 0
     },
@@ -67,11 +67,11 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "accrued_funding_usdt": 0.0024766551000000004,
+          "accrued_funding_usdt": 0.0035042696360000005,
           "entry_fee": 0.005991,
           "entry_price": 0.01110667,
           "entry_ts": 1798704000000,
-          "last_funding_ts_applied": 1798776000000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 0.01325418,
           "margin_usdt": 1.996439,
           "qty": 899.0,
@@ -101,13 +101,13 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
-      "real_funding_events_applied": 10,
+      "real_funding_events_applied": 13,
       "recent_closed_trades": [],
       "rejections": {
-        "MAX_POSITIONS_REACHED": 11
+        "MAX_POSITIONS_REACHED": 12
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.00523,
+      "total_real_funding_usdt": 0.006258,
       "total_slippage_usdt": 0.007935,
       "winning_trades_count": 0
     },
@@ -136,11 +136,11 @@
           "target_price": 0.10452
         },
         {
-          "accrued_funding_usdt": 0.0005065447500000001,
+          "accrued_funding_usdt": 0.00135803685,
           "entry_fee": 0.006714,
           "entry_price": 0.5458362,
           "entry_ts": 1798732800000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 0.65131265,
           "margin_usdt": 2.237109,
           "qty": 20.5,
@@ -154,20 +154,20 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x_1pct",
-      "real_funding_events_applied": 6,
+      "real_funding_events_applied": 8,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
-        "MAX_POSITIONS_REACHED": 10
+        "MAX_POSITIONS_REACHED": 11
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.001874,
+      "total_real_funding_usdt": 0.002725,
       "total_slippage_usdt": 0.00581,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "7bade102e11fde1b518c615f3529a103547e596ec347606f994c2a262800e84d",
+  "state_sha256": "8ea710f19f6f6f062f6b283799f94d79a1a4cab7296b8de26b14869d5cb533bf",
   "strategy": "S43_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
