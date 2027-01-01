@@ -157,8 +157,8 @@ def test_c05_swing5_spec_isolation_and_cron_non_collision() -> None:
     assert spec.lookback_1h_hours == 1200
     assert spec.convergence_check == "ema200"
 
-    # Painel unificado registra os 16 scanners mantendo os 15 anteriores e cron sem colisão
-    assert len(DEFAULT_SCANNER_SPECS) == 16
+    # Painel unificado registra os 17 scanners mantendo os 16 anteriores e cron sem colisão
+    assert len(DEFAULT_SCANNER_SPECS) == 17
     assert spec.branch in {s.branch for s in DEFAULT_SCANNER_SPECS}
     existing_mins = {
         s.cron_utc.split()[0] for s in DEFAULT_SCANNER_SPECS if s.branch != spec.branch
