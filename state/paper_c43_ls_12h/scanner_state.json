@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 7,
-  "last_processed_2h_close_ms": 1798761600000,
+  "cycles_completed": 8,
+  "last_processed_2h_close_ms": 1798804800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 12.579952,
+      "cash_usdt": 12.581877,
       "closed_trades_count": 3,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -14,12 +14,14 @@
       "open_positions": [
         {
           "applied_funding_ts": [
-            1798732800000
+            1798732800000,
+            1798761600000,
+            1798790400000
           ],
           "entry_fee": 0.011729,
           "entry_price": 85.364383,
           "entry_ts": 1798718400000,
-          "funding_accum_usdt": 0.001188,
+          "funding_accum_usdt": 0.002446,
           "initial_risk_usdt": 0.383579,
           "liq_price": 101.86157518,
           "margin_usdt": 3.908315,
@@ -34,11 +36,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798761600000,
+            1798776000000,
+            1798790400000
+          ],
           "entry_fee": 0.007123,
           "entry_price": 156.213122,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.000667,
           "initial_risk_usdt": 0.36672,
           "liq_price": 186.40811456,
           "margin_usdt": 2.37368,
@@ -59,12 +65,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.090908,
-      "total_real_funding_usdt": 0.004282,
+      "total_real_funding_usdt": 0.006207,
       "total_slippage_usdt": 0.045456,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 31.334657,
+      "cash_usdt": 31.339481,
       "closed_trades_count": 3,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -73,12 +79,14 @@
       "open_positions": [
         {
           "applied_funding_ts": [
-            1798732800000
+            1798732800000,
+            1798761600000,
+            1798790400000
           ],
           "entry_fee": 0.029348,
           "entry_price": 85.364383,
           "entry_ts": 1798718400000,
-          "funding_accum_usdt": 0.002971,
+          "funding_accum_usdt": 0.006118,
           "initial_risk_usdt": 0.959784,
           "liq_price": 101.86157518,
           "margin_usdt": 9.779321,
@@ -93,11 +101,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798761600000,
+            1798776000000,
+            1798790400000
+          ],
           "entry_fee": 0.017902,
           "entry_price": 156.213122,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.001677,
           "initial_risk_usdt": 0.921626,
           "liq_price": 186.40811456,
           "margin_usdt": 5.965432,
@@ -118,12 +130,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.231814,
-      "total_real_funding_usdt": 0.010707,
+      "total_real_funding_usdt": 0.015531,
       "total_slippage_usdt": 0.115915,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 40.482483,
+      "cash_usdt": 40.484956,
       "closed_trades_count": 3,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -132,12 +144,14 @@
       "open_positions": [
         {
           "applied_funding_ts": [
-            1798732800000
+            1798732800000,
+            1798761600000,
+            1798790400000
           ],
           "entry_fee": 0.014956,
           "entry_price": 85.364383,
           "entry_ts": 1798718400000,
-          "funding_accum_usdt": 0.001514,
+          "funding_accum_usdt": 0.003118,
           "initial_risk_usdt": 0.489105,
           "liq_price": 101.86157518,
           "margin_usdt": 4.983528,
@@ -152,11 +166,15 @@
           "trailing_activated": false
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798761600000,
+            1798776000000,
+            1798790400000
+          ],
           "entry_fee": 0.009279,
           "entry_price": 156.213122,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": 0.0,
+          "funding_accum_usdt": 0.000869,
           "initial_risk_usdt": 0.477701,
           "liq_price": 186.40811456,
           "margin_usdt": 3.09203,
@@ -177,13 +195,13 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.11519,
-      "total_real_funding_usdt": 0.005357,
+      "total_real_funding_usdt": 0.00783,
       "total_slippage_usdt": 0.057597,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "7f2fdc504d7df1fbcd066eab90230bbfad138c67fb49aa98912315842f41d2ae",
+  "state_sha256": "f03013baad93a14ef5e11d2fb7dfd7c52c46c60ed1c6e6af3db07e61b5248d94",
   "strategy": "C43_LS_3_5R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
