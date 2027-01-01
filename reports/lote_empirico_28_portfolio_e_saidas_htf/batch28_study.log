@@ -1,0 +1,32 @@
+[Lote 28] Carregando cache W1_2025_2026_BEAR_MIX...
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | IND_C43_LS_2R concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | IND_C05_SWING5 concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | IND_S32_LS_HYBRID concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | IND_S14_LS_2R concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | PORT_HTF_CORE concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | PORT_ALL_4 concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | PORT_DUO_C05_S32 concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco A | PORT_DUO_C05_S14 concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco B | C05_LONG_HYBRID_SWING5 concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco B | S32_LS_HYBRID concluído.
+[Lote 28] W1_2025_2026_BEAR_MIX | Bloco B | S14_LS_2R concluído.
+[Lote 28] Carregando cache W2_2024_BULL_MIX...
+[Lote 28] W2_2024_BULL_MIX | Bloco A | IND_C43_LS_2R concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | IND_C05_SWING5 concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | IND_S32_LS_HYBRID concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | IND_S14_LS_2R concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | PORT_HTF_CORE concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | PORT_ALL_4 concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | PORT_DUO_C05_S32 concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco A | PORT_DUO_C05_S14 concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco B | C05_LONG_HYBRID_SWING5 concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco B | S32_LS_HYBRID concluído.
+[Lote 28] W2_2024_BULL_MIX | Bloco B | S14_LS_2R concluído.
+{
+  "block_a_simulations": 32,
+  "block_a_rows": 96,
+  "block_b_simulations": 48,
+  "block_b_rows": 144,
+  "block_b_delta_rows": 24,
+  "total_liquidations": 0
+}
