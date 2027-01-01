@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 13,
-  "last_processed_2h_close_ms": 1798804800000,
+  "cycles_completed": 14,
+  "last_processed_2h_close_ms": 1798833600000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -59,11 +59,11 @@
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 41.714231,
+      "cash_usdt": 41.704635,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.01,
+      "max_drawdown_pct": 0.03,
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
@@ -101,12 +101,20 @@
             1798790400000,
             1798794000000,
             1798797600000,
-            1798801200000
+            1798801200000,
+            1798804800000,
+            1798808400000,
+            1798812000000,
+            1798815600000,
+            1798819200000,
+            1798822800000,
+            1798826400000,
+            1798830000000
           ],
           "entry_fee": 0.003464,
           "entry_price": 0.26242125,
           "entry_ts": 1798747200000,
-          "funding_accum_usdt": -0.000643,
+          "funding_accum_usdt": -0.010239,
           "liq_price": 0.31312649,
           "margin_usdt": 1.154214,
           "qty": 22.0,
@@ -122,7 +130,7 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": -0.003054,
+      "total_real_funding_usdt": -0.01265,
       "total_slippage_usdt": 0.012433,
       "winning_trades_count": 0
     },
@@ -182,7 +190,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "4454b5ba6644517263cb31c41e86949a6554196f2e22cbc58880e2e54569ccb4",
+  "state_sha256": "0d8bb1be6a4721ae0bd66175f4eff0b151b0171788109b70196670f7c825795e",
   "strategy": "S32_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
