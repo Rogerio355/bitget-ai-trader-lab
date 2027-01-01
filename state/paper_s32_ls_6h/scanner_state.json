@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 6,
-  "last_processed_2h_close_ms": 1798740000000,
+  "cycles_completed": 7,
+  "last_processed_2h_close_ms": 1798783200000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 16.730654,
+      "cash_usdt": 16.731994,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -16,12 +16,15 @@
           "applied_funding_ts": [
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000,
+            1798761600000,
+            1798776000000
           ],
           "entry_fee": 0.003782,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": -0.00094,
+          "funding_accum_usdt": -0.001888,
           "initial_risk_usdt": 0.362749,
           "liq_price": 56.34030571,
           "margin_usdt": 1.260936,
@@ -30,21 +33,24 @@
           "qty": 0.09,
           "risk_usdt": 0.362749,
           "side": "LONG",
-          "stop_price": 66.123,
+          "stop_price": 66.287,
           "symbol": "HYPEUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         },
         {
           "applied_funding_ts": [
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000,
+            1798761600000,
+            1798776000000
           ],
           "entry_fee": 0.005996,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.001562,
+          "funding_accum_usdt": 0.00385,
           "initial_risk_usdt": 0.357602,
           "liq_price": 1148.51971038,
           "margin_usdt": 1.999254,
@@ -65,12 +71,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.009778,
-      "total_real_funding_usdt": 0.000622,
+      "total_real_funding_usdt": 0.001962,
       "total_slippage_usdt": 0.004887,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 41.186331,
+      "cash_usdt": 41.190015,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -81,12 +87,15 @@
           "applied_funding_ts": [
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000,
+            1798761600000,
+            1798776000000
           ],
           "entry_fee": 0.010084,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": -0.002507,
+          "funding_accum_usdt": -0.005035,
           "initial_risk_usdt": 0.967329,
           "liq_price": 56.34030571,
           "margin_usdt": 3.362496,
@@ -95,21 +104,24 @@
           "qty": 0.24,
           "risk_usdt": 0.967329,
           "side": "LONG",
-          "stop_price": 66.123,
+          "stop_price": 66.287,
           "symbol": "HYPEUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         },
         {
           "applied_funding_ts": [
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000,
+            1798761600000,
+            1798776000000
           ],
           "entry_fee": 0.016275,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.004239,
+          "funding_accum_usdt": 0.010451,
           "initial_risk_usdt": 0.970634,
           "liq_price": 1148.51971038,
           "margin_usdt": 5.426545,
@@ -130,12 +142,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.026359,
-      "total_real_funding_usdt": 0.001732,
+      "total_real_funding_usdt": 0.005416,
       "total_slippage_usdt": 0.013176,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 45.736287,
+      "cash_usdt": 45.737965,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -146,12 +158,15 @@
           "applied_funding_ts": [
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000,
+            1798761600000,
+            1798776000000
           ],
           "entry_fee": 0.005042,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": -0.001253,
+          "funding_accum_usdt": -0.002517,
           "initial_risk_usdt": 0.483665,
           "liq_price": 56.34030571,
           "margin_usdt": 1.681248,
@@ -160,21 +175,24 @@
           "qty": 0.12,
           "risk_usdt": 0.483665,
           "side": "LONG",
-          "stop_price": 66.123,
+          "stop_price": 66.287,
           "symbol": "HYPEUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         },
         {
           "applied_funding_ts": [
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000,
+            1798761600000,
+            1798776000000
           ],
           "entry_fee": 0.007709,
           "entry_price": 1427.608154,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": 0.002008,
+          "funding_accum_usdt": 0.00495,
           "initial_risk_usdt": 0.459774,
           "liq_price": 1148.51971038,
           "margin_usdt": 2.570469,
@@ -195,13 +213,13 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.012751,
-      "total_real_funding_usdt": 0.000755,
+      "total_real_funding_usdt": 0.002433,
       "total_slippage_usdt": 0.006373,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "51d821a75d885ceb6d409781c3b1b572d38411bbfb424cba5eacd543ae5dbf58",
+  "state_sha256": "60b1943a5bd805321da757e77c9d510dc4a264bcf81e4571c0e240b14d5494a1",
   "strategy": "S32_LS_HYBRID",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
