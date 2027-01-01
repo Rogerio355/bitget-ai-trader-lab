@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 15,
-  "last_processed_2h_close_ms": 1798754400000,
+  "cycles_completed": 16,
+  "last_processed_2h_close_ms": 1798783200000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -14,13 +14,13 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "accrued_funding_usdt": 0.000544236,
+          "accrued_funding_usdt": 0.0020530944,
           "arm_id": "C09_SHORT_2R",
           "entry_fee": 0.003904,
           "entry_price": 34.249722,
           "entry_ts": 1798704000000,
           "family": "CANDLES",
-          "last_funding_ts_applied": 1798732800000,
+          "last_funding_ts_applied": 1798761600000,
           "liq_price": 40.87112172,
           "margin_usdt": 1.30111,
           "qty": 0.19,
@@ -52,15 +52,15 @@
       ],
       "peak_equity_usdt": 20.0,
       "profile_id": "reference_20_5x",
-      "real_funding_events_applied": 4,
+      "real_funding_events_applied": 5,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 66
+        "MAX_POSITIONS_REACHED": 96
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.001456,
+      "total_real_funding_usdt": 0.002965,
       "total_slippage_usdt": 0.003907,
       "winning_trades_count": 0
     },
@@ -74,13 +74,13 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "accrued_funding_usdt": 0.0013749119999999998,
+          "accrued_funding_usdt": 0.005186764799999999,
           "arm_id": "C09_SHORT_2R",
           "entry_fee": 0.009864,
           "entry_price": 34.249722,
           "entry_ts": 1798704000000,
           "family": "CANDLES",
-          "last_funding_ts_applied": 1798732800000,
+          "last_funding_ts_applied": 1798761600000,
           "liq_price": 40.87112172,
           "margin_usdt": 3.287014,
           "qty": 0.48,
@@ -92,13 +92,13 @@
           "target_price": 30.28
         },
         {
-          "accrued_funding_usdt": 0.0015006108000000002,
+          "accrued_funding_usdt": 0.0024766551000000004,
           "arm_id": "S43_SHORT_ATR2R",
           "entry_fee": 0.005991,
           "entry_price": 0.01110667,
           "entry_ts": 1798704000000,
           "family": "OSCILLATOR",
-          "last_funding_ts_applied": 1798747200000,
+          "last_funding_ts_applied": 1798776000000,
           "liq_price": 0.01325418,
           "margin_usdt": 1.996439,
           "qty": 899.0,
@@ -112,14 +112,14 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
-      "real_funding_events_applied": 4,
+      "real_funding_events_applied": 7,
       "recent_closed_trades": [],
       "rejections": {
         "FAMILY_CAP_REACHED": 14,
-        "MAX_POSITIONS_REACHED": 73
+        "MAX_POSITIONS_REACHED": 103
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.002876,
+      "total_real_funding_usdt": 0.007664,
       "total_slippage_usdt": 0.007929,
       "winning_trades_count": 0
     },
@@ -133,13 +133,13 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "accrued_funding_usdt": 0.0006874559999999999,
+          "accrued_funding_usdt": 0.0025933823999999997,
           "arm_id": "C09_SHORT_2R",
           "entry_fee": 0.004932,
           "entry_price": 34.249722,
           "entry_ts": 1798704000000,
           "family": "CANDLES",
-          "last_funding_ts_applied": 1798732800000,
+          "last_funding_ts_applied": 1798761600000,
           "liq_price": 40.87112172,
           "margin_usdt": 1.643507,
           "qty": 0.24,
@@ -171,21 +171,21 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x_1pct",
-      "real_funding_events_applied": 4,
+      "real_funding_events_applied": 5,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 66
+        "MAX_POSITIONS_REACHED": 96
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.00183,
+      "total_real_funding_usdt": 0.003736,
       "total_slippage_usdt": 0.004919,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "d0f7b21be698965680833b74b0e8441fb109fed492424caf8b23c214249fcee0",
+  "state_sha256": "58d3c396aba0a4a434225055929dc3bd78fed38302ee4cc7b456dc9cca2ffd79",
   "strategy": "COMBINED_1C_1O_SHORT_2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

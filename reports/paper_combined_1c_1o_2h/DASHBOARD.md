@@ -1,21 +1,21 @@
 # Paper Trading Scanner — `COMBINED_1C_1O_SHORT_2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2026-12-31T23:44:42Z`
-- **Último candle 2H fechado avaliado (UTC):** `2026-12-31T22:00:00Z`
-- **Ciclos concluídos:** `15`
+- **Última atualização (UTC):** `2027-01-01T07:17:02Z`
+- **Último candle 2H fechado avaliado (UTC):** `2027-01-01T06:00:00Z`
+- **Ciclos concluídos:** `16`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Regra de alocação:** máx. `2` posições globais — máx. `1` `CANDLES` (`C43_SHORT_2R` > `C09_SHORT_2R`) + máx. `1` `OSCILLATOR` (`S43_SHORT_ATR2R`)
 - **Filtro / Desempate:** `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h` (`prio_C43`)
-- **Universo dinâmico:** `129` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `d0f7b21be6989656...`
+- **Universo dinâmico:** `117` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `58d3c396aba0a4a4...`
 
 ## Evolução das 3 Bancas Virtuais (1C + 1O = Máx. 2 Posições)
 
 | Perfil | Capital Inicial | Equity Atual | Ret. Líq. | Trades (`C43/C09/S43`) | Win Rate | Max DD | Slots (`C / O`) | Funding Real | Taxas + Slip | Liq. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 (`0/0/0`) | 0.0% | 0.00% | 1/1 + 1/1 | +0.0029 | 0.0079 | 0 |
-| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | +0.00% | 0 (`0/0/0`) | 0.0% | 0.00% | 1/1 + 1/1 | +0.0015 | 0.0039 | 0 |
-| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 (`0/0/0`) | 0.0% | 0.00% | 1/1 + 1/1 | +0.0018 | 0.0049 | 0 |
+| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 (`0/0/0`) | 0.0% | 0.00% | 1/1 + 1/1 | +0.0077 | 0.0079 | 0 |
+| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | +0.00% | 0 (`0/0/0`) | 0.0% | 0.00% | 1/1 + 1/1 | +0.0030 | 0.0039 | 0 |
+| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 (`0/0/0`) | 0.0% | 0.00% | 1/1 + 1/1 | +0.0037 | 0.0049 | 0 |
 
 ## Posições Abertas Atualmente
 
@@ -30,14 +30,18 @@
 
 | Rank | Braço | Família | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) |
 |---:|---|---|---|---:|---:|---:|
-| 1 | `C43_SHORT_2R` | `CANDLES` | `XRPUSDT` | 87,454,210 | 0.7414 | 0.00929124 |
-| 2 | `C43_SHORT_2R` | `CANDLES` | `CLUSDT` | 22,203,082 | 80.787 | 0.775151 |
-| 3 | `C43_SHORT_2R` | `CANDLES` | `NATGASUSDT` | 5,956,002 | 2.703 | 0.0361574 |
-| 4 | `C43_SHORT_2R` | `CANDLES` | `ATOMUSDT` | 2,860,625 | 0.9561 | 0.0192028 |
-| 5 | `C43_SHORT_2R` | `CANDLES` | `FARTCOINUSDT` | 2,716,252 | 0.06018 | 0.00202312 |
-| 6 | `C43_SHORT_2R` | `CANDLES` | `ZAMAUSDT` | 2,689,693 | 0.03848 | 0.00175681 |
-| 7 | `C43_SHORT_2R` | `CANDLES` | `USELESSUSDT` | 1,945,808 | 0.09827 | 0.00458333 |
-| 8 | `C43_SHORT_2R` | `CANDLES` | `FETUSDT` | 1,929,537 | 0.0707 | 0.00150702 |
-| 9 | `C43_SHORT_2R` | `CANDLES` | `BEATUSDT` | 1,750,170 | 0.04812 | 0.00214923 |
-| 10 | `C43_SHORT_2R` | `CANDLES` | `TRUSTUSDT` | 1,659,612 | 0.06963 | 0.00530647 |
-| 11 | `C43_SHORT_2R` | `CANDLES` | `MMTUSDT` | 1,232,358 | 0.1437 | 0.00443665 |
+| 1 | `C43_SHORT_2R` | `CANDLES` | `BTCUSDT` | 1,815,878,062 | 49144 | 566.236 |
+| 2 | `C43_SHORT_2R` | `CANDLES` | `XRPUSDT` | 63,414,420 | 0.7399 | 0.00818942 |
+| 3 | `C09_SHORT_2R` | `CANDLES` | `SOXSUSDT` | 53,718,750 | 41.275 | 0.869846 |
+| 4 | `C43_SHORT_2R` | `CANDLES` | `CLUSDT` | 27,190,002 | 80.852 | 0.66019 |
+| 5 | `C43_SHORT_2R` | `CANDLES` | `TAOUSDT` | 17,608,287 | 153.2 | 4.06308 |
+| 6 | `C43_SHORT_2R` | `CANDLES` | `SUIUSDT` | 11,687,220 | 0.5491 | 0.0101532 |
+| 7 | `C43_SHORT_2R` | `CANDLES` | `DOGEUSDT` | 9,732,289 | 0.04599 | 0.00059922 |
+| 8 | `C43_SHORT_2R` | `CANDLES` | `ADAUSDT` | 9,383,236 | 0.124 | 0.00188342 |
+| 9 | `C43_SHORT_2R` | `CANDLES` | `MSTUUSDT` | 5,167,331 | 5.2823 | 0.176042 |
+| 10 | `C09_SHORT_2R` | `CANDLES` | `BNBUSDT` | 4,732,291 | 461.75 | 4.38395 |
+| 11 | `C09_SHORT_2R` | `CANDLES` | `ARBUSDT` | 4,485,153 | 0.09327 | 0.00173721 |
+| 12 | `C43_SHORT_2R` | `CANDLES` | `APTUSDT` | 4,478,470 | 0.3195 | 0.00541334 |
+| 13 | `C43_SHORT_2R` | `CANDLES` | `XLMUSDT` | 4,319,875 | 0.10571 | 0.00143352 |
+| 14 | `C09_SHORT_2R` | `CANDLES` | `XLMUSDT` | 4,319,875 | 0.10571 | 0.00143352 |
+| 15 | `C09_SHORT_2R` | `CANDLES` | `POWERUSDT` | 3,360,385 | 0.09155 | 0.00567041 |
