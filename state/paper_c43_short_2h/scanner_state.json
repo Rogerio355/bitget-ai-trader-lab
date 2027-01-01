@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 20,
-  "last_processed_2h_close_ms": 1798768800000,
+  "cycles_completed": 21,
+  "last_processed_2h_close_ms": 1798804800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -17,7 +17,7 @@
           "entry_fee": 0.005234,
           "entry_price": 11.1846436,
           "entry_ts": 1798682400000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798790400000,
           "liq_price": 13.34725537,
           "margin_usdt": 1.744337,
           "qty": 0.78,
@@ -29,11 +29,11 @@
           "target_price": 10.205
         },
         {
-          "accrued_funding_usdt": 0.0014355472,
+          "accrued_funding_usdt": 0.0017894203,
           "entry_fee": 0.006164,
           "entry_price": 0.56762966,
           "entry_ts": 1798718400000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798790400000,
           "liq_price": 0.67732697,
           "margin_usdt": 2.054096,
           "qty": 18.1,
@@ -47,15 +47,15 @@
       ],
       "peak_equity_usdt": 20.0,
       "profile_id": "reference_20_5x",
-      "real_funding_events_applied": 5,
+      "real_funding_events_applied": 7,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
-        "MAX_POSITIONS_REACHED": 52,
+        "MAX_POSITIONS_REACHED": 62,
         "STOP_BEYOND_LIQUIDATION": 1
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.005523,
+      "total_real_funding_usdt": 0.005877,
       "total_slippage_usdt": 0.005701,
       "winning_trades_count": 0
     },
@@ -72,7 +72,7 @@
           "entry_fee": 0.013153,
           "entry_price": 11.1846436,
           "entry_ts": 1798682400000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798790400000,
           "liq_price": 13.34725537,
           "margin_usdt": 4.383205,
           "qty": 1.96,
@@ -102,10 +102,10 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
-      "real_funding_events_applied": 3,
+      "real_funding_events_applied": 4,
       "recent_closed_trades": [],
       "rejections": {
-        "MAX_POSITIONS_REACHED": 53,
+        "MAX_POSITIONS_REACHED": 63,
         "STOP_BEYOND_LIQUIDATION": 1
       },
       "total_fees_usdt": 0.0,
@@ -126,7 +126,7 @@
           "entry_fee": 0.006577,
           "entry_price": 11.1846436,
           "entry_ts": 1798682400000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798790400000,
           "liq_price": 13.34725537,
           "margin_usdt": 2.191602,
           "qty": 0.98,
@@ -138,11 +138,11 @@
           "target_price": 10.205
         },
         {
-          "accrued_funding_usdt": 0.0017924512,
+          "accrued_funding_usdt": 0.0022343038000000003,
           "entry_fee": 0.007697,
           "entry_price": 0.56762966,
           "entry_ts": 1798718400000,
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798790400000,
           "liq_price": 0.67732697,
           "margin_usdt": 2.564782,
           "qty": 22.6,
@@ -156,21 +156,21 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x_1pct",
-      "real_funding_events_applied": 5,
+      "real_funding_events_applied": 7,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
-        "MAX_POSITIONS_REACHED": 52,
+        "MAX_POSITIONS_REACHED": 62,
         "STOP_BEYOND_LIQUIDATION": 1
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.006929,
+      "total_real_funding_usdt": 0.007371,
       "total_slippage_usdt": 0.007139,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "826ec6499848e7a0689201c52f37800240f6e4cfb720ed981f6b1743868327c2",
+  "state_sha256": "bbc31602836476556e1dcfb1034479b41c81799096e3828049b7a3c2f4de16b2",
   "strategy": "C43_SHORT_2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
