@@ -1,0 +1,1 @@
+trigger batch 27 offline walk-forward + monte carlo + top-3 outliers (2027-01-01)
