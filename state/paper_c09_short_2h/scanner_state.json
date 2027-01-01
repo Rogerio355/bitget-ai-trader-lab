@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 19,
-  "last_processed_2h_close_ms": 1798819200000,
+  "cycles_completed": 20,
+  "last_processed_2h_close_ms": 1798840800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -50,7 +50,7 @@
       "real_funding_events_applied": 8,
       "recent_closed_trades": [],
       "rejections": {
-        "MAX_POSITIONS_REACHED": 65
+        "MAX_POSITIONS_REACHED": 68
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.003925,
@@ -103,7 +103,7 @@
       "real_funding_events_applied": 8,
       "recent_closed_trades": [],
       "rejections": {
-        "MAX_POSITIONS_REACHED": 65
+        "MAX_POSITIONS_REACHED": 68
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.009866,
@@ -156,7 +156,7 @@
       "real_funding_events_applied": 8,
       "recent_closed_trades": [],
       "rejections": {
-        "MAX_POSITIONS_REACHED": 65
+        "MAX_POSITIONS_REACHED": 68
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.004927,
@@ -165,7 +165,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "38deb18e94891555e57b12487e09393c4b541f6be1d0b772feaae497b279afed",
+  "state_sha256": "8245a104f229b1bedfc775766216984782a93d6acdc261d37c5a42e4fc481e58",
   "strategy": "C09_SHORT_2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

@@ -1,8 +1,8 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 19,
+  "cycles_completed": 20,
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
+  "last_closed_2h_close_utc": "2027-01-01T22:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -31,18 +31,49 @@
       "total_real_funding_usdt": 0.004927
     }
   },
-  "signals_detected_count": 0,
-  "signals_top5": [],
-  "state_sha256": "38deb18e94891555e57b12487e09393c4b541f6be1d0b772feaae497b279afed",
+  "signals_detected_count": 3,
+  "signals_top5": [
+    {
+      "atr14": 0.1661579,
+      "bar_close": 4.977,
+      "bar_mark_close": 4.977,
+      "cycle_2h_close_utc": "2027-01-01T22:00:00Z",
+      "observed_last_px": 4.7972,
+      "observed_mark_px": 4.8022,
+      "symbol": "MSTUUSDT",
+      "volume_24h_usdt": 4007570.07
+    },
+    {
+      "atr14": 0.21170925,
+      "bar_close": 12.395,
+      "bar_mark_close": 12.397,
+      "cycle_2h_close_utc": "2027-01-01T22:00:00Z",
+      "observed_last_px": 12.232,
+      "observed_mark_px": 12.236,
+      "symbol": "BMNRUSDT",
+      "volume_24h_usdt": 2460396.92
+    },
+    {
+      "atr14": 0.01425246,
+      "bar_close": 0.2459,
+      "bar_mark_close": 0.2459,
+      "cycle_2h_close_utc": "2027-01-01T22:00:00Z",
+      "observed_last_px": 0.2437,
+      "observed_mark_px": 0.2437,
+      "symbol": "ICNTUSDT",
+      "volume_24h_usdt": 1471853.14
+    }
+  ],
+  "state_sha256": "8245a104f229b1bedfc775766216984782a93d6acdc261d37c5a42e4fc481e58",
   "strategy": "C09_SHORT_2R",
-  "symbols_scanned_with_closed_2h": 94,
+  "symbols_scanned_with_closed_2h": 99,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 94,
+    "eligible_dynamic_universe": 99,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 101
+    "vol_24h_ge_1m": 106
   },
-  "updated_utc": "2027-01-01T16:35:28Z"
+  "updated_utc": "2027-01-01T23:29:20Z"
 }

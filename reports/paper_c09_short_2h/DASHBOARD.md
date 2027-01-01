@@ -1,12 +1,12 @@
 # Paper Trading Scanner — `C09_SHORT_2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2027-01-01T16:35:28Z`
-- **Último candle 2H fechado avaliado (UTC):** `2027-01-01T16:00:00Z`
-- **Ciclos concluídos:** `19`
+- **Última atualização (UTC):** `2027-01-01T23:29:20Z`
+- **Último candle 2H fechado avaliado (UTC):** `2027-01-01T22:00:00Z`
+- **Ciclos concluídos:** `20`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `C09_SHORT_2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `94` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `38deb18e94891555...`
+- **Universo dinâmico:** `99` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `8245a104f229b1be...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
@@ -27,4 +27,8 @@
 
 ## Sinais `C09_SHORT_2R` Detectados Neste Candle 2H (Top 10 por `volume_24h`)
 
-- Nenhum sinal `C09_SHORT_2R` (com `4H_EMA200_CAUSAL`) neste candle 2H fechado.
+| Rank | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) | Last Pr | Mark Pr |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | `MSTUUSDT` | 4,007,570 | 4.977 | 0.166158 | 4.7972 | 4.8022 |
+| 2 | `BMNRUSDT` | 2,460,397 | 12.395 | 0.211709 | 12.232 | 12.236 |
+| 3 | `ICNTUSDT` | 1,471,853 | 0.2459 | 0.0142525 | 0.2437 | 0.2437 |
