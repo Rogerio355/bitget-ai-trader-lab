@@ -1,0 +1,55 @@
+{
+  "batch": "lote_empirico_28_portfolio_e_saidas_htf",
+  "git_commit_sha": "bd8d742b31a8d7b025ef8616500b9a7168045c74",
+  "generated_at_utc": "2027-01-01T22:57:45Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "block_a_groups": [
+    "IND_C43_LS_2R",
+    "IND_C05_SWING5",
+    "IND_S32_LS_HYBRID",
+    "IND_S14_LS_2R",
+    "PORT_HTF_CORE",
+    "PORT_ALL_4",
+    "PORT_DUO_C05_S32",
+    "PORT_DUO_C05_S14"
+  ],
+  "block_b_champions": [
+    "C05_LONG_HYBRID_SWING5",
+    "S32_LS_HYBRID",
+    "S14_LS_2R"
+  ],
+  "block_b_exit_rules": [
+    "NATIVE",
+    "BE_AT_1R",
+    "TRAIL_ATR_2_0",
+    "PARTIAL_50_AT_1_5R"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "shared_clock_portfolio: Bloco A usa rel\u00f3gio unificado de abertura/fechamento em UTC (m\u00faltiplos de 2H), avaliando sa\u00eddas no fechamento de cada TF antes de novas entradas no mesmo timestamp, com m\u00e1x. 2 slots globais, m\u00e1x. 1 posi\u00e7\u00e3o por s\u00edmbolo, `CAP_MARGIN_50PCT` e desempate causal `tie_breaker=\"volume_24h\"`.",
+    "block_b_be_at_1r: move stop para breakeven (arredondado conservadoramente ao tick) no fechamento da barra em que o extremo favor\u00e1vel atingir +1R; efeito somente a partir da barra seguinte (zero look-ahead).",
+    "block_b_trail_atr_2_0: ativa trailing de 2.0*ATR14 no fechamento ap\u00f3s atingir +1R; efeito somente a partir da barra seguinte (nos h\u00edbridos, adia o trailing at\u00e9 +1R).",
+    "block_b_partial_50_1_5r: realiza 50% em +1.5R e move stop do restante para breakeven (mant\u00e9m trailing 2.0*ATR14 nos h\u00edbridos ou TP 2.0R em S14_LS_2R)."
+  ],
+  "counts": {
+    "block_a_simulations": 32,
+    "block_a_rows": 96,
+    "block_b_simulations": 48,
+    "block_b_rows": 144,
+    "block_b_delta_rows": 24,
+    "total_liquidations": 0
+  }
+}

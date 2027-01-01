@@ -1,0 +1,1 @@
+trigger batch 28 offline multi-strategy 2-slot portfolio + HTF exits (2027-01-01)
