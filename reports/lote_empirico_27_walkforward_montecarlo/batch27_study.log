@@ -1,0 +1,20 @@
+[Lote 27] Carregando cache W1_2025_2026_BEAR_MIX...
+[Lote 27] W1_2025_2026_BEAR_MIX | C43_LS_2R concluído.
+[Lote 27] W1_2025_2026_BEAR_MIX | C05_LONG_HYBRID concluído.
+[Lote 27] W1_2025_2026_BEAR_MIX | C05_LONG_HYBRID_SWING5 concluído.
+[Lote 27] W1_2025_2026_BEAR_MIX | S32_LS_HYBRID concluído.
+[Lote 27] W1_2025_2026_BEAR_MIX | S14_LS_2R concluído.
+[Lote 27] Carregando cache W2_2024_BULL_MIX...
+[Lote 27] W2_2024_BULL_MIX | C43_LS_2R concluído.
+[Lote 27] W2_2024_BULL_MIX | C05_LONG_HYBRID concluído.
+[Lote 27] W2_2024_BULL_MIX | C05_LONG_HYBRID_SWING5 concluído.
+[Lote 27] W2_2024_BULL_MIX | S32_LS_HYBRID concluído.
+[Lote 27] W2_2024_BULL_MIX | S14_LS_2R concluído.
+{
+  "baseline_simulations": 20,
+  "wf_subperiod_runs": 60,
+  "wf_summary_rows": 20,
+  "mc_rows": 20,
+  "outlier_rows": 20,
+  "total_liquidations": 0
+}
