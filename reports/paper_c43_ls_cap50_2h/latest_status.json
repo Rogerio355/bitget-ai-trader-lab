@@ -1,0 +1,85 @@
+{
+  "already_processed_bar": false,
+  "cap_margin_applied_count": 0,
+  "cycles_completed": 1,
+  "exit_mode": "fixed_2_0r",
+  "forming_bars_discarded": 0,
+  "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
+  "last_closed_bar_close_utc": "2027-01-01T16:00:00Z",
+  "live_trading_enabled": false,
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "margin_cap_rule": "CAP_MARGIN_50PCT",
+  "max_margin_fraction_of_cash": 0.5,
+  "profiles_summary": {
+    "reference_20_5x": {
+      "cash_usdt": 11.86476,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.12,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 2,
+      "total_real_funding_usdt": 0.0
+    },
+    "reference_50_5x": {
+      "cash_usdt": 29.636762,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.12,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 2,
+      "total_real_funding_usdt": 0.0
+    },
+    "reference_50_5x_1pct": {
+      "cash_usdt": 39.830003,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.06,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 2,
+      "total_real_funding_usdt": 0.0
+    }
+  },
+  "side_mode": "LONG_AND_SHORT",
+  "signals_detected_count": 2,
+  "signals_top5": [
+    {
+      "atr14": 0.00999208,
+      "bar_close": 0.1158,
+      "bar_open_utc": "2027-01-01T14:00:00Z",
+      "cycle_close_utc": "2027-01-01T16:00:00Z",
+      "explicit_stop_price": 0.1091807915919433,
+      "observed_last_px": 0.1211,
+      "observed_mark_px": 0.1211,
+      "side": "LONG",
+      "stop_mode": "explicit",
+      "strategy": "C43_LS_2R_CAP50",
+      "symbol": "BANUSDT",
+      "volume_24h_usdt": 7459017.64
+    },
+    {
+      "atr14": 0.01516553,
+      "bar_close": 0.2508,
+      "bar_open_utc": "2027-01-01T14:00:00Z",
+      "cycle_close_utc": "2027-01-01T16:00:00Z",
+      "explicit_stop_price": 0.2531165527652968,
+      "observed_last_px": 0.2523,
+      "observed_mark_px": 0.2523,
+      "side": "SHORT",
+      "stop_mode": "explicit",
+      "strategy": "C43_LS_2R_CAP50",
+      "symbol": "ICNTUSDT",
+      "volume_24h_usdt": 1658678.76
+    }
+  ],
+  "state_sha256": "e7e3186c9ef6789dca66a903b25489d205e6fddef21d32108f3973eddcac6932",
+  "strategy": "C43_LS_2R_CAP50",
+  "strategy_id": "C43",
+  "symbols_scanned_with_closed_2h": 95,
+  "symbols_scanned_with_closed_bar": 95,
+  "tie_breaker": "volume_24h",
+  "timeframe": "2H",
+  "universe_funnel": {
+    "clean_crypto_perpetuals": 904,
+    "eligible_dynamic_universe": 95,
+    "total_active_usdt_futures": 927,
+    "vol_24h_ge_1m": 102
+  },
+  "updated_utc": "2027-01-01T16:46:19Z"
+}
