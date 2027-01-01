@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 19,
-  "last_processed_2h_close_ms": 1798819200000,
+  "cycles_completed": 20,
+  "last_processed_2h_close_ms": 1798840800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -51,7 +51,7 @@
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
-        "MAX_POSITIONS_REACHED": 11
+        "MAX_POSITIONS_REACHED": 15
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.002176,
@@ -67,11 +67,11 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "accrued_funding_usdt": 0.0035042696360000005,
+          "accrued_funding_usdt": 0.003926799636000001,
           "entry_fee": 0.005991,
           "entry_price": 0.01110667,
           "entry_ts": 1798704000000,
-          "last_funding_ts_applied": 1798819200000,
+          "last_funding_ts_applied": 1798833600000,
           "liq_price": 0.01325418,
           "margin_usdt": 1.996439,
           "qty": 899.0,
@@ -101,13 +101,13 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
-      "real_funding_events_applied": 13,
+      "real_funding_events_applied": 14,
       "recent_closed_trades": [],
       "rejections": {
-        "MAX_POSITIONS_REACHED": 12
+        "MAX_POSITIONS_REACHED": 16
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.006258,
+      "total_real_funding_usdt": 0.006681,
       "total_slippage_usdt": 0.007935,
       "winning_trades_count": 0
     },
@@ -158,7 +158,7 @@
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
-        "MAX_POSITIONS_REACHED": 11
+        "MAX_POSITIONS_REACHED": 15
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.002725,
@@ -167,7 +167,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "8ea710f19f6f6f062f6b283799f94d79a1a4cab7296b8de26b14869d5cb533bf",
+  "state_sha256": "d8d152d34b27c4bab2c633c209a5d3c6b743fd7dd59bb0cbea722cd4feca209a",
   "strategy": "S43_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
