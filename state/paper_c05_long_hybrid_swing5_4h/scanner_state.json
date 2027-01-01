@@ -1,44 +1,48 @@
 {
-  "cycles_completed": 3,
-  "last_processed_2h_close_ms": 1798804800000,
+  "cycles_completed": 4,
+  "last_processed_2h_close_ms": 1798833600000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 14.470539,
+      "cash_usdt": 16.286313,
       "closed_trades_count": 1,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 1.86,
-      "net_realized_pnl_usdt": -0.328221,
+      "net_realized_pnl_usdt": 0.028935,
       "open_positions": [
         {
           "applied_funding_ts": [
             1798761600000,
             1798776000000,
-            1798790400000
+            1798790400000,
+            1798804800000,
+            1798819200000
           ],
           "entry_fee": 0.008759,
           "entry_price": 34.7574241,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": -0.002219,
+          "funding_accum_usdt": -0.003833,
           "initial_risk_usdt": 0.389669,
           "liq_price": 27.96218825,
-          "margin_usdt": 2.920464,
-          "partial_executed": false,
+          "margin_usdt": 1.460232,
+          "partial_executed": true,
           "partial_target_price": 36.491,
-          "qty": 0.42,
-          "risk_usdt": 0.389669,
+          "qty": 0.21,
+          "risk_usdt": 0.000121,
           "side": "LONG",
           "stop_model": "swing5_cap_3atr",
-          "stop_price": 33.891,
+          "stop_price": 35.505,
           "swing5_level": 33.891,
           "symbol": "VVVUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798819200000
+          ],
           "entry_fee": 0.00671,
           "entry_price": 13.8261466,
           "entry_ts": 1798804800000,
@@ -64,46 +68,50 @@
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.066581,
-      "total_real_funding_usdt": -0.002219,
+      "total_fees_usdt": 0.071177,
+      "total_real_funding_usdt": -0.003833,
       "total_slippage_usdt": 0.033288,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 36.133557,
+      "cash_usdt": 40.629721,
       "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 1.95,
-      "net_realized_pnl_usdt": -0.86531,
+      "net_realized_pnl_usdt": 0.019075,
       "open_positions": [
         {
           "applied_funding_ts": [
             1798761600000,
             1798776000000,
-            1798790400000
+            1798790400000,
+            1798804800000,
+            1798819200000
           ],
           "entry_fee": 0.021897,
           "entry_price": 34.7574241,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": -0.005547,
+          "funding_accum_usdt": -0.009581,
           "initial_risk_usdt": 0.974173,
           "liq_price": 27.96218825,
-          "margin_usdt": 7.30116,
-          "partial_executed": false,
+          "margin_usdt": 3.685347,
+          "partial_executed": true,
           "partial_target_price": 36.491,
-          "qty": 1.05,
-          "risk_usdt": 0.974173,
+          "qty": 0.53,
+          "risk_usdt": 0.000305,
           "side": "LONG",
           "stop_model": "swing5_cap_3atr",
-          "stop_price": 33.891,
+          "stop_price": 35.505,
           "swing5_level": 33.891,
           "symbol": "VVVUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798819200000
+          ],
           "entry_fee": 0.01676,
           "entry_price": 13.8261466,
           "entry_ts": 1798804800000,
@@ -129,46 +137,50 @@
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.173406,
-      "total_real_funding_usdt": -0.005547,
+      "total_fees_usdt": 0.184788,
+      "total_real_funding_usdt": -0.009581,
       "total_slippage_usdt": 0.086697,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 43.019612,
+      "cash_usdt": 45.267675,
       "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
       "max_drawdown_pct": 0.95,
-      "net_realized_pnl_usdt": -0.417736,
+      "net_realized_pnl_usdt": 0.024457,
       "open_positions": [
         {
           "applied_funding_ts": [
             1798761600000,
             1798776000000,
-            1798790400000
+            1798790400000,
+            1798804800000,
+            1798819200000
           ],
           "entry_fee": 0.011053,
           "entry_price": 34.7574241,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": -0.0028,
+          "funding_accum_usdt": -0.004836,
           "initial_risk_usdt": 0.491725,
           "liq_price": 27.96218825,
-          "margin_usdt": 3.685347,
-          "partial_executed": false,
+          "margin_usdt": 1.877441,
+          "partial_executed": true,
           "partial_target_price": 36.491,
-          "qty": 0.53,
-          "risk_usdt": 0.491725,
+          "qty": 0.27,
+          "risk_usdt": 0.000155,
           "side": "LONG",
           "stop_model": "swing5_cap_3atr",
-          "stop_price": 33.891,
+          "stop_price": 35.505,
           "swing5_level": 33.891,
           "symbol": "VVVUSDT",
           "target_price": null,
-          "trailing_activated": false
+          "trailing_activated": true
         },
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798819200000
+          ],
           "entry_fee": 0.008465,
           "entry_price": 13.8261466,
           "entry_ts": 1798804800000,
@@ -194,14 +206,14 @@
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.084569,
-      "total_real_funding_usdt": -0.0028,
+      "total_fees_usdt": 0.09026,
+      "total_real_funding_usdt": -0.004836,
       "total_slippage_usdt": 0.042282,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "2950d103b2bf95944d9b86efc46d0d232f26f129ea6fa844ebbb370a1378ef75",
+  "state_sha256": "f45cc1a39a0335e046da77191a8030609f818ef6f466081b7dc44e20022511a0",
   "stop_model": "swing5_cap_3atr",
   "strategy": "C05_LONG_HYBRID_SWING5",
   "tie_breaker": "volume_24h",
