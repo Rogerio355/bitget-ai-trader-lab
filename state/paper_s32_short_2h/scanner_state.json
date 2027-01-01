@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 12,
-  "last_processed_2h_close_ms": 1798768800000,
+  "cycles_completed": 13,
+  "last_processed_2h_close_ms": 1798804800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -32,7 +32,8 @@
         },
         {
           "applied_funding_ts": [
-            1798761600000
+            1798761600000,
+            1798790400000
           ],
           "entry_fee": 0.01625,
           "entry_price": 123.103058,
@@ -58,11 +59,11 @@
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 41.715319,
+      "cash_usdt": 41.714231,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.01,
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
@@ -90,12 +91,22 @@
             1798754400000,
             1798758000000,
             1798761600000,
-            1798765200000
+            1798765200000,
+            1798768800000,
+            1798772400000,
+            1798776000000,
+            1798779600000,
+            1798783200000,
+            1798786800000,
+            1798790400000,
+            1798794000000,
+            1798797600000,
+            1798801200000
           ],
           "entry_fee": 0.003464,
           "entry_price": 0.26242125,
           "entry_ts": 1798747200000,
-          "funding_accum_usdt": 0.000445,
+          "funding_accum_usdt": -0.000643,
           "liq_price": 0.31312649,
           "margin_usdt": 1.154214,
           "qty": 22.0,
@@ -111,7 +122,7 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": -0.001966,
+      "total_real_funding_usdt": -0.003054,
       "total_slippage_usdt": 0.012433,
       "winning_trades_count": 0
     },
@@ -143,7 +154,8 @@
         },
         {
           "applied_funding_ts": [
-            1798761600000
+            1798761600000,
+            1798790400000
           ],
           "entry_fee": 0.019943,
           "entry_price": 123.103058,
@@ -170,7 +182,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "530d697d5b848d95e4ff74105e550d8912daececaf0150d8472eac16c503451e",
+  "state_sha256": "4454b5ba6644517263cb31c41e86949a6554196f2e22cbc58880e2e54569ccb4",
   "strategy": "S32_SHORT_ATR2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

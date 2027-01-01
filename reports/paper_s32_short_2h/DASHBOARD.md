@@ -1,18 +1,18 @@
 # Paper Trading Scanner — `S32_SHORT_ATR2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2027-01-01T03:02:12Z`
-- **Último candle 2H fechado avaliado (UTC):** `2027-01-01T02:00:00Z`
-- **Ciclos concluídos:** `12`
+- **Última atualização (UTC):** `2027-01-01T13:05:31Z`
+- **Último candle 2H fechado avaliado (UTC):** `2027-01-01T12:00:00Z`
+- **Ciclos concluídos:** `13`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `S32_SHORT_ATR2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `125` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `530d697d5b848d95...`
+- **Universo dinâmico:** `113` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `4454b5ba66445172...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
 | Perfil | Capital Inicial | Equity Atual | Ret. Líq. | Trades | Win Rate | Max DD | Posições Abertas | Funding Real | Taxas + Slip | Liq. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | -0.00% | 0 | 0.0% | 0.00% | 2/2 | -0.0020 | 0.0124 | 0 |
+| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | -0.01% | 0 | 0.0% | 0.01% | 2/2 | -0.0031 | 0.0124 | 0 |
 | `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | -0.00% | 0 | 0.0% | 0.00% | 2/2 | -0.0009 | 0.0123 | 0 |
 | `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | -0.00% | 0 | 0.0% | 0.00% | 2/2 | -0.0012 | 0.0153 | 0 |
 
@@ -29,6 +29,5 @@
 
 | Rank | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) | Last Pr | Mark Pr |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | `OUSDT` | 2,717,887 | 0.1448 | 0.00712451 | 0.1434 | 0.1434 |
-| 2 | `FARTCOINUSDT` | 2,451,199 | 0.0594 | 0.00188162 | 0.05975 | 0.05975 |
-| 3 | `PONSUSDT` | 1,147,944 | 0.11024 | 0.00330301 | 0.1115 | 0.1115 |
+| 1 | `TAOUSDT` | 12,933,522 | 154 | 3.74955 | 154.58 | 154.58 |
+| 2 | `FRAXUSDT` | 1,513,382 | 0.25432 | 0.0150247 | 0.25519 | 0.25519 |
