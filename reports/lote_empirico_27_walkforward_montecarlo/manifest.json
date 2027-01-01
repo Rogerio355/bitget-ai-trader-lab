@@ -1,0 +1,44 @@
+{
+  "batch": "lote_empirico_27_walkforward_montecarlo",
+  "git_commit_sha": "aba1717d312a08b5c15ce9ff9054a2299d69cabc",
+  "generated_at_utc": "2027-01-01T22:42:50Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "mc_iterations": 10000,
+  "mc_seed": 270001,
+  "n_subperiods": 3,
+  "champions": [
+    "C43_LS_2R",
+    "C05_LONG_HYBRID",
+    "C05_LONG_HYBRID_SWING5",
+    "S32_LS_HYBRID",
+    "S14_LS_2R"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "baseline_config: `CAP_MARGIN_50PCT`, 5x isolado, `taker_taker`, 2 slots globais, `tie_breaker=\"volume_24h\"`, slippage padr\u00e3o.",
+    "walk_forward_subperiods: cada janela (W1 e W2) \u00e9 dividida em 3 sub-per\u00edodos cronol\u00f3gicos iguais (`P1`, `P2`, `P3`) com equity reiniciado e corte estrito `ts < sub_end_ms` (zero look-ahead; sinais/ATR/volume 24h usam apenas hist\u00f3rico <= barra).",
+    "monte_carlo_bootstrap: 10.000 itera\u00e7\u00f5es com seed fixa `270001`, bootstrap com reposi\u00e7\u00e3o dos pares `(r_multiple, realized_risk_fraction)` de cada trade fechado, com atualiza\u00e7\u00e3o `eq *= max(0.0, 1.0 + r * f)` (preserva o efeito do teto `CAP_MARGIN_50PCT` no risco real).",
+    "outlier_top3: remove os 3 trades de maior `net_pnl_usdt` em cada janela e recalcula retorno l\u00edquido linear (`sum(pnl) / capital`) e Profit Factor."
+  ],
+  "counts": {
+    "baseline_simulations": 20,
+    "wf_subperiod_runs": 60,
+    "wf_summary_rows": 20,
+    "mc_rows": 20,
+    "outlier_rows": 20,
+    "total_liquidations": 0
+  }
+}
