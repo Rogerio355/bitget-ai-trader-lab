@@ -1,11 +1,11 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 5,
+  "cycles_completed": 6,
   "exit_mode": "hybrid_p50_2_0r_be_trail",
   "forming_bars_discarded": 0,
-  "incomplete_htf_windows_discarded": 0,
-  "last_closed_2h_close_utc": "2026-12-31T20:00:00Z",
-  "last_closed_bar_close_utc": "2026-12-31T20:00:00Z",
+  "incomplete_htf_windows_discarded": 1,
+  "last_closed_2h_close_utc": "2027-01-01T04:00:00Z",
+  "last_closed_bar_close_utc": "2027-01-01T04:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "misaligned_1h_bars_discarded": 0,
@@ -37,35 +37,20 @@
     }
   },
   "side_mode": "LONG",
-  "signals_detected_count": 1,
-  "signals_top5": [
-    {
-      "atr14": 4.16960806,
-      "bar_close": 388.47,
-      "bar_open_utc": "2026-12-31T16:00:00Z",
-      "cycle_close_utc": "2026-12-31T20:00:00Z",
-      "explicit_stop_price": 385.53303919351197,
-      "observed_last_px": 388.0,
-      "observed_mark_px": 388.0,
-      "side": "LONG",
-      "stop_mode": "explicit",
-      "strategy": "C05_LONG_HYBRID",
-      "symbol": "AVGOUSDT",
-      "volume_24h_usdt": 1854321.67
-    }
-  ],
-  "state_sha256": "88f317b5e476c53d8595310b1d7a4707dff305c0bf7991078ef061ebaede3d7e",
+  "signals_detected_count": 0,
+  "signals_top5": [],
+  "state_sha256": "82914d666734a97986bbd2b7c558cbab9833f40c4421004ead4fde85e493be79",
   "strategy": "C05_LONG_HYBRID",
   "strategy_id": "C05",
-  "symbols_scanned_with_closed_2h": 131,
-  "symbols_scanned_with_closed_bar": 131,
+  "symbols_scanned_with_closed_2h": 116,
+  "symbols_scanned_with_closed_bar": 116,
   "tie_breaker": "volume_24h",
   "timeframe": "4H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 131,
+    "eligible_dynamic_universe": 117,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 139
+    "vol_24h_ge_1m": 125
   },
-  "updated_utc": "2026-12-31T21:59:37Z"
+  "updated_utc": "2027-01-01T07:20:23Z"
 }

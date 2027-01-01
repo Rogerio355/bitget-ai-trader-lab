@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 5,
-  "last_processed_2h_close_ms": 1798747200000,
+  "cycles_completed": 6,
+  "last_processed_2h_close_ms": 1798776000000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -13,7 +13,9 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798761600000
+          ],
           "entry_fee": 0.023315,
           "entry_price": 388.586541,
           "entry_ts": 1798747200000,
@@ -51,7 +53,9 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798761600000
+          ],
           "entry_fee": 0.06062,
           "entry_price": 388.586541,
           "entry_ts": 1798747200000,
@@ -89,7 +93,9 @@
       "net_realized_pnl_usdt": 0.0,
       "open_positions": [
         {
-          "applied_funding_ts": [],
+          "applied_funding_ts": [
+            1798761600000
+          ],
           "entry_fee": 0.03031,
           "entry_price": 388.586541,
           "entry_ts": 1798747200000,
@@ -120,7 +126,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "88f317b5e476c53d8595310b1d7a4707dff305c0bf7991078ef061ebaede3d7e",
+  "state_sha256": "82914d666734a97986bbd2b7c558cbab9833f40c4421004ead4fde85e493be79",
   "strategy": "C05_LONG_HYBRID",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
