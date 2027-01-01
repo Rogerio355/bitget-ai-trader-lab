@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 17,
-  "last_processed_2h_close_ms": 1798819200000,
+  "cycles_completed": 18,
+  "last_processed_2h_close_ms": 1798840800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -57,7 +57,7 @@
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 98
+        "MAX_POSITIONS_REACHED": 107
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.002965,
@@ -92,13 +92,13 @@
           "target_price": 30.28
         },
         {
-          "accrued_funding_usdt": 0.0035042696360000005,
+          "accrued_funding_usdt": 0.003926799636000001,
           "arm_id": "S43_SHORT_ATR2R",
           "entry_fee": 0.005991,
           "entry_price": 0.01110667,
           "entry_ts": 1798704000000,
           "family": "OSCILLATOR",
-          "last_funding_ts_applied": 1798819200000,
+          "last_funding_ts_applied": 1798833600000,
           "liq_price": 0.01325418,
           "margin_usdt": 1.996439,
           "qty": 899.0,
@@ -112,14 +112,14 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
-      "real_funding_events_applied": 12,
+      "real_funding_events_applied": 13,
       "recent_closed_trades": [],
       "rejections": {
         "FAMILY_CAP_REACHED": 14,
-        "MAX_POSITIONS_REACHED": 105
+        "MAX_POSITIONS_REACHED": 114
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.008692,
+      "total_real_funding_usdt": 0.009115,
       "total_slippage_usdt": 0.007929,
       "winning_trades_count": 0
     },
@@ -176,7 +176,7 @@
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 98
+        "MAX_POSITIONS_REACHED": 107
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.003736,
@@ -185,7 +185,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "f9fcf81044209b4b057d38105a4e80b1276affc153185780c2e51b4801c896cf",
+  "state_sha256": "16b7f0db8e2d2350fb5713762e953c3d281df5d2f555be997f9fc4004c6580ce",
   "strategy": "COMBINED_1C_1O_SHORT_2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
