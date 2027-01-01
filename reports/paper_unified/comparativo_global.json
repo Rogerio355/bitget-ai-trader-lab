@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2027-01-01T07:37:58Z",
+  "generated_utc": "2027-01-01T20:28:38Z",
   "live_trading_enabled": false,
   "scanners": [
     {
       "branch": "paper-state/c43-short-2h",
       "cron_utc": "5 */2 * * *",
-      "cycles_completed": 20,
+      "cycles_completed": 21,
       "family": "CANDLES",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T02:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T12:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -20,7 +20,7 @@
           "net_return_pct": 0.0,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0055,
+          "total_real_funding_usdt": 0.0059,
           "win_rate_pct": 0.0
         },
         "reference_50_5x": {
@@ -46,25 +46,25 @@
           "net_return_pct": 0.0,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0069,
+          "total_real_funding_usdt": 0.0074,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 18,
-      "state_sha256_short": "826ec6499848e7a0",
+      "signals_detected_last_bar": 10,
+      "state_sha256_short": "bbc3160283647655",
       "strategy": "C43_SHORT_2R",
-      "symbols_scanned": 124,
+      "symbols_scanned": 113,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T02:38:50Z"
+      "updated_utc": "2027-01-01T12:36:22Z"
     },
     {
       "branch": "paper-state/c09-short-2h",
       "cron_utc": "10 */2 * * *",
-      "cycles_completed": 18,
+      "cycles_completed": 19,
       "family": "CANDLES",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -107,20 +107,20 @@
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 8,
-      "state_sha256_short": "b8e6ca7b66eebd80",
+      "signals_detected_last_bar": 0,
+      "state_sha256_short": "38deb18e94891555",
       "strategy": "C09_SHORT_2R",
-      "symbols_scanned": 119,
+      "symbols_scanned": 94,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T06:36:31Z"
+      "updated_utc": "2027-01-01T16:35:28Z"
     },
     {
       "branch": "paper-state/s43-short-2h",
       "cron_utc": "15 */2 * * *",
-      "cycles_completed": 18,
+      "cycles_completed": 19,
       "family": "OSCILLATOR",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -132,7 +132,7 @@
           "net_return_pct": 0.0,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0015,
+          "total_real_funding_usdt": 0.0022,
           "win_rate_pct": 0.0
         },
         "reference_50_5x": {
@@ -145,7 +145,7 @@
           "net_return_pct": 0.0,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0052,
+          "total_real_funding_usdt": 0.0063,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
@@ -158,25 +158,25 @@
           "net_return_pct": 0.0,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0019,
+          "total_real_funding_usdt": 0.0027,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 0,
-      "state_sha256_short": "7bade102e11fde1b",
+      "signals_detected_last_bar": 1,
+      "state_sha256_short": "8ea710f19f6f6f06",
       "strategy": "S43_SHORT_ATR2R",
-      "symbols_scanned": 120,
+      "symbols_scanned": 95,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T07:01:43Z"
+      "updated_utc": "2027-01-01T16:45:47Z"
     },
     {
       "branch": "paper-state/combined-1c-1o-2h",
       "cron_utc": "20 */2 * * *",
-      "cycles_completed": 16,
+      "cycles_completed": 17,
       "family": "COMBINED_1C_1O",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -201,7 +201,7 @@
           "net_return_pct": 0.0,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0077,
+          "total_real_funding_usdt": 0.0087,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
@@ -219,20 +219,20 @@
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 30,
-      "state_sha256_short": "58d3c396aba0a4a4",
+      "signals_detected_last_bar": 2,
+      "state_sha256_short": "f9fcf81044209b4b",
       "strategy": "COMBINED_1C_1O_SHORT_2R",
-      "symbols_scanned": 117,
+      "symbols_scanned": 95,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T07:17:02Z"
+      "updated_utc": "2027-01-01T16:49:46Z"
     },
     {
       "branch": "paper-state/s60-short-2h",
       "cron_utc": "25 */2 * * *",
-      "cycles_completed": 14,
+      "cycles_completed": 15,
       "family": "ICHIMOKU",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -276,19 +276,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "1df2f4d665d68693",
+      "state_sha256_short": "61d2f4c0c91de8f8",
       "strategy": "S60_SHORT_ATR2R",
-      "symbols_scanned": 117,
+      "symbols_scanned": 95,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T07:22:18Z"
+      "updated_utc": "2027-01-01T16:50:29Z"
     },
     {
       "branch": "paper-state/s32-short-2h",
       "cron_utc": "30 */2 * * *",
-      "cycles_completed": 12,
+      "cycles_completed": 13,
       "family": "MA_TRIPLE",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T02:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T12:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -306,14 +306,14 @@
         "reference_50_5x": {
           "capital_usdt": 50.0,
           "closed_trades_count": 0,
-          "equity_usdt": 49.998,
+          "equity_usdt": 49.9969,
           "expectancy_r": null,
           "liquidations_count": 0,
-          "max_drawdown_pct": 0.0,
-          "net_return_pct": -0.0,
+          "max_drawdown_pct": 0.01,
+          "net_return_pct": -0.01,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": -0.002,
+          "total_real_funding_usdt": -0.0031,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
@@ -331,76 +331,76 @@
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 3,
-      "state_sha256_short": "530d697d5b848d95",
+      "signals_detected_last_bar": 2,
+      "state_sha256_short": "4454b5ba66445172",
       "strategy": "S32_SHORT_ATR2R",
-      "symbols_scanned": 125,
+      "symbols_scanned": 113,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T03:02:12Z"
+      "updated_utc": "2027-01-01T13:05:31Z"
     },
     {
       "branch": "paper-state/c43-ls-2h",
       "cron_utc": "35 */2 * * *",
-      "cycles_completed": 11,
+      "cycles_completed": 12,
       "family": "CANDLES_LS",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T02:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T12:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
-          "closed_trades_count": 5,
-          "equity_usdt": 16.1824,
-          "expectancy_r": -2.0039,
+          "closed_trades_count": 6,
+          "equity_usdt": 15.9489,
+          "expectancy_r": -1.8176,
           "liquidations_count": 1,
-          "max_drawdown_pct": 19.09,
-          "net_return_pct": -19.09,
+          "max_drawdown_pct": 20.26,
+          "net_return_pct": -20.26,
           "open_positions_count": 2,
-          "profit_factor": 0.1292,
-          "total_real_funding_usdt": 0.1346,
-          "win_rate_pct": 20.0
+          "profit_factor": 0.1231,
+          "total_real_funding_usdt": 0.1341,
+          "win_rate_pct": 16.7
         },
         "reference_50_5x": {
           "capital_usdt": 50.0,
-          "closed_trades_count": 5,
-          "equity_usdt": 38.1519,
-          "expectancy_r": -2.4803,
+          "closed_trades_count": 6,
+          "equity_usdt": 39.498,
+          "expectancy_r": -1.7422,
           "liquidations_count": 1,
           "max_drawdown_pct": 23.7,
-          "net_return_pct": -23.7,
+          "net_return_pct": -21.0,
           "open_positions_count": 2,
-          "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0082,
-          "win_rate_pct": 0.0
+          "profit_factor": 0.1145,
+          "total_real_funding_usdt": 0.0266,
+          "win_rate_pct": 16.7
         },
         "reference_50_5x_1pct": {
           "capital_usdt": 50.0,
-          "closed_trades_count": 5,
-          "equity_usdt": 43.8938,
-          "expectancy_r": -2.4803,
+          "closed_trades_count": 6,
+          "equity_usdt": 43.5053,
+          "expectancy_r": -2.2146,
           "liquidations_count": 1,
-          "max_drawdown_pct": 12.21,
-          "net_return_pct": -12.21,
+          "max_drawdown_pct": 12.99,
+          "net_return_pct": -12.99,
           "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0045,
+          "total_real_funding_usdt": 0.0038,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 33,
-      "state_sha256_short": "0b921f1eba27ecb1",
+      "signals_detected_last_bar": 18,
+      "state_sha256_short": "35263d1b37f0b5c6",
       "strategy": "C43_LS_2R",
-      "symbols_scanned": 125,
+      "symbols_scanned": 113,
       "timeframe": "2H",
-      "updated_utc": "2027-01-01T03:01:52Z"
+      "updated_utc": "2027-01-01T13:04:50Z"
     },
     {
       "branch": "paper-state/c34-long-30m",
       "cron_utc": "02,32 * * * *",
-      "cycles_completed": 13,
+      "cycles_completed": 14,
       "family": "CANDLES_LONG",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T04:30:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T13:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -444,19 +444,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "7c04e54a16629713",
+      "state_sha256_short": "893673c79702c09b",
       "strategy": "C34_LONG_3_5R",
-      "symbols_scanned": 120,
+      "symbols_scanned": 112,
       "timeframe": "30m",
-      "updated_utc": "2027-01-01T04:59:54Z"
+      "updated_utc": "2027-01-01T13:26:08Z"
     },
     {
       "branch": "paper-state/c51-short-30m",
       "cron_utc": "07,37 * * * *",
-      "cycles_completed": 12,
+      "cycles_completed": 14,
       "family": "CANDLES_SHORT",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T01:30:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T18:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -500,19 +500,19 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "defc05fbf8a25be4",
+      "state_sha256_short": "3eae0d610fad01a8",
       "strategy": "C51_SHORT_3_5R",
-      "symbols_scanned": 127,
+      "symbols_scanned": 93,
       "timeframe": "30m",
-      "updated_utc": "2027-01-01T01:38:16Z"
+      "updated_utc": "2027-01-01T18:08:16Z"
     },
     {
       "branch": "paper-state/c35-short-30m",
       "cron_utc": "12,42 * * * *",
-      "cycles_completed": 12,
+      "cycles_completed": 14,
       "family": "CANDLES_HYBRID",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T00:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -556,156 +556,100 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "e30352f6af084912",
+      "state_sha256_short": "9324d59bd9651841",
       "strategy": "C35_SHORT_HYBRID",
-      "symbols_scanned": 128,
+      "symbols_scanned": 97,
       "timeframe": "30m",
-      "updated_utc": "2027-01-01T00:25:05Z"
+      "updated_utc": "2027-01-01T16:02:21Z"
     },
     {
       "branch": "paper-state/c43-ls-12h",
       "cron_utc": "40 */12 * * *",
-      "cycles_completed": 6,
+      "cycles_completed": 8,
       "family": "CANDLES_HTF",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2026-12-31T12:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T12:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
-          "closed_trades_count": 2,
-          "equity_usdt": 19.239,
-          "expectancy_r": -0.9497,
+          "closed_trades_count": 3,
+          "equity_usdt": 18.8639,
+          "expectancy_r": -0.9549,
           "liquidations_count": 0,
-          "max_drawdown_pct": 3.8,
-          "net_return_pct": -3.8,
+          "max_drawdown_pct": 5.69,
+          "net_return_pct": -5.68,
           "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0031,
+          "total_real_funding_usdt": 0.0062,
           "win_rate_pct": 0.0
         },
         "reference_50_5x": {
           "capital_usdt": 50.0,
-          "closed_trades_count": 2,
-          "equity_usdt": 48.0221,
-          "expectancy_r": -0.9497,
+          "closed_trades_count": 3,
+          "equity_usdt": 47.0842,
+          "expectancy_r": -0.9549,
           "liquidations_count": 0,
-          "max_drawdown_pct": 3.96,
-          "net_return_pct": -3.96,
+          "max_drawdown_pct": 5.84,
+          "net_return_pct": -5.83,
           "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0077,
+          "total_real_funding_usdt": 0.0155,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
           "capital_usdt": 50.0,
-          "closed_trades_count": 2,
-          "equity_usdt": 49.0388,
-          "expectancy_r": -0.9497,
+          "closed_trades_count": 3,
+          "equity_usdt": 48.5605,
+          "expectancy_r": -0.9549,
           "liquidations_count": 0,
-          "max_drawdown_pct": 1.92,
-          "net_return_pct": -1.92,
+          "max_drawdown_pct": 2.88,
+          "net_return_pct": -2.88,
           "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0038,
+          "total_real_funding_usdt": 0.0078,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 10,
-      "state_sha256_short": "3de005ed32180cb6",
+      "signals_detected_last_bar": 38,
+      "state_sha256_short": "f03013baad93a14e",
       "strategy": "C43_LS_3_5R",
-      "symbols_scanned": 128,
+      "symbols_scanned": 90,
       "timeframe": "12H",
-      "updated_utc": "2026-12-31T20:09:43Z"
+      "updated_utc": "2027-01-01T20:24:08Z"
     },
     {
       "branch": "paper-state/s32-ls-6h",
       "cron_utc": "50 */6 * * *",
-      "cycles_completed": 6,
+      "cycles_completed": 7,
       "family": "MA_TRIPLE_HTF",
-      "forming_bars_discarded": 128,
-      "last_closed_2h_close_utc": "2026-12-31T18:00:00Z",
+      "forming_bars_discarded": 0,
+      "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
           "closed_trades_count": 0,
-          "equity_usdt": 19.9908,
+          "equity_usdt": 19.9922,
           "expectancy_r": null,
           "liquidations_count": 0,
           "max_drawdown_pct": 0.05,
-          "net_return_pct": -0.05,
-          "open_positions_count": 2,
-          "profit_factor": null,
-          "total_real_funding_usdt": 0.0006,
-          "win_rate_pct": 0.0
-        },
-        "reference_50_5x": {
-          "capital_usdt": 50.0,
-          "closed_trades_count": 0,
-          "equity_usdt": 49.9754,
-          "expectancy_r": null,
-          "liquidations_count": 0,
-          "max_drawdown_pct": 0.05,
-          "net_return_pct": -0.05,
-          "open_positions_count": 2,
-          "profit_factor": null,
-          "total_real_funding_usdt": 0.0017,
-          "win_rate_pct": 0.0
-        },
-        "reference_50_5x_1pct": {
-          "capital_usdt": 50.0,
-          "closed_trades_count": 0,
-          "equity_usdt": 49.988,
-          "expectancy_r": null,
-          "liquidations_count": 0,
-          "max_drawdown_pct": 0.03,
-          "net_return_pct": -0.02,
-          "open_positions_count": 2,
-          "profit_factor": null,
-          "total_real_funding_usdt": 0.0008,
-          "win_rate_pct": 0.0
-        }
-      },
-      "sha256_verified": true,
-      "signals_detected_last_bar": 14,
-      "state_sha256_short": "51d821a75d885ceb",
-      "strategy": "S32_LS_HYBRID",
-      "symbols_scanned": 128,
-      "timeframe": "6H",
-      "updated_utc": "2026-12-31T20:16:16Z"
-    },
-    {
-      "branch": "paper-state/s14-ls-6h",
-      "cron_utc": "55 */6 * * *",
-      "cycles_completed": 6,
-      "family": "MA_CROSS_HTF",
-      "forming_bars_discarded": 128,
-      "last_closed_2h_close_utc": "2026-12-31T18:00:00Z",
-      "profiles": {
-        "reference_20_5x": {
-          "capital_usdt": 20.0,
-          "closed_trades_count": 0,
-          "equity_usdt": 19.9918,
-          "expectancy_r": null,
-          "liquidations_count": 0,
-          "max_drawdown_pct": 0.04,
           "net_return_pct": -0.04,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0016,
+          "total_real_funding_usdt": 0.002,
           "win_rate_pct": 0.0
         },
         "reference_50_5x": {
           "capital_usdt": 50.0,
-          "closed_trades_count": 1,
-          "equity_usdt": 49.0599,
-          "expectancy_r": -0.9915,
+          "closed_trades_count": 0,
+          "equity_usdt": 49.9791,
+          "expectancy_r": null,
           "liquidations_count": 0,
-          "max_drawdown_pct": 1.88,
-          "net_return_pct": -1.88,
+          "max_drawdown_pct": 0.05,
+          "net_return_pct": -0.04,
           "open_positions_count": 2,
-          "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0703,
+          "profit_factor": null,
+          "total_real_funding_usdt": 0.0054,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
@@ -714,29 +658,85 @@
           "equity_usdt": 49.9897,
           "expectancy_r": null,
           "liquidations_count": 0,
-          "max_drawdown_pct": 0.02,
+          "max_drawdown_pct": 0.03,
           "net_return_pct": -0.02,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.002,
+          "total_real_funding_usdt": 0.0024,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
-      "signals_detected_last_bar": 2,
-      "state_sha256_short": "9c883ccb479fa4a1",
-      "strategy": "S14_LS_2R",
-      "symbols_scanned": 128,
+      "signals_detected_last_bar": 3,
+      "state_sha256_short": "60b1943a5bd80532",
+      "strategy": "S32_LS_HYBRID",
+      "symbols_scanned": 116,
       "timeframe": "6H",
-      "updated_utc": "2026-12-31T20:17:16Z"
+      "updated_utc": "2027-01-01T07:43:12Z"
+    },
+    {
+      "branch": "paper-state/s14-ls-6h",
+      "cron_utc": "55 */6 * * *",
+      "cycles_completed": 7,
+      "family": "MA_CROSS_HTF",
+      "forming_bars_discarded": 0,
+      "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+      "profiles": {
+        "reference_20_5x": {
+          "capital_usdt": 20.0,
+          "closed_trades_count": 0,
+          "equity_usdt": 19.9931,
+          "expectancy_r": null,
+          "liquidations_count": 0,
+          "max_drawdown_pct": 0.04,
+          "net_return_pct": -0.03,
+          "open_positions_count": 2,
+          "profit_factor": null,
+          "total_real_funding_usdt": 0.0029,
+          "win_rate_pct": 0.0
+        },
+        "reference_50_5x": {
+          "capital_usdt": 50.0,
+          "closed_trades_count": 1,
+          "equity_usdt": 49.0574,
+          "expectancy_r": -0.9915,
+          "liquidations_count": 0,
+          "max_drawdown_pct": 1.89,
+          "net_return_pct": -1.89,
+          "open_positions_count": 2,
+          "profit_factor": 0.0,
+          "total_real_funding_usdt": 0.0679,
+          "win_rate_pct": 0.0
+        },
+        "reference_50_5x_1pct": {
+          "capital_usdt": 50.0,
+          "closed_trades_count": 0,
+          "equity_usdt": 49.9915,
+          "expectancy_r": null,
+          "liquidations_count": 0,
+          "max_drawdown_pct": 0.02,
+          "net_return_pct": -0.02,
+          "open_positions_count": 2,
+          "profit_factor": null,
+          "total_real_funding_usdt": 0.0038,
+          "win_rate_pct": 0.0
+        }
+      },
+      "sha256_verified": true,
+      "signals_detected_last_bar": 0,
+      "state_sha256_short": "c1c26025acd6661e",
+      "strategy": "S14_LS_2R",
+      "symbols_scanned": 116,
+      "timeframe": "6H",
+      "updated_utc": "2027-01-01T07:43:24Z"
     },
     {
       "branch": "paper-state/c05-long-4h",
       "cron_utc": "22 */4 * * *",
-      "cycles_completed": 6,
+      "cycles_completed": 7,
       "family": "CANDLES_LONG_HTF",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T04:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
@@ -780,124 +780,180 @@
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "82914d666734a979",
+      "state_sha256_short": "85d9339b77ecc87e",
       "strategy": "C05_LONG_HYBRID",
-      "symbols_scanned": 116,
+      "symbols_scanned": 94,
       "timeframe": "4H",
-      "updated_utc": "2027-01-01T07:20:23Z"
+      "updated_utc": "2027-01-01T16:50:24Z"
     },
     {
       "branch": "paper-state/e2-htf-only-shadow",
       "cron_utc": "33 */2 * * *",
-      "cycles_completed": 4,
+      "cycles_completed": 6,
       "family": "ENSEMBLE_HTF_SHADOW",
-      "forming_bars_discarded": 56,
-      "last_closed_2h_close_utc": "2026-12-31T22:00:00Z",
+      "forming_bars_discarded": 0,
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
           "closed_trades_count": 0,
-          "equity_usdt": 19.9928,
+          "equity_usdt": 19.9918,
           "expectancy_r": null,
           "liquidations_count": 0,
           "max_drawdown_pct": 0.05,
           "net_return_pct": -0.04,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0026,
+          "total_real_funding_usdt": 0.0016,
           "win_rate_pct": 0.0
         },
         "reference_50_5x": {
           "capital_usdt": 50.0,
           "closed_trades_count": 1,
-          "equity_usdt": 49.0372,
+          "equity_usdt": 49.0274,
           "expectancy_r": -0.9915,
           "liquidations_count": 0,
-          "max_drawdown_pct": 1.93,
-          "net_return_pct": -1.93,
-          "open_positions_count": 1,
+          "max_drawdown_pct": 1.95,
+          "net_return_pct": -1.95,
+          "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0435,
+          "total_real_funding_usdt": 0.0398,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
           "capital_usdt": 50.0,
           "closed_trades_count": 0,
-          "equity_usdt": 49.9905,
+          "equity_usdt": 49.9892,
           "expectancy_r": null,
           "liquidations_count": 0,
           "max_drawdown_pct": 0.03,
           "net_return_pct": -0.02,
           "open_positions_count": 2,
           "profit_factor": null,
-          "total_real_funding_usdt": 0.0033,
+          "total_real_funding_usdt": 0.0019,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 0,
-      "state_sha256_short": "ad9e94e1e9071ef9",
+      "state_sha256_short": "9a61e467a6fbc67c",
       "strategy": "E2_HTF_ONLY_SHADOW",
-      "symbols_scanned": 129,
+      "symbols_scanned": 95,
       "timeframe": "4H+6H",
-      "updated_utc": "2026-12-31T23:50:52Z"
+      "updated_utc": "2027-01-01T16:53:11Z"
     },
     {
       "branch": "paper-state/c05-long-hybrid-swing5-4h",
       "cron_utc": "41 */4 * * *",
-      "cycles_completed": 2,
+      "cycles_completed": 3,
       "family": "CANDLES_LONG_HTF_SHADOW",
       "forming_bars_discarded": 0,
-      "last_closed_2h_close_utc": "2027-01-01T00:00:00Z",
+      "last_closed_2h_close_utc": "2027-01-01T12:00:00Z",
       "profiles": {
         "reference_20_5x": {
           "capital_usdt": 20.0,
           "closed_trades_count": 1,
-          "equity_usdt": 19.6374,
+          "equity_usdt": 19.6284,
           "expectancy_r": -0.8941,
           "liquidations_count": 0,
-          "max_drawdown_pct": 1.81,
-          "net_return_pct": -1.81,
-          "open_positions_count": 1,
+          "max_drawdown_pct": 1.86,
+          "net_return_pct": -1.86,
+          "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0,
+          "total_real_funding_usdt": -0.0022,
           "win_rate_pct": 0.0
         },
         "reference_50_5x": {
           "capital_usdt": 50.0,
           "closed_trades_count": 1,
-          "equity_usdt": 49.0452,
+          "equity_usdt": 49.0229,
           "expectancy_r": -0.8941,
           "liquidations_count": 0,
-          "max_drawdown_pct": 1.91,
-          "net_return_pct": -1.91,
-          "open_positions_count": 1,
+          "max_drawdown_pct": 1.95,
+          "net_return_pct": -1.95,
+          "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0,
+          "total_real_funding_usdt": -0.0055,
           "win_rate_pct": 0.0
         },
         "reference_50_5x_1pct": {
           "capital_usdt": 50.0,
           "closed_trades_count": 1,
-          "equity_usdt": 49.5386,
+          "equity_usdt": 49.5273,
           "expectancy_r": -0.8941,
           "liquidations_count": 0,
-          "max_drawdown_pct": 0.92,
-          "net_return_pct": -0.92,
-          "open_positions_count": 1,
+          "max_drawdown_pct": 0.95,
+          "net_return_pct": -0.95,
+          "open_positions_count": 2,
           "profit_factor": 0.0,
-          "total_real_funding_usdt": 0.0,
+          "total_real_funding_usdt": -0.0028,
           "win_rate_pct": 0.0
         }
       },
       "sha256_verified": true,
       "signals_detected_last_bar": 1,
-      "state_sha256_short": "7ddcf711a1856004",
+      "state_sha256_short": "2950d103b2bf9594",
       "strategy": "C05_LONG_HYBRID_SWING5",
-      "symbols_scanned": 127,
+      "symbols_scanned": 110,
       "timeframe": "4H",
-      "updated_utc": "2027-01-01T01:40:36Z"
+      "updated_utc": "2027-01-01T13:13:30Z"
+    },
+    {
+      "branch": "paper-state/c43-ls-cap50-2h",
+      "cron_utc": "auto",
+      "cycles_completed": 1,
+      "family": "AUTO",
+      "forming_bars_discarded": 0,
+      "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
+      "profiles": {
+        "reference_20_5x": {
+          "capital_usdt": 20.0,
+          "closed_trades_count": 0,
+          "equity_usdt": 19.9757,
+          "expectancy_r": null,
+          "liquidations_count": 0,
+          "max_drawdown_pct": 0.12,
+          "net_return_pct": -0.12,
+          "open_positions_count": 2,
+          "profit_factor": null,
+          "total_real_funding_usdt": 0.0,
+          "win_rate_pct": 0.0
+        },
+        "reference_50_5x": {
+          "capital_usdt": 50.0,
+          "closed_trades_count": 0,
+          "equity_usdt": 49.9391,
+          "expectancy_r": null,
+          "liquidations_count": 0,
+          "max_drawdown_pct": 0.12,
+          "net_return_pct": -0.12,
+          "open_positions_count": 2,
+          "profit_factor": null,
+          "total_real_funding_usdt": 0.0,
+          "win_rate_pct": 0.0
+        },
+        "reference_50_5x_1pct": {
+          "capital_usdt": 50.0,
+          "closed_trades_count": 0,
+          "equity_usdt": 49.9696,
+          "expectancy_r": null,
+          "liquidations_count": 0,
+          "max_drawdown_pct": 0.06,
+          "net_return_pct": -0.06,
+          "open_positions_count": 2,
+          "profit_factor": null,
+          "total_real_funding_usdt": 0.0,
+          "win_rate_pct": 0.0
+        }
+      },
+      "sha256_verified": true,
+      "signals_detected_last_bar": 2,
+      "state_sha256_short": "e7e3186c9ef6789d",
+      "strategy": "C43_LS_2R_CAP50",
+      "symbols_scanned": 95,
+      "timeframe": "2H",
+      "updated_utc": "2027-01-01T16:46:19Z"
     }
   ],
-  "scanners_count": 16
+  "scanners_count": 17
 }
