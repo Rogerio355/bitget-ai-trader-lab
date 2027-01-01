@@ -150,9 +150,13 @@ def test_c43_cap50_spec_isolation_and_cron_non_collision() -> None:
     assert spec.state_dir != "state/paper_c43_ls_2h"
     assert spec.reports_dir != "reports/paper_c43_ls_2h"
 
-    # Painel unificado e os 16 scanners existentes permanecem intactos
-    assert len(DEFAULT_SCANNER_SPECS) == 16
-    assert spec.branch not in {s.branch for s in DEFAULT_SCANNER_SPECS}
+    # Painel unificado registra os 17 scanners mantendo os 16 anteriores sem colisão de cron
+    assert len(DEFAULT_SCANNER_SPECS) == 17
+    assert spec.branch in {s.branch for s in DEFAULT_SCANNER_SPECS}
+    dash_mins = {
+        s.cron_utc.split()[0] for s in DEFAULT_SCANNER_SPECS if s.branch != spec.branch
+    }
+    assert spec.cron_utc.split()[0] not in dash_mins
 
     existing_mins: set[str] = set()
     for p in Path(".github/workflows").glob("*.yml"):
