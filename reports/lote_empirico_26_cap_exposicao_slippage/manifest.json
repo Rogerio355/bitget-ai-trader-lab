@@ -1,0 +1,47 @@
+{
+  "batch": "lote_empirico_26_cap_exposicao_slippage",
+  "git_commit_sha": "8e2b8386f94bc498f9f2b27f4662e0b062c06417",
+  "generated_at_utc": "2027-01-01T22:28:44Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "champions": [
+    "C43_LS_2R",
+    "C05_LONG_HYBRID",
+    "C05_LONG_HYBRID_SWING5",
+    "S32_LS_HYBRID",
+    "S14_LS_2R"
+  ],
+  "rules": [
+    "CAP_MARGIN_50PCT",
+    "CAP_MARGIN_33PCT",
+    "CAP_MARGIN_25PCT",
+    "MAX_NOTIONAL_1_5X_EQUITY",
+    "LEV_3X_ISOLATED",
+    "SLIP_2X",
+    "SLIP_3X"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "baseline_reference: `CAP_MARGIN_50PCT` (5x isolado, 2 slots, `volume_24h`, slippage padr\u00e3o).",
+    "notional_cap_1_5x_equity: limita `qty * entry_price <= 1.5 * equity` via teto equivalente de margem antes de `size_position`, sem alterar `stop_price` nem `liq_price`.",
+    "exit_slippage_stress: `SLIP_2X` e `SLIP_3X` multiplicam `TAKER_ONE_WAY_SLIP_RATE` apenas na sa\u00edda (n\u00e3o-liquida\u00e7\u00e3o) mantendo entradas e sizing id\u00eanticos ao baseline."
+  ],
+  "counts": {
+    "simulations": 140,
+    "comparison_rows": 420,
+    "delta_rows": 60,
+    "total_liquidations": 0
+  }
+}
