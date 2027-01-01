@@ -1,6 +1,6 @@
 {
-  "cycles_completed": 16,
-  "last_processed_2h_close_ms": 1798783200000,
+  "cycles_completed": 17,
+  "last_processed_2h_close_ms": 1798819200000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
@@ -20,7 +20,7 @@
           "entry_price": 34.249722,
           "entry_ts": 1798704000000,
           "family": "CANDLES",
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 40.87112172,
           "margin_usdt": 1.30111,
           "qty": 0.19,
@@ -52,12 +52,12 @@
       ],
       "peak_equity_usdt": 20.0,
       "profile_id": "reference_20_5x",
-      "real_funding_events_applied": 5,
+      "real_funding_events_applied": 7,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 96
+        "MAX_POSITIONS_REACHED": 98
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.002965,
@@ -80,7 +80,7 @@
           "entry_price": 34.249722,
           "entry_ts": 1798704000000,
           "family": "CANDLES",
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 40.87112172,
           "margin_usdt": 3.287014,
           "qty": 0.48,
@@ -92,13 +92,13 @@
           "target_price": 30.28
         },
         {
-          "accrued_funding_usdt": 0.0024766551000000004,
+          "accrued_funding_usdt": 0.0035042696360000005,
           "arm_id": "S43_SHORT_ATR2R",
           "entry_fee": 0.005991,
           "entry_price": 0.01110667,
           "entry_ts": 1798704000000,
           "family": "OSCILLATOR",
-          "last_funding_ts_applied": 1798776000000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 0.01325418,
           "margin_usdt": 1.996439,
           "qty": 899.0,
@@ -112,14 +112,14 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x",
-      "real_funding_events_applied": 7,
+      "real_funding_events_applied": 12,
       "recent_closed_trades": [],
       "rejections": {
         "FAMILY_CAP_REACHED": 14,
-        "MAX_POSITIONS_REACHED": 103
+        "MAX_POSITIONS_REACHED": 105
       },
       "total_fees_usdt": 0.0,
-      "total_real_funding_usdt": 0.007664,
+      "total_real_funding_usdt": 0.008692,
       "total_slippage_usdt": 0.007929,
       "winning_trades_count": 0
     },
@@ -139,7 +139,7 @@
           "entry_price": 34.249722,
           "entry_ts": 1798704000000,
           "family": "CANDLES",
-          "last_funding_ts_applied": 1798761600000,
+          "last_funding_ts_applied": 1798819200000,
           "liq_price": 40.87112172,
           "margin_usdt": 1.643507,
           "qty": 0.24,
@@ -171,12 +171,12 @@
       ],
       "peak_equity_usdt": 50.0,
       "profile_id": "reference_50_5x_1pct",
-      "real_funding_events_applied": 5,
+      "real_funding_events_applied": 7,
       "recent_closed_trades": [],
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 96
+        "MAX_POSITIONS_REACHED": 98
       },
       "total_fees_usdt": 0.0,
       "total_real_funding_usdt": 0.003736,
@@ -185,7 +185,7 @@
     }
   },
   "schema_version": 1,
-  "state_sha256": "58d3c396aba0a4a434225055929dc3bd78fed38302ee4cc7b456dc9cca2ffd79",
+  "state_sha256": "f9fcf81044209b4b057d38105a4e80b1276affc153185780c2e51b4801c896cf",
   "strategy": "COMBINED_1C_1O_SHORT_2R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

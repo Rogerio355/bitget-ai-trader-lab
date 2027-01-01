@@ -10,13 +10,13 @@
     "C09_SHORT_2R",
     "S43_SHORT_ATR2R"
   ],
-  "cycles_completed": 16,
+  "cycles_completed": 17,
   "family_caps": {
     "CANDLES": 1,
     "OSCILLATOR": 1
   },
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+  "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -30,7 +30,7 @@
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 96
+        "MAX_POSITIONS_REACHED": 98
       },
       "total_real_funding_usdt": 0.002965
     },
@@ -43,9 +43,9 @@
       "open_positions_count": 2,
       "rejections": {
         "FAMILY_CAP_REACHED": 14,
-        "MAX_POSITIONS_REACHED": 103
+        "MAX_POSITIONS_REACHED": 105
       },
-      "total_real_funding_usdt": 0.007664
+      "total_real_funding_usdt": 0.008692
     },
     "reference_50_5x_1pct": {
       "arm_trade_counts": {},
@@ -57,89 +57,50 @@
       "rejections": {
         "BELOW_MIN_NOTIONAL": 1,
         "FAMILY_CAP_REACHED": 20,
-        "MAX_POSITIONS_REACHED": 96
+        "MAX_POSITIONS_REACHED": 98
       },
       "total_real_funding_usdt": 0.003736
     }
   },
-  "signals_detected_count": 30,
+  "signals_detected_count": 2,
   "signals_top5": [
     {
       "arm_id": "C43_SHORT_2R",
       "arm_priority": 0,
-      "atr14": 566.23633534,
-      "bar_close": 49144.0,
-      "bar_mark_close": 49145.5,
-      "cycle_2h_close_utc": "2027-01-01T06:00:00Z",
+      "atr14": 0.01516553,
+      "bar_close": 0.2508,
+      "bar_mark_close": 0.2508,
+      "cycle_2h_close_utc": "2027-01-01T16:00:00Z",
       "family": "CANDLES",
-      "observed_last_px": 49338.0,
-      "observed_mark_px": 49338.0,
-      "symbol": "BTCUSDT",
-      "volume_24h_usdt": 1815878062.04
+      "observed_last_px": 0.2522,
+      "observed_mark_px": 0.2529,
+      "symbol": "ICNTUSDT",
+      "volume_24h_usdt": 1817209.8
     },
     {
-      "arm_id": "C43_SHORT_2R",
-      "arm_priority": 0,
-      "atr14": 0.00818942,
-      "bar_close": 0.7399,
-      "bar_mark_close": 0.7399,
-      "cycle_2h_close_utc": "2027-01-01T06:00:00Z",
-      "family": "CANDLES",
-      "observed_last_px": 0.7416,
-      "observed_mark_px": 0.7417,
-      "symbol": "XRPUSDT",
-      "volume_24h_usdt": 63414420.19
-    },
-    {
-      "arm_id": "C09_SHORT_2R",
-      "arm_priority": 1,
-      "atr14": 0.86984601,
-      "bar_close": 41.275,
-      "bar_mark_close": 41.275,
-      "cycle_2h_close_utc": "2027-01-01T06:00:00Z",
-      "family": "CANDLES",
-      "observed_last_px": 41.554,
-      "observed_mark_px": 41.554,
-      "symbol": "SOXSUSDT",
-      "volume_24h_usdt": 53718750.5
-    },
-    {
-      "arm_id": "C43_SHORT_2R",
-      "arm_priority": 0,
-      "atr14": 0.66018964,
-      "bar_close": 80.852,
-      "bar_mark_close": 80.849,
-      "cycle_2h_close_utc": "2027-01-01T06:00:00Z",
-      "family": "CANDLES",
-      "observed_last_px": 80.86,
-      "observed_mark_px": 80.857,
-      "symbol": "CLUSDT",
-      "volume_24h_usdt": 27190001.81
-    },
-    {
-      "arm_id": "C43_SHORT_2R",
-      "arm_priority": 0,
-      "atr14": 4.06307685,
-      "bar_close": 153.2,
-      "bar_mark_close": 153.26,
-      "cycle_2h_close_utc": "2027-01-01T06:00:00Z",
-      "family": "CANDLES",
-      "observed_last_px": 154.67,
-      "observed_mark_px": 154.67,
-      "symbol": "TAOUSDT",
-      "volume_24h_usdt": 17608287.4
+      "arm_id": "S43_SHORT_ATR2R",
+      "arm_priority": 2,
+      "atr14": 0.00137469,
+      "bar_close": 0.0725,
+      "bar_mark_close": 0.0725,
+      "cycle_2h_close_utc": "2027-01-01T16:00:00Z",
+      "family": "OSCILLATOR",
+      "observed_last_px": 0.0728,
+      "observed_mark_px": 0.0728,
+      "symbol": "FETUSDT",
+      "volume_24h_usdt": 1187383.9
     }
   ],
-  "state_sha256": "58d3c396aba0a4a434225055929dc3bd78fed38302ee4cc7b456dc9cca2ffd79",
+  "state_sha256": "f9fcf81044209b4b057d38105a4e80b1276affc153185780c2e51b4801c896cf",
   "strategy": "COMBINED_1C_1O_SHORT_2R",
-  "symbols_scanned_with_closed_2h": 117,
+  "symbols_scanned_with_closed_2h": 95,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 117,
+    "eligible_dynamic_universe": 95,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 125
+    "vol_24h_ge_1m": 102
   },
-  "updated_utc": "2027-01-01T07:17:02Z"
+  "updated_utc": "2027-01-01T16:49:46Z"
 }
