@@ -6,7 +6,7 @@
       "by_side": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.0026,
+          "funding_usdt": 0.001968,
           "net_pnl_usdt": 0.0,
           "open_count": 2,
           "wins": 0
@@ -36,7 +36,7 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.001269,
+          "funding_usdt": -0.001901,
           "net_pnl_usdt": 0.0,
           "open_count": 1,
           "wins": 0
@@ -48,9 +48,9 @@
       "by_side": {
         "LONG": {
           "closed_count": 1,
-          "funding_usdt": 0.043481,
+          "funding_usdt": 0.041795,
           "net_pnl_usdt": -0.991257,
-          "open_count": 1,
+          "open_count": 2,
           "wins": 0
         },
         "SHORT": {
@@ -78,9 +78,9 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.003384,
+          "funding_usdt": -0.00507,
           "net_pnl_usdt": 0.0,
-          "open_count": 1,
+          "open_count": 2,
           "wins": 0
         }
       }
@@ -90,7 +90,7 @@
       "by_side": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.003283,
+          "funding_usdt": 0.00244,
           "net_pnl_usdt": 0.0,
           "open_count": 2,
           "wins": 0
@@ -120,7 +120,7 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.001691,
+          "funding_usdt": -0.002534,
           "net_pnl_usdt": 0.0,
           "open_count": 1,
           "wins": 0
@@ -128,7 +128,7 @@
       }
     }
   },
-  "cycles_completed": 4,
+  "cycles_completed": 5,
   "ensemble_components": [
     {
       "component_id": "C05_LONG_HYBRID",
@@ -152,19 +152,19 @@
       "timeframe": "6H"
     }
   ],
-  "forming_bars_discarded": 56,
+  "forming_bars_discarded": 0,
   "incomplete_htf_windows_discarded": {
-    "2H": 0,
-    "4H": 258,
-    "6H": 258
+    "2H": 1,
+    "4H": 232,
+    "6H": 1
   },
-  "last_closed_2h_close_utc": "2026-12-31T22:00:00Z",
-  "last_closed_bar_close_utc": "2026-12-31T22:00:00Z",
+  "last_closed_2h_close_utc": "2027-01-01T06:00:00Z",
+  "last_closed_bar_close_utc": "2027-01-01T06:00:00Z",
   "live_trading_enabled": false,
   "lookback_1h_hours": 1800,
   "macro_filter": "4H_EMA200_CAUSAL",
   "misaligned_1h_bars_discarded": 0,
-  "nan_convergence_skipped": 0,
+  "nan_convergence_skipped": 1,
   "profile_aliases": {
     "reference_20_5x": "reference_20_5x_2pct",
     "reference_50_5x": "reference_50_5x_2pct",
@@ -173,45 +173,91 @@
   "profiles_summary": {
     "reference_20_5x": {
       "alias": "reference_20_5x_2pct",
-      "cash_usdt": 16.732632,
+      "cash_usdt": 16.732,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.05,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.0026
+      "total_real_funding_usdt": 0.001968
     },
     "reference_50_5x": {
       "alias": "reference_50_5x_2pct",
-      "cash_usdt": 45.674691,
+      "cash_usdt": 43.648526,
       "closed_trades_count": 1,
-      "max_drawdown_pct": 1.93,
+      "max_drawdown_pct": 1.94,
       "net_realized_pnl_usdt": -0.991257,
-      "open_positions_count": 1,
-      "total_real_funding_usdt": 0.043481
+      "open_positions_count": 2,
+      "total_real_funding_usdt": 0.041795
     },
     "reference_50_5x_1pct": {
       "alias": "reference_50_5x_1pct",
-      "cash_usdt": 45.738815,
+      "cash_usdt": 45.737972,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.03,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.003283
+      "total_real_funding_usdt": 0.00244
     }
   },
-  "signals_detected_count": 0,
-  "signals_top5": [],
-  "state_sha256": "ad9e94e1e9071ef9fd91a6ad8d21b2d78993e79978f821c1afa2a643b9ceaaeb",
+  "signals_detected_count": 3,
+  "signals_top5": [
+    {
+      "atr14": 47.33497013,
+      "bar_close": 1008.61,
+      "bar_open_utc": "2027-01-01T00:00:00Z",
+      "component_id": "S32_LS_HYBRID",
+      "cycle_close_utc": "2027-01-01T06:00:00Z",
+      "exit_mode": "hybrid_p50_2_0r_be_trail",
+      "explicit_stop_price": null,
+      "side": "LONG",
+      "stop_mode": "atr",
+      "strategy_id": "S32",
+      "symbol": "ZECUSDT",
+      "timeframe": "6H",
+      "volume_24h_usdt": 207460683.89
+    },
+    {
+      "atr14": 1.57285281,
+      "bar_close": 35.299,
+      "bar_open_utc": "2027-01-01T00:00:00Z",
+      "component_id": "S32_LS_HYBRID",
+      "cycle_close_utc": "2027-01-01T06:00:00Z",
+      "exit_mode": "hybrid_p50_2_0r_be_trail",
+      "explicit_stop_price": null,
+      "side": "LONG",
+      "stop_mode": "atr",
+      "strategy_id": "S32",
+      "symbol": "VVVUSDT",
+      "timeframe": "6H",
+      "volume_24h_usdt": 2854760.16
+    },
+    {
+      "atr14": 0.42005094,
+      "bar_close": 12.721,
+      "bar_open_utc": "2027-01-01T00:00:00Z",
+      "component_id": "S32_LS_HYBRID",
+      "cycle_close_utc": "2027-01-01T06:00:00Z",
+      "exit_mode": "hybrid_p50_2_0r_be_trail",
+      "explicit_stop_price": null,
+      "side": "SHORT",
+      "stop_mode": "atr",
+      "strategy_id": "S32",
+      "symbol": "BMNRUSDT",
+      "timeframe": "6H",
+      "volume_24h_usdt": 1453014.86
+    }
+  ],
+  "state_sha256": "56cdd2d877589b55bf1f956f456d678e2dfe85bb96697e32d875f2e0d2678abb",
   "strategy": "E2_HTF_ONLY_SHADOW",
-  "symbols_scanned_with_closed_2h": 129,
-  "symbols_scanned_with_closed_bar": 129,
+  "symbols_scanned_with_closed_2h": 116,
+  "symbols_scanned_with_closed_bar": 116,
   "tie_breaker": "volume_24h",
   "timeframe": "4H+6H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 129,
+    "eligible_dynamic_universe": 116,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 137
+    "vol_24h_ge_1m": 124
   },
-  "updated_utc": "2026-12-31T23:50:52Z"
+  "updated_utc": "2027-01-01T07:30:29Z"
 }
