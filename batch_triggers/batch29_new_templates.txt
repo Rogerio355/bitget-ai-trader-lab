@@ -1,0 +1,1 @@
+trigger batch 29 offline new templates scan (1H/8H/12H/1D) + PORT_ALL_4 impact (2027-01-01)
