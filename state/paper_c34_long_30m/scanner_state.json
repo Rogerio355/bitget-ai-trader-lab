@@ -1,28 +1,29 @@
 {
-  "cycles_completed": 11,
-  "last_processed_2h_close_ms": 1798741800000,
+  "cycles_completed": 12,
+  "last_processed_2h_close_ms": 1798759800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 11.87494,
-      "closed_trades_count": 0,
+      "cash_usdt": 18.161434,
+      "closed_trades_count": 1,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.12,
-      "net_realized_pnl_usdt": 0.0,
+      "max_drawdown_pct": 1.95,
+      "net_realized_pnl_usdt": -0.369399,
       "open_positions": [
         {
           "applied_funding_ts": [
             1798689600000,
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000
           ],
           "entry_fee": 0.004342,
           "entry_price": 1447.174022,
           "entry_ts": 1798686000000,
-          "funding_accum_usdt": 0.001099,
+          "funding_accum_usdt": 0.002736,
           "initial_risk_usdt": 0.346374,
           "liq_price": 1164.25583266,
           "margin_usdt": 1.447604,
@@ -35,25 +36,6 @@
           "symbol": "XPTUSDT",
           "target_price": 1680.75,
           "trailing_activated": false
-        },
-        {
-          "applied_funding_ts": [],
-          "entry_fee": 0.019957,
-          "entry_price": 34.290284,
-          "entry_ts": 1798686000000,
-          "funding_accum_usdt": 0.0,
-          "initial_risk_usdt": 0.399065,
-          "liq_price": 27.58648431,
-          "margin_usdt": 6.654256,
-          "partial_executed": false,
-          "partial_target_price": null,
-          "qty": 0.97,
-          "risk_usdt": 0.399065,
-          "side": "LONG",
-          "stop_price": 33.94,
-          "symbol": "IONQUSDT",
-          "target_price": 35.52,
-          "trailing_activated": false
         }
       ],
       "peak_equity_usdt": 20.0,
@@ -61,30 +43,31 @@
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.024299,
-      "total_real_funding_usdt": 0.001099,
-      "total_slippage_usdt": 0.012145,
+      "total_fees_usdt": 0.044046,
+      "total_real_funding_usdt": 0.002736,
+      "total_slippage_usdt": 0.022022,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 29.217696,
-      "closed_trades_count": 0,
+      "cash_usdt": 44.966817,
+      "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.12,
-      "net_realized_pnl_usdt": 0.0,
+      "max_drawdown_pct": 1.96,
+      "net_realized_pnl_usdt": -0.925402,
       "open_positions": [
         {
           "applied_funding_ts": [
             1798689600000,
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000
           ],
           "entry_fee": 0.012156,
           "entry_price": 1447.174022,
           "entry_ts": 1798686000000,
-          "funding_accum_usdt": 0.003079,
+          "funding_accum_usdt": 0.007663,
           "initial_risk_usdt": 0.969848,
           "liq_price": 1164.25583266,
           "margin_usdt": 4.053292,
@@ -97,25 +80,6 @@
           "symbol": "XPTUSDT",
           "target_price": 1680.75,
           "trailing_activated": false
-        },
-        {
-          "applied_funding_ts": [],
-          "entry_fee": 0.049995,
-          "entry_price": 34.290284,
-          "entry_ts": 1798686000000,
-          "funding_accum_usdt": 0.0,
-          "initial_risk_usdt": 0.999719,
-          "liq_price": 27.58648431,
-          "margin_usdt": 16.669939,
-          "partial_executed": false,
-          "partial_target_price": null,
-          "qty": 2.43,
-          "risk_usdt": 0.999719,
-          "side": "LONG",
-          "stop_price": 33.94,
-          "symbol": "IONQUSDT",
-          "target_price": 35.52,
-          "trailing_activated": false
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -123,30 +87,31 @@
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.062151,
-      "total_real_funding_usdt": 0.003079,
-      "total_slippage_usdt": 0.031066,
+      "total_fees_usdt": 0.111621,
+      "total_real_funding_usdt": 0.007663,
+      "total_slippage_usdt": 0.055808,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 39.643251,
-      "closed_trades_count": 0,
+      "cash_usdt": 47.485415,
+      "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
-      "max_drawdown_pct": 0.06,
-      "net_realized_pnl_usdt": 0.0,
+      "max_drawdown_pct": 0.98,
+      "net_realized_pnl_usdt": -0.460797,
       "open_positions": [
         {
           "applied_funding_ts": [
             1798689600000,
             1798704000000,
             1798718400000,
-            1798732800000
+            1798732800000,
+            1798747200000
           ],
           "entry_fee": 0.006078,
           "entry_price": 1447.174022,
           "entry_ts": 1798686000000,
-          "funding_accum_usdt": 0.001539,
+          "funding_accum_usdt": 0.003831,
           "initial_risk_usdt": 0.484924,
           "liq_price": 1164.25583266,
           "margin_usdt": 2.026646,
@@ -159,25 +124,6 @@
           "symbol": "XPTUSDT",
           "target_price": 1680.75,
           "trailing_activated": false
-        },
-        {
-          "applied_funding_ts": [],
-          "entry_fee": 0.024895,
-          "entry_price": 34.290284,
-          "entry_ts": 1798686000000,
-          "funding_accum_usdt": 0.0,
-          "initial_risk_usdt": 0.497803,
-          "liq_price": 27.58648431,
-          "margin_usdt": 8.300669,
-          "partial_executed": false,
-          "partial_target_price": null,
-          "qty": 1.21,
-          "risk_usdt": 0.497803,
-          "side": "LONG",
-          "stop_price": 33.94,
-          "symbol": "IONQUSDT",
-          "target_price": 35.52,
-          "trailing_activated": false
         }
       ],
       "peak_equity_usdt": 50.0,
@@ -185,14 +131,14 @@
       "real_funding_events_applied": 0,
       "recent_closed_trades": [],
       "rejections": {},
-      "total_fees_usdt": 0.030973,
-      "total_real_funding_usdt": 0.001539,
-      "total_slippage_usdt": 0.015482,
+      "total_fees_usdt": 0.055606,
+      "total_real_funding_usdt": 0.003831,
+      "total_slippage_usdt": 0.027802,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "30579597c5f2433364cb33e2427966df819199965bda772b0f07a8d5b8bab3d2",
+  "state_sha256": "c570df1fdfdb9c8328249c15160502c57e45084a7876d3443970a4cf8d4deefd",
   "strategy": "C34_LONG_3_5R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
