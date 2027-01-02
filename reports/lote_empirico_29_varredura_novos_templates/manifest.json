@@ -1,0 +1,76 @@
+{
+  "batch": "lote_empirico_29_varredura_novos_templates",
+  "git_commit_sha": "eccfb4cfc2517adfb3a652cf09519185ac233abc",
+  "generated_at_utc": "2027-01-02T00:16:03Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "timeframes": [
+    "1H",
+    "8H",
+    "12H",
+    "1D"
+  ],
+  "side_modes": [
+    "LONG_AND_SHORT",
+    "LONG",
+    "SHORT"
+  ],
+  "excluded_promoted": [
+    "S14",
+    "S32",
+    "S43",
+    "S60",
+    "C05",
+    "C09",
+    "C34",
+    "C35",
+    "C43",
+    "C51"
+  ],
+  "skipped_mtf": [
+    "S67",
+    "S68",
+    "S69",
+    "S70",
+    "S71"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "top5_added_to_port_all_4": [
+    "C42_SHORT_12H",
+    "S54_LONG_8H",
+    "C44_LONG_12H",
+    "C20_LONG_1D",
+    "S40_LONG_8H"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "excluded_promoted_templates: C43, C05, C09, C34, C35, C51, S14, S32, S43 e S60 exclu\u00eddos por j\u00e1 estarem promovidos a scanners ativos.",
+    "mtf_skipped: S67, S68, S69, S70 e S71 pulados por aus\u00eancia de s\u00e9rie HTF acima de 4H no cache.",
+    "utc_clock_ordering: todas as simula\u00e7\u00f5es usam timestamp UTC real (`armed_close_ts`), `taker_taker`, 5x isolado, 2 slots globais, m\u00e1x. 1 posi\u00e7\u00e3o/s\u00edmbolo, `CAP_MARGIN_50PCT` e `tie_breaker=\"volume_24h\"`.",
+    "gate_survivors: avaliado em `reference_50_5x` (`trades>=30`, `St03>0`, `PF>=1.25`, `DD<=30%` em W1 e W2); Top-5 seleciona templates distintos priorizando maior `min(W1, W2)` sob St03.",
+    "standardized_baseline_exit: varredura individual usa `fixed_2_0r`, stop ATR 2.0x e filtro causal `4H_EMA200_CAUSAL` (sem recalibra\u00e7\u00e3o por moeda)."
+  ],
+  "counts": {
+    "templates_evaluated": 107,
+    "templates_excluded_promoted": 10,
+    "templates_skipped_mtf": 5,
+    "combinations_per_profile": 1284,
+    "scan_simulations": 5136,
+    "survivors_ref50": 64,
+    "survivors_ref20": 38,
+    "top5_portfolio_tested": 5,
+    "port_simulations": 24,
+    "total_liquidations_port": 0
+  }
+}

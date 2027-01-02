@@ -1,0 +1,1 @@
+trigger batch 29 offline new templates scan (indexed fast-path v2, 2027-01-02)
