@@ -1,8 +1,8 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 15,
+  "cycles_completed": 16,
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2027-01-02T02:00:00Z",
+  "last_closed_2h_close_utc": "2027-01-02T10:00:00Z",
   "live_trading_enabled": false,
   "lookback_1h_hours": 600,
   "macro_filter": "4H_EMA200_CAUSAL",
@@ -16,12 +16,12 @@
       "total_real_funding_usdt": -0.00095
     },
     "reference_50_5x": {
-      "cash_usdt": 41.696017,
+      "cash_usdt": 41.684789,
       "closed_trades_count": 0,
-      "max_drawdown_pct": 0.04,
+      "max_drawdown_pct": 0.06,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": -0.021268
+      "total_real_funding_usdt": -0.032496
     },
     "reference_50_5x_1pct": {
       "cash_usdt": 39.789138,
@@ -35,38 +35,38 @@
   "signals_detected_count": 2,
   "signals_top5": [
     {
-      "atr14": 0.00516854,
-      "bar_close": 0.2027,
-      "bar_open_utc": "2027-01-02T00:00:00Z",
-      "cycle_2h_close_utc": "2027-01-02T02:00:00Z",
-      "observed_last_px": 0.20002,
-      "observed_mark_px": 0.19996,
+      "atr14": 0.0036045,
+      "bar_close": 0.11185,
+      "bar_open_utc": "2027-01-02T08:00:00Z",
+      "cycle_2h_close_utc": "2027-01-02T10:00:00Z",
+      "observed_last_px": 0.11414,
+      "observed_mark_px": 0.11414,
       "strategy": "S32_SHORT_ATR2R",
-      "symbol": "GENIUSUSDT",
-      "volume_24h_usdt": 4387482.81
+      "symbol": "ENAUSDT",
+      "volume_24h_usdt": 22567787.21
     },
     {
-      "atr14": 0.00094382,
-      "bar_close": 0.07192,
-      "bar_open_utc": "2027-01-02T00:00:00Z",
-      "cycle_2h_close_utc": "2027-01-02T02:00:00Z",
-      "observed_last_px": 0.071168,
-      "observed_mark_px": 0.071168,
+      "atr14": 0.00119795,
+      "bar_close": 0.0592,
+      "bar_open_utc": "2027-01-02T08:00:00Z",
+      "cycle_2h_close_utc": "2027-01-02T10:00:00Z",
+      "observed_last_px": 0.05948,
+      "observed_mark_px": 0.05948,
       "strategy": "S32_SHORT_ATR2R",
-      "symbol": "ESPUSDT",
-      "volume_24h_usdt": 1457176.73
+      "symbol": "OPUSDT",
+      "volume_24h_usdt": 1035444.12
     }
   ],
-  "state_sha256": "0384e977723e782fa6f5498ed37f45a682be6d07d9e67a97ce9fda1fd3308630",
+  "state_sha256": "cfa9f972acadf3cb0a5018cc677346ca7d6389eeb7993d3bc68a0c8395af0d08",
   "strategy": "S32_SHORT_ATR2R",
-  "symbols_scanned_with_closed_2h": 109,
+  "symbols_scanned_with_closed_2h": 120,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 109,
+    "eligible_dynamic_universe": 120,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 116
+    "vol_24h_ge_1m": 127
   },
-  "updated_utc": "2027-01-02T02:50:21Z"
+  "updated_utc": "2027-01-02T11:41:45Z"
 }
