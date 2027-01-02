@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/scripts/run_batch32_slots_tiebreaker.py", line 45, in <module>
+    main()
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/scripts/run_batch32_slots_tiebreaker.py", line 34, in main
+    manifest = run_batch32_study(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bitget-ai-trader-lab/bitget-ai-trader-lab/src/bitget_lab/research/batch32_slots_tiebreaker.py", line 957, in run_batch32_study
+    ad, af, qv, mm, _ = _load_window_tf_data_29(client, win, tf_k)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _load_window_tf_data_29() missing 2 required positional arguments: 'end_ms' and 'timeframes'
