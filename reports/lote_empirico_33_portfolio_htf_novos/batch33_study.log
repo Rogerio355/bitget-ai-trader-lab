@@ -1,0 +1,24 @@
+[Lote 33] Carregando cache W1_2025_2026_BEAR_MIX...
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_ALL_4_PLUS_C01 concluído.
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_ALL_6_NOTIONAL_1_5X concluído.
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_NEW_HTF_4 concluído.
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_NEW_HTF_5 concluído.
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_NEW_HTF_5_NOTIONAL_1_5X concluído.
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_HYBRID_S54_C42 concluído.
+[Lote 33] W1_2025_2026_BEAR_MIX | PORT_HYBRID_C01_C42 concluído.
+[Lote 33] Carregando cache W2_2024_BULL_MIX...
+[Lote 33] W2_2024_BULL_MIX | PORT_ALL_4_PLUS_C01 concluído.
+[Lote 33] W2_2024_BULL_MIX | PORT_ALL_6_NOTIONAL_1_5X concluído.
+[Lote 33] W2_2024_BULL_MIX | PORT_NEW_HTF_4 concluído.
+[Lote 33] W2_2024_BULL_MIX | PORT_NEW_HTF_5 concluído.
+[Lote 33] W2_2024_BULL_MIX | PORT_NEW_HTF_5_NOTIONAL_1_5X concluído.
+[Lote 33] W2_2024_BULL_MIX | PORT_HYBRID_S54_C42 concluído.
+[Lote 33] W2_2024_BULL_MIX | PORT_HYBRID_C01_C42 concluído.
+{
+  "portfolio_simulations": 84,
+  "slip_rows": 252,
+  "wf_subperiod_runs": 84,
+  "wf_summary_rows": 28,
+  "mc_rows": 84,
+  "total_liquidations": 0
+}
