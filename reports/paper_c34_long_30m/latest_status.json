@@ -1,10 +1,10 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 16,
+  "cycles_completed": 17,
   "exit_mode": "fixed_3_5r",
   "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2027-01-02T01:30:00Z",
-  "last_closed_bar_close_utc": "2027-01-02T01:30:00Z",
+  "last_closed_2h_close_utc": "2027-01-02T08:30:00Z",
+  "last_closed_bar_close_utc": "2027-01-02T08:30:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
@@ -34,20 +34,35 @@
     }
   },
   "side_mode": "LONG",
-  "signals_detected_count": 0,
-  "signals_top5": [],
-  "state_sha256": "5de573ca950d6fa91313a999fd65417b310698a2a198fea527d14125f596f8b4",
+  "signals_detected_count": 1,
+  "signals_top5": [
+    {
+      "atr14": 0.0103187,
+      "bar_close": 0.19716,
+      "bar_open_utc": "2027-01-02T08:00:00Z",
+      "cycle_close_utc": "2027-01-02T08:30:00Z",
+      "explicit_stop_price": 0.12591813044143618,
+      "observed_last_px": 0.20138,
+      "observed_mark_px": 0.20127,
+      "side": "LONG",
+      "stop_mode": "explicit",
+      "strategy": "C34_LONG_3_5R",
+      "symbol": "BANUSDT",
+      "volume_24h_usdt": 25122970.98
+    }
+  ],
+  "state_sha256": "ad9547966a1122dbb44125266e3f3a52e5e0c4e2f9a0e42824e554da859c9da6",
   "strategy": "C34_LONG_3_5R",
   "strategy_id": "C34",
-  "symbols_scanned_with_closed_2h": 108,
-  "symbols_scanned_with_closed_bar": 108,
+  "symbols_scanned_with_closed_2h": 115,
+  "symbols_scanned_with_closed_bar": 115,
   "tie_breaker": "volume_24h",
   "timeframe": "30m",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 108,
+    "eligible_dynamic_universe": 115,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 115
+    "vol_24h_ge_1m": 122
   },
-  "updated_utc": "2027-01-02T01:47:42Z"
+  "updated_utc": "2027-01-02T08:42:38Z"
 }
