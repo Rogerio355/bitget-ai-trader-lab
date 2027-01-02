@@ -910,11 +910,11 @@ def _write_readme(
                         )
                         lines.append(
                             f"| `{v.variant_id}` | `{slip_label}` | `{win.window_id}` | "
-                            f"{m['trades_closed']} | {m['mc_ret_p5_pct']:+.2f}% | "
-                            f"{m['mc_ret_p50_pct']:+.2f}% | {m['mc_ret_p95_pct']:+.2f}% | "
-                            f"{m['mc_dd_p50_pct']:.2f}% | {m['mc_dd_p95_pct']:.2f}% | "
-                            f"{m['mc_dd_p99_pct']:.2f}% | {m['mc_prob_dd_ge_30_pct']:.2f}% | "
-                            f"{m['mc_prob_dd_ge_50_pct']:.2f}% |"
+                            f"{m['trades_closed']} | {m['ret_p5_pct']:+.2f}% | "
+                            f"{m['ret_p50_pct']:+.2f}% | {m['ret_p95_pct']:+.2f}% | "
+                            f"{m['dd_p50_pct']:.2f}% | {m['dd_p95_pct']:.2f}% | "
+                            f"{m['dd_p99_pct']:.2f}% | {m['prob_dd_ge_30_pct']:.2f}% | "
+                            f"{m['prob_dd_ge_50_pct']:.2f}% |"
                         )
             lines.append("")
 
@@ -941,6 +941,8 @@ def run_batch32_study(
 
     cache = MarketDataCache(cache_dir)
     client = BitgetPublicClient(cache=cache, http_get=_forbid_http, sleep_fn=lambda _s: None)
+    contracts = {c.symbol.upper(): c for c in client.fetch_contracts(use_cache=True)}
+    needed_tfs: tuple[Batch29Tf, ...] = ("2H", "4H", "6H", "8H")
 
     slip_rows: list[dict[str, Any]] = []
     mc_rows: list[dict[str, Any]] = []
@@ -948,18 +950,10 @@ def run_batch32_study(
     total_liqs = 0
 
     for win in BATCH13_WINDOWS:
-        assets_tf: dict[Batch29Tf, dict[str, tuple[Any, Any]]] = {}
-        atr_tf: dict[Batch29Tf, dict[str, list[float]]] = {}
-        qvol_tf: dict[Batch29Tf, dict[str, list[float]]] = {}
-        macro_map: dict[str, Any] = {}
-        for tf in ("2H", "4H", "6H", "8H"):
-            tf_k: Batch29Tf = tf  # type: ignore[assignment]
-            ad, af, qv, mm, _ = _load_window_tf_data_29(client, win, tf_k)
-            assets_tf[tf_k] = ad
-            atr_tf[tf_k] = af
-            qvol_tf[tf_k] = qv
-            if tf_k == "2H":
-                macro_map = mm
+        print(f"[Lote 32] Carregando cache {win.window_id}...", flush=True)
+        assets_tf, macro_map, atr_tf, qvol_tf = _load_window_tf_data_29(
+            client, contracts, win.start_ms, win.end_ms, needed_tfs
+        )
 
         sig_cache: dict[tuple[str, Batch29Tf, SideMode], dict[str, list[EntrySignal]]] = {}
 
@@ -1080,8 +1074,14 @@ def run_batch32_study(
                             )
                         w_off = 0 if win.window_id == "W1_2025_2026_BEAR_MIX" else 1000
                         seed_here = mc_seed + w_off + p_idx * 100 + v_idx * 10 + s_idx * 2 + pr_idx
+                        nom_risk = (
+                            variant.risk_per_trade_pct
+                            if variant.risk_per_trade_pct is not None
+                            else prof.max_risk_per_trade_pct
+                        )
                         mc = run_monte_carlo_r_bootstrap(
                             sim["trades"],
+                            nominal_risk_pct=nom_risk,
                             iterations=mc_iterations,
                             seed=seed_here,
                         )
