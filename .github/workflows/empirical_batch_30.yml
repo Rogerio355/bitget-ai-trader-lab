@@ -1,4 +1,4 @@
-name: Empirical Batch 30 — Stress Tests (8H: S54, S21, C01) & PORT_ALL_4 (Offline, Lote 13 Cache)
+name: "Empirical Batch 30 — Stress Tests (8H: S54, S21, C01) & PORT_ALL_4 (Offline, Lote 13 Cache)"
 
 # Estudo 100% offline (`_forbid_http`) sobre o cache SHA-256 do Lote 13 (Run 52400568469).
 # LIVE_TRADING_ENABLED = False; zero API keys; sem tocar nos 17 scanners, coletor ou paper-state/*.
