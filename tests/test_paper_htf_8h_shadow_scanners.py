@@ -164,7 +164,7 @@ def _make_fake_http(
 
 def test_htf_8h_specs_and_unified_registry_no_cron_collision() -> None:
     assert set(HTF_8H_SHADOW_SPECS.keys()) == {"C01_LONG_8H", "S54_LONG_8H"}
-    assert len(DEFAULT_SCANNER_SPECS) == 19
+    assert len(DEFAULT_SCANNER_SPECS) == 21
     branches = [s.branch for s in DEFAULT_SCANNER_SPECS]
     assert len(branches) == len(set(branches))
 

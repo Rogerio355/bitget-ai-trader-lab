@@ -189,6 +189,22 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "VOLATILITY_LONG_8H_SHADOW",
         "8H",
     ),
+    ScannerBranchSpec(
+        "paper-state/port-all-4-plus-c01",
+        "reports/paper_port_all_4_plus_c01",
+        "state/paper_port_all_4_plus_c01",
+        "43 */2 * * *",
+        "PORTFOLIO_SHADOW",
+        "2H-8H",
+    ),
+    ScannerBranchSpec(
+        "paper-state/port-all-6-notional-1-5x",
+        "reports/paper_port_all_6_notional_1_5x",
+        "state/paper_port_all_6_notional_1_5x",
+        "53 */2 * * *",
+        "PORTFOLIO_CAP_SHADOW",
+        "2H-8H",
+    ),
 )
 
 

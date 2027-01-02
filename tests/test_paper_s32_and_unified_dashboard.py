@@ -212,11 +212,13 @@ def test_unified_dashboard_aggregates_all_scanners_and_pf_er(tmp_path: Path) -> 
 
     payload = build_unified_snapshot(snapshots_root=root, generated_utc="2026-12-28T09:00:00Z")
     assert payload["live_trading_enabled"] is False
-    assert payload["scanners_count"] == len(DEFAULT_SCANNER_SPECS) == 19
+    assert payload["scanners_count"] == len(DEFAULT_SCANNER_SPECS) == 21
     branches = {s["branch"] for s in payload["scanners"]}
     assert "paper-state/c43-ls-cap50-2h" in branches
     assert "paper-state/c01-long-8h" in branches
     assert "paper-state/s54-long-8h" in branches
+    assert "paper-state/port-all-4-plus-c01" in branches
+    assert "paper-state/port-all-6-notional-1-5x" in branches
     p0 = payload["scanners"][0]["profiles"]["reference_50_5x"]
     assert p0["profit_factor"] == 3.0
     assert p0["expectancy_r"] == 1.0

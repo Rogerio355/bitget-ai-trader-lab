@@ -74,7 +74,7 @@ def test_lote15_specs_crons_branches_and_workflows() -> None:
 
 
 def test_unified_dashboard_registers_all_15_scanners() -> None:
-    assert len(DEFAULT_SCANNER_SPECS) == 19
+    assert len(DEFAULT_SCANNER_SPECS) == 21
     branches = {s.branch for s in DEFAULT_SCANNER_SPECS}
     assert {
         "paper-state/c43-ls-12h",

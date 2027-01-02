@@ -151,7 +151,7 @@ def test_c43_cap50_spec_isolation_and_cron_non_collision() -> None:
     assert spec.reports_dir != "reports/paper_c43_ls_2h"
 
     # Painel unificado registra os 17 scanners mantendo os 16 anteriores sem colisão de cron
-    assert len(DEFAULT_SCANNER_SPECS) == 19
+    assert len(DEFAULT_SCANNER_SPECS) == 21
     assert spec.branch in {s.branch for s in DEFAULT_SCANNER_SPECS}
     dash_mins = {
         s.cron_utc.split()[0] for s in DEFAULT_SCANNER_SPECS if s.branch != spec.branch
