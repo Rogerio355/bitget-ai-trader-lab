@@ -1,49 +1,72 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 15,
-  "forming_bars_discarded": 0,
-  "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
+  "cycles_completed": 16,
+  "forming_bars_discarded": 21,
+  "last_closed_2h_close_utc": "2027-01-01T22:00:00Z",
   "live_trading_enabled": false,
   "lookback_1h_hours": 600,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles_summary": {
     "reference_20_5x": {
-      "cash_usdt": 20.0,
+      "cash_usdt": 12.27046,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions_count": 0,
+      "open_positions_count": 2,
       "total_real_funding_usdt": 0.0
     },
     "reference_50_5x": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 30.2043,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions_count": 0,
+      "open_positions_count": 2,
       "total_real_funding_usdt": 0.0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 50.0,
+      "cash_usdt": 40.217266,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.0,
       "net_realized_pnl_usdt": 0.0,
-      "open_positions_count": 0,
+      "open_positions_count": 2,
       "total_real_funding_usdt": 0.0
     }
   },
-  "signals_detected_count": 0,
-  "signals_top5": [],
-  "state_sha256": "61d2f4c0c91de8f8f852ef10573172606bc0bc7e4163f8b6d42bdcc6d52522c0",
+  "signals_detected_count": 2,
+  "signals_top5": [
+    {
+      "atr14": 0.07975811,
+      "bar_close": 5.697,
+      "bar_open_utc": "2027-01-01T20:00:00Z",
+      "cycle_2h_close_utc": "2027-01-01T22:00:00Z",
+      "observed_last_px": 5.625,
+      "observed_mark_px": 5.625,
+      "strategy": "S60_SHORT_ATR2R",
+      "symbol": "KORUUSDT",
+      "volume_24h_usdt": 10848100.54
+    },
+    {
+      "atr14": 0.77145712,
+      "bar_close": 115.18,
+      "bar_open_utc": "2027-01-01T20:00:00Z",
+      "cycle_2h_close_utc": "2027-01-01T22:00:00Z",
+      "observed_last_px": 114.51,
+      "observed_mark_px": 114.51,
+      "strategy": "S60_SHORT_ATR2R",
+      "symbol": "SKHYUSDT",
+      "volume_24h_usdt": 4581742.01
+    }
+  ],
+  "state_sha256": "0c6dfd7b8b4f03260ce9164f14cc7b48d0a37143b1f3d452aea48e4cb8613bc7",
   "strategy": "S60_SHORT_ATR2R",
-  "symbols_scanned_with_closed_2h": 95,
+  "symbols_scanned_with_closed_2h": 101,
   "tie_breaker": "volume_24h",
   "timeframe": "2H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 95,
+    "eligible_dynamic_universe": 101,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 102
+    "vol_24h_ge_1m": 108
   },
-  "updated_utc": "2027-01-01T16:50:29Z"
+  "updated_utc": "2027-01-01T23:55:13Z"
 }
