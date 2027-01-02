@@ -1,0 +1,2 @@
+cycle_close_utc,symbol,strategy,side,stop_mode,explicit_stop_price,volume_24h_usdt,bar_open_utc,bar_close,atr14,observed_last_px,observed_mark_px
+2027-01-02T08:00:00Z,TRIAUSDT,C01_LONG_8H,LONG,explicit,0.0025992600040728128,4504868.49,2027-01-02T00:00:00Z,0.002772,0.0003174,0.002527,0.002527
