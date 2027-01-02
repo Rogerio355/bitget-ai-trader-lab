@@ -1,0 +1,24 @@
+[Lote 30] Carregando cache W1_2025_2026_BEAR_MIX...
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco A | S54_LONG_8H concluído.
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco A | S21_LS_8H concluído.
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco A | C01_LONG_8H concluído.
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco B | PORT_ALL_4 concluído.
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco B | PORT_ALL_4_PLUS_S54 concluído.
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco B | PORT_ALL_4_PLUS_S21 concluído.
+[Lote 30] W1_2025_2026_BEAR_MIX | Bloco B | PORT_ALL_4_PLUS_C01 concluído.
+[Lote 30] Carregando cache W2_2024_BULL_MIX...
+[Lote 30] W2_2024_BULL_MIX | Bloco A | S54_LONG_8H concluído.
+[Lote 30] W2_2024_BULL_MIX | Bloco A | S21_LS_8H concluído.
+[Lote 30] W2_2024_BULL_MIX | Bloco A | C01_LONG_8H concluído.
+[Lote 30] W2_2024_BULL_MIX | Bloco B | PORT_ALL_4 concluído.
+[Lote 30] W2_2024_BULL_MIX | Bloco B | PORT_ALL_4_PLUS_S54 concluído.
+[Lote 30] W2_2024_BULL_MIX | Bloco B | PORT_ALL_4_PLUS_S21 concluído.
+[Lote 30] W2_2024_BULL_MIX | Bloco B | PORT_ALL_4_PLUS_C01 concluído.
+{
+  "block_a_wf_subperiods": 36,
+  "block_a_slip_rows": 36,
+  "block_a_mc_rows": 12,
+  "block_b_slip_rows": 48,
+  "block_b_mc_rows": 48,
+  "total_liquidations": 0
+}

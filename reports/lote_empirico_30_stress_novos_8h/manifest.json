@@ -1,0 +1,53 @@
+{
+  "batch": "lote_empirico_30_stress_novos_8h",
+  "git_commit_sha": "5c87d7f9b67a43765cc883f1f39d94dc1728134b",
+  "generated_at_utc": "2027-01-02T03:21:49Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "mc_iterations": 10000,
+  "mc_seed": 300001,
+  "n_subperiods": 3,
+  "candidates": [
+    "S54_LONG_8H",
+    "S21_LS_8H",
+    "C01_LONG_8H"
+  ],
+  "portfolios": [
+    "PORT_ALL_4",
+    "PORT_ALL_4_PLUS_S54",
+    "PORT_ALL_4_PLUS_S21",
+    "PORT_ALL_4_PLUS_C01"
+  ],
+  "slip_scenarios": [
+    "SLIP_1X",
+    "SLIP_2X",
+    "SLIP_3X"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "utc_clock_ordering: todas as simula\u00e7\u00f5es usam timestamp UTC real (`armed_close_ts`), `taker_taker`, 5x isolado, 2 slots globais, m\u00e1x. 1 posi\u00e7\u00e3o/s\u00edmbolo, `CAP_MARGIN_50PCT` e `tie_breaker=\"volume_24h\"`.",
+    "slippage_stress: `SLIP_2X` e `SLIP_3X` multiplicam `TAKER_ONE_WAY_SLIP_RATE` apenas na sa\u00edda (n\u00e3o-liquida\u00e7\u00e3o), mantendo entradas e sizing id\u00eanticos ao baseline `SLIP_1X`.",
+    "walk_forward_subperiods: 3 sub-per\u00edodos cronol\u00f3gicos iguais (`P1`, `P2`, `P3`) com equity reiniciado e corte estrito `ts_open >= sub_start_ms` e `ts_close <= sub_end_ms`.",
+    "monte_carlo_bootstrap: 10.000 itera\u00e7\u00f5es com seed fixa `300001`, bootstrap com reposi\u00e7\u00e3o dos pares `(r_multiple, realized_risk_fraction)` realizados (`eq *= max(0.0, 1.0 + r * f)`)."
+  ],
+  "counts": {
+    "block_a_wf_subperiods": 36,
+    "block_a_slip_rows": 36,
+    "block_a_mc_rows": 12,
+    "block_b_slip_rows": 48,
+    "block_b_mc_rows": 48,
+    "total_liquidations": 0
+  }
+}
