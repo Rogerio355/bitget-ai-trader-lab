@@ -1,0 +1,87 @@
+name: "Empirical Batch 30 — Stress Tests (8H: S54, S21, C01) & PORT_ALL_4 (Offline, Lote 13 Cache)"
+
+# Estudo 100% offline (`_forbid_http`) sobre o cache SHA-256 do Lote 13 (Run 52400568469).
+# LIVE_TRADING_ENABLED = False; zero API keys; sem tocar nos 17 scanners, coletor ou paper-state/*.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/lote-30-stress-novos-8h
+    paths:
+      - batch_triggers/batch30_stress_8h.txt
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  offline-study:
+    name: Lote 30 Offline Study (_forbid_http, Run 52400568469 cache)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Download Lote 13 shard caches from Run 52400568469
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/b13_raw data_cache
+          gh run download 52400568469 -p "batch13-shard-*" -D /tmp/b13_raw
+          for d in /tmp/b13_raw/batch13-shard-*; do
+            if [ -d "$d/data_cache" ]; then
+              cp -rn "$d/data_cache"/* data_cache/
+            else
+              cp -rn "$d"/* data_cache/
+            fi
+          done
+          ls -la data_cache/
+
+      - name: Run Lote 30 offline study (_forbid_http)
+        run: |
+          set -o pipefail
+          python -u scripts/run_batch30_stress_8h.py \
+            --cache-dir data_cache \
+            --output-dir reports/lote_empirico_30_stress_novos_8h \
+            --cache-source-label "batch13-shard-0..4 (Run 52400568469)" \
+            2>&1 | tee batch30_study.log
+
+      - name: Upload Lote 30 reports artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lote-30-stress-novos-8h-${{ github.run_id }}
+          path: |
+            reports/lote_empirico_30_stress_novos_8h/
+            batch30_study.log
+          retention-days: 30
+
+      - name: Publish lightweight reports to results branch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p /tmp/pub/lote_empirico_30_stress_novos_8h
+          cp reports/lote_empirico_30_stress_novos_8h/*.csv /tmp/pub/lote_empirico_30_stress_novos_8h/ 2>/dev/null || true
+          cp reports/lote_empirico_30_stress_novos_8h/*.json /tmp/pub/lote_empirico_30_stress_novos_8h/ 2>/dev/null || true
+          cp reports/lote_empirico_30_stress_novos_8h/*.md /tmp/pub/lote_empirico_30_stress_novos_8h/ 2>/dev/null || true
+          cp batch30_study.log /tmp/pub/lote_empirico_30_stress_novos_8h/batch30_study.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "results/lote-30-run-${RUN_ID}"
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p reports/lote_empirico_30_stress_novos_8h
+          cp -r /tmp/pub/lote_empirico_30_stress_novos_8h/* reports/lote_empirico_30_stress_novos_8h/
+          git add reports/lote_empirico_30_stress_novos_8h
+          git commit -m "results: lote empirico 30 offline run ${RUN_ID}"
+          git push origin "results/lote-30-run-${RUN_ID}"

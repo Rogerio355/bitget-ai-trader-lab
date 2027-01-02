@@ -1,0 +1,1 @@
+trigger batch 30 offline stress tests on 8H candidates (S54, S21, C01) and PORT_ALL_4 (yaml fix v2, 2027-01-02)
