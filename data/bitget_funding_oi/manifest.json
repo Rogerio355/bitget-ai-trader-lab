@@ -1,22 +1,22 @@
 {
-  "cycles_completed": 2,
+  "cycles_completed": 3,
   "data_source": "bitget_real",
   "files": {
     "funding/2027-01.csv": {
-      "rows": 252,
-      "sha256": "c018e16a61149204aa2e250b646c0c0b017e4ef54a7db78f2d8492e025c9b5be"
+      "rows": 383,
+      "sha256": "dcae8ee1684f88bbef8656c7e3d6d0e622dfe5ecfa87d842639c72f41341ea24"
     },
     "open_interest/2027-01.csv": {
-      "rows": 252,
-      "sha256": "3f4413ad08cf2b7c84e8432a682a71dffbc85fe8e3674cb4f3da39d2608ec430"
+      "rows": 383,
+      "sha256": "0ae284acb0db8bc21716fd88f8ad515a994c7fd016d2a8ff7381f0da47d122aa"
     }
   },
-  "funding_total_rows": 252,
-  "last_collected_at_utc": "2027-01-01T20:34:22Z",
+  "funding_total_rows": 383,
+  "last_collected_at_utc": "2027-01-02T01:43:33Z",
   "live_trading_enabled": false,
-  "manifest_sha256": "1175bec11f81f9407a275a1f798e5068d16bfded3698c52a6b2dee9cfc4be733",
+  "manifest_sha256": "6374d00a17c61869a4b02256696ee13e431e83cac4381e09242071852521eebe",
   "min_volume_24h_usdt": 1000000.0,
-  "oi_total_rows": 252,
+  "oi_total_rows": 383,
   "schema_version": 1,
   "state_branch": "data-state/bitget-funding-oi"
 }
