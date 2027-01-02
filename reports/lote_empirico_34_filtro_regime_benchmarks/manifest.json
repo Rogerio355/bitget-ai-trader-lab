@@ -1,0 +1,69 @@
+{
+  "batch": "lote_empirico_34_filtro_regime_benchmarks",
+  "git_commit_sha": "61128b962ec4ddc58002b62d2add57e88587e99f",
+  "generated_at_utc": "2027-01-02T13:03:38Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "side_policy": "FREE_SIDE",
+  "tie_breaker": "VOLUME_24H",
+  "mc_iterations": 10000,
+  "mc_seed": 340001,
+  "n_subperiods": 3,
+  "btc_regime_sources": {
+    "W1_2025_2026_BEAR_MIX": {
+      "source": "BTCUSDT_4H_EMA200_CAUSAL",
+      "c43_signals_before": 20373,
+      "c43_signals_blocked": 4972
+    },
+    "W2_2024_BULL_MIX": {
+      "source": "BTCUSDT_4H_EMA200_CAUSAL",
+      "c43_signals_before": 8154,
+      "c43_signals_blocked": 1965
+    }
+  },
+  "benchmarks": [
+    "PORT_ALL_4_PLUS_C01",
+    "PORT_ALL_6_NOTIONAL_1_5X"
+  ],
+  "rules": [
+    "BASELINE",
+    "DD_PAUSE_15_HALF_RISK",
+    "DD_PAUSE_20_HALF_RISK",
+    "LOSS_STREAK_4_HALF_RISK",
+    "NO_C43_AGAINST_BTC_EMA200"
+  ],
+  "slip_scenarios": [
+    "SLIP_1X",
+    "SLIP_2X",
+    "SLIP_3X"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "utc_clock_ordering: timestamp UTC real (`armed_close_ts`), `taker_taker`, 5x isolado, 2 slots globais, `FREE_SIDE`, m\u00e1x. 1 pos./s\u00edmbolo, `CAP_MARGIN_50PCT` e `tie_breaker=\"volume_24h\"`.",
+    "dd_pause_half_risk: `DD_PAUSE_15_HALF_RISK` e `DD_PAUSE_20_HALF_RISK` reduzem `max_risk_per_trade_pct` para 50% (1.0%) enquanto `(peak_eq - cur_eq) / peak_eq >= limiar` na abertura de uma nova entrada.",
+    "loss_streak_half_risk: `LOSS_STREAK_4_HALF_RISK` conta trades fechados com `net_pnl < 0`; ao atingir 4 seguidos, arma cooldown de 5 entradas com risco pela metade (1.0%) e zera o contador; qualquer trade >= 0 zera a sequ\u00eancia atual.",
+    "btc_regime_filter: `NO_C43_AGAINST_BTC_EMA200` filtra apenas `C43_LS_2R` usando a barra 4H fechada mais recente (`close_ts <= ltf.close_ts`) de `BTCUSDT` vs `EMA200` (ou amplitude causal do universo se `BTCUSDT` estiver ausente).",
+    "slippage_stress: `SLIP_2X` e `SLIP_3X` multiplicam `TAKER_ONE_WAY_SLIP_RATE` apenas na sa\u00edda (n\u00e3o-liquida\u00e7\u00e3o), mantendo entradas e sizing id\u00eanticos ao baseline `SLIP_1X`.",
+    "monte_carlo_bootstrap: 10.000 itera\u00e7\u00f5es com seed fixa `340001`, bootstrap com reposi\u00e7\u00e3o dos pares `(r_multiple, realized_risk_fraction)` realizados (`eq *= max(0.0, 1.0 + r * f)`)."
+  ],
+  "counts": {
+    "portfolio_simulations": 120,
+    "slip_rows": 360,
+    "wf_subperiod_runs": 120,
+    "wf_summary_rows": 40,
+    "mc_rows": 120,
+    "total_liquidations": 0
+  }
+}
