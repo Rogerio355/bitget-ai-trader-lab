@@ -846,6 +846,478 @@ def passes_survivor_gate(w1: dict[str, Any], w2: dict[str, Any]) -> bool:
     return True
 
 
+@dataclass(frozen=True)
+class _SingleTfIndex:
+    timeframe: ScanTf29
+    contracts: dict[str, ContractSpec]
+    bars_by_sym: dict[str, Sequence[OHLCVBar]]
+    atr_by_sym: dict[str, list[float]]
+    qvol_by_sym: dict[str, list[float]]
+    bars_open_by_ts: dict[int, dict[str, tuple[int, OHLCVBar]]]
+    bars_close_by_ts: dict[int, dict[str, tuple[int, OHLCVBar]]]
+    open_mark_by_ts: dict[int, dict[str, float]]
+    close_mark_by_ts: dict[int, dict[str, float]]
+    sorted_open_ts: tuple[int, ...]
+
+
+def build_single_tf_index(
+    *,
+    timeframe: ScanTf29,
+    assets_data: dict[str, tuple[ContractSpec, Sequence[OHLCVBar]]],
+    atr_by_sym: dict[str, list[float]],
+    qvol_by_sym: dict[str, list[float]],
+) -> _SingleTfIndex:
+    """Pré-indexa um único timeframe uma única vez por `(window_id, tf)`."""
+    contracts: dict[str, ContractSpec] = {}
+    bars_by_sym: dict[str, Sequence[OHLCVBar]] = {}
+    bars_open_by_ts: dict[int, dict[str, tuple[int, OHLCVBar]]] = {}
+    bars_close_by_ts: dict[int, dict[str, tuple[int, OHLCVBar]]] = {}
+    open_mark_by_ts: dict[int, dict[str, float]] = {}
+    close_mark_by_ts: dict[int, dict[str, float]] = {}
+    open_ts_set: set[int] = set()
+
+    for sym in sorted(assets_data):
+        ct, bars = assets_data[sym]
+        contracts[sym] = ct
+        bars_by_sym[sym] = bars
+        for bi, b in enumerate(bars):
+            ots = b.timestamp_ms
+            cts = b.close_timestamp_ms
+            open_ts_set.add(ots)
+            bars_open_by_ts.setdefault(ots, {})[sym] = (bi, b)
+            bars_close_by_ts.setdefault(cts, {})[sym] = (bi, b)
+            open_mark_by_ts.setdefault(ots, {})[sym] = (
+                b.mark_open if b.mark_open is not None else b.open
+            )
+            close_mark_by_ts.setdefault(cts, {})[sym] = (
+                b.mark_close if b.mark_close is not None else b.close
+            )
+
+    return _SingleTfIndex(
+        timeframe=timeframe,
+        contracts=contracts,
+        bars_by_sym=bars_by_sym,
+        atr_by_sym=atr_by_sym,
+        qvol_by_sym=qvol_by_sym,
+        bars_open_by_ts=bars_open_by_ts,
+        bars_close_by_ts=bars_close_by_ts,
+        open_mark_by_ts=open_mark_by_ts,
+        close_mark_by_ts=close_mark_by_ts,
+        sorted_open_ts=tuple(sorted(open_ts_set)),
+    )
+
+
+def simulate_batch29_single_tf_indexed(
+    *,
+    index: _SingleTfIndex,
+    signals_by_sym: dict[str, Sequence[EntrySignal]],
+    profile: AccountProfile,
+    max_margin_fraction_of_cash: float = BASELINE_MARGIN_FRACTION,
+) -> dict[str, Any]:
+    """Versão pré-indexada e causal de `simulate_batch29_portfolio` para varredura single-TF."""
+    if LIVE_TRADING_ENABLED:
+        raise RuntimeError("LIVE_TRADING_ENABLED must remain False.")
+
+    costs = _taker_cost_model()
+    slip_rate = TAKER_ONE_WAY_SLIP_RATE
+    tf = index.timeframe
+    lookback = BARS_PER_24H_29[tf]
+    exit_cfg = _FIXED_2R_SPEC.to_exit_config(tf)
+
+    arms_by_open_ts: dict[int, list[_PortArmedOrd29]] = {}
+    for sym, sigs in signals_by_sym.items():
+        bars = index.bars_by_sym.get(sym)
+        if not bars:
+            continue
+        pq = index.qvol_by_sym[sym]
+        atrs = index.atr_by_sym[sym]
+        n_bars = len(bars)
+        for sig in sigs:
+            si = sig.signal_bar_index
+            if not (0 <= si < n_bars - 1):
+                continue
+            sig_bar = bars[si]
+            score_v = pq[si + 1] - pq[max(0, si - lookback + 1)]
+            eb = 1 if sig.order_type == "MARKET_NEXT_OPEN" else sig.expiry_bars
+            arms_by_open_ts.setdefault(sig_bar.close_timestamp_ms, []).append(
+                _PortArmedOrd29(
+                    champion_id=sig.strategy_id,
+                    timeframe=tf,
+                    symbol=sym,
+                    sig=sig,
+                    armed_close_ts=sig_bar.close_timestamp_ms,
+                    expiry_idx=si + eb,
+                    atr_val=atrs[si],
+                    score_vol24h=score_v,
+                    swing_level=None,
+                    exit_mode=_FIXED_2R_SPEC,
+                    stop_override="native",
+                )
+            )
+
+    cash = profile.capital_usdt
+    peak_eq = cash
+    max_dd_pct = 0.0
+    open_positions: list[_PortOpenPos29] = []
+    pos_entry_eq: dict[int, float] = {}
+    armed_orders: list[_PortArmedOrd29] = []
+    closed_trades: list[ClosedTrade27] = []
+    rej: Counter[str] = Counter()
+    liqs = 0
+    liqs_by_side: Counter[str] = Counter()
+    latest_mark_close: dict[str, float] = {}
+
+    def _close_leg(
+        p: _PortOpenPos29, leg_qty: float, raw_px: float, exit_ts: int, *, is_liq: bool = False
+    ) -> None:
+        nonlocal cash, liqs
+        if leg_qty <= 0.0:
+            return
+        exec_px = (
+            raw_px
+            if is_liq
+            else (raw_px * (1.0 - slip_rate) if p.side == "LONG" else raw_px * (1.0 + slip_rate))
+        )
+        margin_share = p.margin_usdt * (leg_qty / p.open_qty) if p.open_qty > 0.0 else p.margin_usdt
+        gross = (
+            (exec_px - p.entry_price) * leg_qty
+            if p.side == "LONG"
+            else (p.entry_price - exec_px) * leg_qty
+        )
+        fee_u = abs(exec_px * leg_qty) * TAKER_FEE
+        if is_liq:
+            net_exec = -margin_share
+            liqs += 1
+            liqs_by_side[p.side] += 1
+        else:
+            net_exec = max(-margin_share, gross - fee_u)
+        ref_px = 0.5 * (p.entry_price + exec_px)
+        cash += margin_share + net_exec
+        p.margin_usdt = max(0.0, p.margin_usdt - margin_share)
+        p.open_qty = max(0.0, round(p.open_qty - leg_qty, 12))
+        p.realized_leg_net += net_exec
+        p.legs_info.append((exit_ts, leg_qty * ref_px, net_exec))
+        if p.open_qty <= 1e-12:
+            total_net = p.realized_leg_net - p.entry_fee
+            st01 = -p.entry_fee
+            st03 = -p.entry_fee
+            for lts, rnot, lnet in p.legs_info:
+                ec = _funding_events_count(p.entry_ts, lts)
+                st01 += lnet - ec * rnot * 0.0001
+                st03 += lnet - ec * rnot * 0.0003
+            rm = (total_net / p.initial_risk_usdt) if p.initial_risk_usdt > 0 else 0.0
+            eq_entry = pos_entry_eq.pop(id(p), profile.capital_usdt)
+            risk_frac = (
+                min(1.0, p.initial_risk_usdt / eq_entry)
+                if eq_entry > 0.0 and p.initial_risk_usdt > 0.0
+                else 0.0
+            )
+            closed_trades.append(
+                ClosedTrade27(
+                    symbol=p.symbol,
+                    side=p.side,
+                    entry_ts=p.entry_ts,
+                    exit_ts=exit_ts,
+                    net_pnl_usdt=total_net,
+                    r_multiple=rm,
+                    initial_risk_usdt=p.initial_risk_usdt,
+                    equity_at_entry=eq_entry,
+                    risk_fraction=risk_frac,
+                    stress_001_net_usdt=st01,
+                    stress_003_net_usdt=st03,
+                    is_liquidation=is_liq,
+                )
+            )
+
+    bars_open = index.bars_open_by_ts
+    bars_close = index.bars_close_by_ts
+    open_marks = index.open_mark_by_ts
+    close_marks = index.close_mark_by_ts
+    contracts = index.contracts
+    max_pos = profile.max_simultaneous_positions
+
+    for ts in index.sorted_open_ts:
+        new_arms = arms_by_open_ts.get(ts)
+        if not open_positions and not armed_orders and not new_arms:
+            continue
+
+        # 1) Exits das barras que fecharam em `ts`
+        if open_positions:
+            close_map = bars_close.get(ts)
+            if close_map:
+                still: list[_PortOpenPos29] = []
+                cm_ts = close_marks.get(ts)
+                for pos in open_positions:
+                    ep = close_map.get(pos.symbol)
+                    if ep is None or pos.entry_bar_open_ts >= ts:
+                        still.append(pos)
+                        continue
+                    _, bar = ep
+                    intrabar = pos.intrabar_entry_ts == bar.timestamp_ms
+                    m_low = bar.mark_low if bar.mark_low is not None else bar.low
+                    m_high = bar.mark_high if bar.mark_high is not None else bar.high
+                    m_open = bar.mark_open if bar.mark_open is not None else bar.open
+                    if pos.side == "LONG":
+                        liq_hit = m_low <= pos.liq_px and (
+                            (not intrabar and m_open <= pos.liq_px)
+                            or pos.stop_price <= pos.liq_px
+                            or bar.low > pos.stop_price
+                        )
+                        stop_hit = bar.low <= pos.stop_price
+                        tp_hit = pos.target_px is not None and bar.high >= pos.target_px
+                    else:
+                        liq_hit = m_high >= pos.liq_px and (
+                            (not intrabar and m_open >= pos.liq_px)
+                            or pos.stop_price >= pos.liq_px
+                            or bar.high < pos.stop_price
+                        )
+                        stop_hit = bar.high >= pos.stop_price
+                        tp_hit = pos.target_px is not None and bar.low <= pos.target_px
+
+                    if liq_hit:
+                        _close_leg(
+                            pos, pos.open_qty, pos.liq_px, bar.close_timestamp_ms, is_liq=True
+                        )
+                        continue
+                    if stop_hit:
+                        if pos.side == "LONG":
+                            vg = (not intrabar) and (bar.open < pos.stop_price)
+                            rpx = min(bar.open, pos.stop_price) if vg else pos.stop_price
+                        else:
+                            vg = (not intrabar) and (bar.open > pos.stop_price)
+                            rpx = max(bar.open, pos.stop_price) if vg else pos.stop_price
+                        _close_leg(pos, pos.open_qty, rpx, bar.close_timestamp_ms)
+                        continue
+                    if tp_hit and pos.target_px is not None:
+                        if pos.side == "LONG":
+                            vg = (not intrabar) and (bar.open > pos.target_px)
+                            rpx = max(bar.open, pos.target_px) if vg else pos.target_px
+                        else:
+                            vg = (not intrabar) and (bar.open < pos.target_px)
+                            rpx = min(bar.open, pos.target_px) if vg else pos.target_px
+                        _close_leg(pos, pos.open_qty, rpx, bar.close_timestamp_ms)
+                        continue
+                    if cm_ts is not None and pos.symbol in cm_ts:
+                        latest_mark_close[pos.symbol] = cm_ts[pos.symbol]
+                    still.append(pos)
+                open_positions = still
+
+                if open_positions:
+                    mtm_eq = cash + sum(
+                        p.margin_usdt
+                        + (
+                            (latest_mark_close[p.symbol] - p.entry_price)
+                            if p.side == "LONG"
+                            else (p.entry_price - latest_mark_close[p.symbol])
+                        )
+                        * p.open_qty
+                        for p in open_positions
+                    )
+                    if mtm_eq > peak_eq:
+                        peak_eq = mtm_eq
+                    elif peak_eq > 0.0:
+                        max_dd_pct = max(max_dd_pct, 100.0 * (peak_eq - mtm_eq) / peak_eq)
+                elif cash > peak_eq:
+                    peak_eq = cash
+                elif peak_eq > 0.0:
+                    max_dd_pct = max(max_dd_pct, 100.0 * (peak_eq - cash) / peak_eq)
+
+        if new_arms:
+            armed_orders.extend(new_arms)
+
+        # 2) Entradas na abertura de `ts`
+        if armed_orders:
+            open_map = bars_open.get(ts)
+            if open_map:
+                ordered = sorted(
+                    armed_orders,
+                    key=lambda o: (o.armed_close_ts, -o.score_vol24h, o.symbol, o.champion_id),
+                )
+                next_armed: list[_PortArmedOrd29] = []
+                open_syms = {p.symbol for p in open_positions}
+                om_ts = open_marks.get(ts)
+                for ord_req in ordered:
+                    ep = open_map.get(ord_req.symbol)
+                    if ep is None:
+                        next_armed.append(ord_req)
+                        continue
+                    cur_idx, bar = ep
+                    sig = ord_req.sig
+                    raw_fill: float | None = None
+                    vg = False
+                    if sig.order_type == "MARKET_NEXT_OPEN":
+                        raw_fill = bar.open
+                    else:
+                        trig = sig.trigger_price
+                        inv = sig.invalidation_price
+                        if trig is None:
+                            continue
+                        if sig.side == "LONG":
+                            if inv is not None and bar.low <= inv:
+                                continue
+                            if bar.high >= trig:
+                                vg = bar.open > trig
+                                raw_fill = max(bar.open, trig)
+                        else:
+                            if inv is not None and bar.high >= inv:
+                                continue
+                            if bar.low <= trig:
+                                vg = bar.open < trig
+                                raw_fill = min(bar.open, trig)
+                    if raw_fill is None:
+                        if cur_idx < ord_req.expiry_idx:
+                            next_armed.append(ord_req)
+                        continue
+                    if len(open_positions) >= max_pos:
+                        rej["MAX_POSITIONS_REACHED"] += 1
+                        continue
+                    if ord_req.symbol in open_syms:
+                        rej["ALREADY_OPEN_SYMBOL"] += 1
+                        continue
+
+                    ct = contracts[ord_req.symbol]
+                    entry_px = (
+                        raw_fill * (1.0 + slip_rate)
+                        if sig.side == "LONG"
+                        else raw_fill * (1.0 - slip_rate)
+                    )
+                    try:
+                        stop_px = compute_initial_stop_price(
+                            side=sig.side,
+                            entry_price=entry_px,
+                            tick_size=ct.tick_size,
+                            stop_config=sig.stop_config,
+                            atr_value=ord_req.atr_val,
+                            structural_level=sig.structural_stop_level,
+                            explicit_stop_price=sig.explicit_stop_price,
+                        )
+                        tp_px = (
+                            compute_r_target_price(
+                                side=sig.side,
+                                entry_price=entry_px,
+                                initial_stop_price=stop_px,
+                                r_multiple=exit_cfg.target_r_multiple,
+                                tick_size=ct.tick_size,
+                            )
+                            if exit_cfg.target_r_multiple is not None
+                            else None
+                        )
+                    except ValueError:
+                        rej["INVALID_STOP_LEVEL"] += 1
+                        continue
+
+                    cur_eq = cash
+                    for p in open_positions:
+                        ref_m = (
+                            om_ts[p.symbol]
+                            if (om_ts is not None and p.symbol in om_ts)
+                            else latest_mark_close.get(p.symbol)
+                        )
+                        if ref_m is None:
+                            cur_eq += p.margin_usdt
+                        else:
+                            upnl = (
+                                (ref_m - p.entry_price)
+                                if p.side == "LONG"
+                                else (p.entry_price - ref_m)
+                            ) * p.open_qty
+                            cur_eq += p.margin_usdt + upnl
+
+                    free_cash = max(0.0, cash)
+                    eff_eq = max(0.0, cur_eq)
+                    sizing = size_position(
+                        side=sig.side,
+                        entry_price=entry_px,
+                        stop_price=stop_px,
+                        equity_usdt=eff_eq,
+                        available_margin_usdt=free_cash * max_margin_fraction_of_cash,
+                        open_positions_count=len(open_positions),
+                        current_open_risk_usdt=sum(p.risk_usdt for p in open_positions),
+                        profile=profile,
+                        contract=ct,
+                        cost_config=costs,
+                        entry_is_maker=False,
+                    )
+                    if not sizing.approved:
+                        rej[sizing.rejection_reason or "REJECTED"] += 1
+                        continue
+                    efee = abs(entry_px * sizing.qty) * TAKER_FEE
+                    if cash < sizing.required_margin_usdt + efee:
+                        rej["NO_AVAILABLE_MARGIN"] += 1
+                        continue
+                    cash -= sizing.required_margin_usdt + efee
+                    pos = _PortOpenPos29(
+                        champion_id=ord_req.champion_id,
+                        timeframe=tf,
+                        symbol=ord_req.symbol,
+                        side=sig.side,
+                        entry_bar_open_ts=bar.timestamp_ms,
+                        entry_ts=bar.timestamp_ms if vg else (bar.timestamp_ms + 1),
+                        entry_price=entry_px,
+                        initial_qty=sizing.qty,
+                        open_qty=sizing.qty,
+                        margin_usdt=sizing.required_margin_usdt,
+                        stop_price=stop_px,
+                        partial_px=None,
+                        partial_fraction=0.5,
+                        move_be_on_partial=False,
+                        target_px=tp_px,
+                        trailing_atr_mult=None,
+                        liq_px=sizing.liquidation_price,
+                        entry_fee=efee,
+                        initial_risk_usdt=sizing.estimated_risk_usdt,
+                        risk_usdt=sizing.estimated_risk_usdt,
+                        intrabar_entry_ts=(
+                            bar.timestamp_ms if (sig.order_type == "STOP_ENTRY" and not vg) else -1
+                        ),
+                    )
+                    pos_entry_eq[id(pos)] = eff_eq
+                    latest_mark_close[ord_req.symbol] = (
+                        bar.mark_open if bar.mark_open is not None else bar.open
+                    )
+                    open_positions.append(pos)
+                    open_syms.add(ord_req.symbol)
+                armed_orders = next_armed
+
+    cap = profile.capital_usdt
+    out_top3 = analyze_top3_outliers(closed_trades, capital_usdt=cap, remove_k=3)
+
+    def _side_stats(label: str, recs: list[ClosedTrade27]) -> dict[str, Any]:
+        nt = len(recs)
+        pnls = [t.net_pnl_usdt for t in recs]
+        rs = [t.r_multiple for t in recs]
+        st01 = sum(t.stress_001_net_usdt for t in recs)
+        st03 = sum(t.stress_003_net_usdt for t in recs)
+        wins = sum(1 for v in pnls if v > 0.0)
+        net = sum(pnls)
+        is_tot = label == "TOTAL"
+        return {
+            "side_slice": label,
+            "trades_closed": nt,
+            "insufficient_evidence": nt < 30,
+            "win_rate_pct": round(100.0 * wins / nt, 2) if nt else 0.0,
+            "net_return_usdt": round(net, 4),
+            "net_return_pct": round(100.0 * net / cap, 2),
+            "profit_factor": _calc_pf(pnls),
+            "expectancy_r": round(sum(rs) / nt, 4) if nt else 0.0,
+            "stress_001_net_pct": round(100.0 * st01 / cap, 2),
+            "stress_003_net_pct": round(100.0 * st03 / cap, 2),
+            "max_drawdown_pct": round(max_dd_pct, 2) if is_tot else None,
+            "liquidations": liqs if is_tot else liqs_by_side.get(label, 0),
+            "top3_share_of_net_pct": out_top3["top3_share_of_net_pct"] if is_tot else None,
+            "no_top3_net_pct": out_top3["no_top3_net_pct"] if is_tot else None,
+        }
+
+    return {
+        "rows": [
+            _side_stats("TOTAL", closed_trades),
+            _side_stats("LONG", [t for t in closed_trades if t.side == "LONG"]),
+            _side_stats("SHORT", [t for t in closed_trades if t.side == "SHORT"]),
+        ],
+        "trades": closed_trades,
+    }
+
+
 def _build_single_tf_worker(
     args: tuple[str, str, ScanTf29, tuple[str, ...]],
 ) -> tuple[str, ScanTf29, list[dict[str, Any]]]:
@@ -866,11 +1338,15 @@ def _build_single_tf_worker(
         api, contracts, win.start_ms, win.end_ms, (tf,)
     )
     tf_assets = assets_tf[tf]
-    tf_atr = atr_tf[tf]
-    tf_qvol = qvol_tf[tf]
+    tf_index = build_single_tf_index(
+        timeframe=tf,
+        assets_data=tf_assets,
+        atr_by_sym=atr_tf[tf],
+        qvol_by_sym=qvol_tf[tf],
+    )
 
     rows: list[dict[str, Any]] = []
-    for tid in templates:
+    for t_idx, tid in enumerate(templates, start=1):
         sigs_ls: dict[str, list[EntrySignal]] = {}
         sigs_l: dict[str, list[EntrySignal]] = {}
         sigs_s: dict[str, list[EntrySignal]] = {}
@@ -927,19 +1403,9 @@ def _build_single_tf_worker(
                         }
                     )
                     continue
-                sim = simulate_batch29_portfolio(
-                    members=[
-                        PortfolioMember29(
-                            champion_id=f"{tid}_{side_mode}_{tf}",
-                            timeframe=tf,
-                            exit_mode=_FIXED_2R_SPEC,
-                            stop_override="native",
-                            assets_data=tf_assets,
-                            signals_by_sym=sig_map,
-                            atr_by_sym=tf_atr,
-                            qvol_by_sym=tf_qvol,
-                        )
-                    ],
+                sim = simulate_batch29_single_tf_indexed(
+                    index=tf_index,
+                    signals_by_sym=sig_map,
                     profile=prof,
                     max_margin_fraction_of_cash=BASELINE_MARGIN_FRACTION,
                 )
@@ -971,6 +1437,11 @@ def _build_single_tf_worker(
                         "short_ret_pct": srow["net_return_pct"],
                     }
                 )
+        if t_idx % 25 == 0 or t_idx == len(templates):
+            print(
+                f"[Lote 29] {window_id} | {tf}: {t_idx}/{len(templates)} templates",
+                flush=True,
+            )
     return window_id, tf, rows
 
 

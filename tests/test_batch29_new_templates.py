@@ -16,9 +16,11 @@ from bitget_lab.research.batch28_portfolio_exits import (
 from bitget_lab.research.batch29_new_templates import (
     EXCLUDED_PROMOTED_TEMPLATES,
     PortfolioMember29,
+    build_single_tf_index,
     get_batch29_templates,
     passes_survivor_gate,
     simulate_batch29_portfolio,
+    simulate_batch29_single_tf_indexed,
 )
 from bitget_lab.risk import ContractSpec, StopModelConfig
 
@@ -261,3 +263,76 @@ def test_batch29_supports_1h_and_8h_shared_portfolio() -> None:
     )["rows"][0]
     assert res["trades_closed"] == 2
     assert res["net_return_usdt"] > 0.0
+
+
+def test_single_tf_indexed_matches_batch29_portfolio_exact_parity() -> None:
+    cfg = load_lab_config()
+    _, p50 = _derive_batch3_profiles(cfg.get_profile("reference_baseline"))
+    fixed_2r = ExitModeSpec("fixed_2_0r", "1_fixed_2r", "Fixo 2.0R", target_r_multiple=2.0)
+
+    bars = {
+        "AAAUSDT": (
+            _contract("AAAUSDT"),
+            [
+                _bar(i, ONE_HOUR, 100.0, 103.0 if i == 3 else 100.6, 99.4, 100.1)
+                for i in range(10)
+            ],
+        ),
+        "BBBUSDT": (
+            _contract("BBBUSDT"),
+            [
+                _bar(i, ONE_HOUR, 100.0, 100.4, 98.5 if i == 4 else 99.6, 99.9)
+                for i in range(10)
+            ],
+        ),
+    }
+    sigs = {
+        "AAAUSDT": [
+            EntrySignal(
+                strategy_id="S01",
+                signal_bar_index=0,
+                side="LONG",
+                order_type="MARKET_NEXT_OPEN",
+                stop_config=StopModelConfig(mode="explicit"),
+                explicit_stop_price=99.0,
+            )
+        ],
+        "BBBUSDT": [
+            EntrySignal(
+                strategy_id="S01",
+                signal_bar_index=1,
+                side="LONG",
+                order_type="MARKET_NEXT_OPEN",
+                stop_config=StopModelConfig(mode="explicit"),
+                explicit_stop_price=99.0,
+            )
+        ],
+    }
+    atrs = {s: [0.5] * 10 for s in bars}
+    qvols = {s: [1000.0 * i for i in range(11)] for s in bars}
+    idx = build_single_tf_index(
+        timeframe="1H", assets_data=bars, atr_by_sym=atrs, qvol_by_sym=qvols
+    )
+    fast = simulate_batch29_single_tf_indexed(
+        index=idx, signals_by_sym=sigs, profile=p50
+    )["rows"][0]
+    ref = simulate_batch29_portfolio(
+        members=[
+            PortfolioMember29(
+                champion_id="S01",
+                timeframe="1H",
+                exit_mode=fixed_2r,
+                stop_override="native",
+                assets_data=bars,
+                signals_by_sym=sigs,
+                atr_by_sym=atrs,
+                qvol_by_sym=qvols,
+            )
+        ],
+        profile=p50,
+    )["rows"][0]
+    assert fast["trades_closed"] == ref["trades_closed"] == 2
+    assert fast["net_return_usdt"] == pytest.approx(ref["net_return_usdt"])
+    assert fast["max_drawdown_pct"] == pytest.approx(ref["max_drawdown_pct"])
+    assert fast["stress_003_net_pct"] == pytest.approx(ref["stress_003_net_pct"])
+
