@@ -1,99 +1,71 @@
 {
   "already_processed_bar": false,
-  "cycles_completed": 8,
+  "cycles_completed": 9,
   "exit_mode": "fixed_2_0r",
-  "forming_bars_discarded": 90,
-  "incomplete_htf_windows_discarded": 1,
-  "last_closed_2h_close_utc": "2027-01-01T18:00:00Z",
-  "last_closed_bar_close_utc": "2027-01-01T18:00:00Z",
+  "forming_bars_discarded": 0,
+  "incomplete_htf_windows_discarded": 3,
+  "last_closed_2h_close_utc": "2027-01-02T06:00:00Z",
+  "last_closed_bar_close_utc": "2027-01-02T06:00:00Z",
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "misaligned_1h_bars_discarded": 0,
   "nan_convergence_skipped": 0,
   "profiles_summary": {
     "reference_20_5x": {
-      "cash_usdt": 16.739576,
+      "cash_usdt": 16.73906,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.04,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.002573
+      "total_real_funding_usdt": 0.002057
     },
     "reference_50_5x": {
-      "cash_usdt": 44.298118,
+      "cash_usdt": 44.296801,
       "closed_trades_count": 1,
       "max_drawdown_pct": 1.89,
       "net_realized_pnl_usdt": -0.991257,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.067075
+      "total_real_funding_usdt": 0.065758
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 45.887965,
+      "cash_usdt": 45.887335,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.02,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.003389
+      "total_real_funding_usdt": 0.002759
     }
   },
   "side_mode": "LONG_AND_SHORT",
-  "signals_detected_count": 3,
+  "signals_detected_count": 1,
   "signals_top5": [
     {
-      "atr14": 0.00198415,
-      "bar_close": 0.03141,
-      "bar_open_utc": "2027-01-01T12:00:00Z",
-      "cycle_close_utc": "2027-01-01T18:00:00Z",
+      "atr14": 1.54174506,
+      "bar_close": 96.939,
+      "bar_open_utc": "2027-01-02T00:00:00Z",
+      "cycle_close_utc": "2027-01-02T06:00:00Z",
       "explicit_stop_price": null,
-      "observed_last_px": 0.03122,
-      "observed_mark_px": 0.03121,
+      "observed_last_px": 96.833,
+      "observed_mark_px": 96.833,
       "side": "LONG",
       "stop_mode": "atr",
       "strategy": "S14_LS_2R",
-      "symbol": "POPCATUSDT",
-      "volume_24h_usdt": 9780988.0
-    },
-    {
-      "atr14": 0.01165295,
-      "bar_close": 0.09601,
-      "bar_open_utc": "2027-01-01T12:00:00Z",
-      "cycle_close_utc": "2027-01-01T18:00:00Z",
-      "explicit_stop_price": null,
-      "observed_last_px": 0.09629,
-      "observed_mark_px": 0.09616,
-      "side": "SHORT",
-      "stop_mode": "atr",
-      "strategy": "S14_LS_2R",
-      "symbol": "POWERUSDT",
-      "volume_24h_usdt": 5766333.73
-    },
-    {
-      "atr14": 0.00172329,
-      "bar_close": 0.06082,
-      "bar_open_utc": "2027-01-01T12:00:00Z",
-      "cycle_close_utc": "2027-01-01T18:00:00Z",
-      "explicit_stop_price": null,
-      "observed_last_px": 0.05981,
-      "observed_mark_px": 0.05982,
-      "side": "LONG",
-      "stop_mode": "atr",
-      "strategy": "S14_LS_2R",
-      "symbol": "PIUSDT",
-      "volume_24h_usdt": 1946175.88
+      "symbol": "BZUSDT",
+      "volume_24h_usdt": 19130205.06
     }
   ],
-  "state_sha256": "cc4a54073ced3a77b8e5a2f514006e5574d897e48acf3077046ad547819764d2",
+  "state_sha256": "f78880ab46e89b7f25854c0770ce3c3e7557761c21177235794d675efd6d4876",
   "strategy": "S14_LS_2R",
   "strategy_id": "S14",
-  "symbols_scanned_with_closed_2h": 89,
-  "symbols_scanned_with_closed_bar": 89,
+  "symbols_scanned_with_closed_2h": 111,
+  "symbols_scanned_with_closed_bar": 111,
   "tie_breaker": "volume_24h",
   "timeframe": "6H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 90,
+    "eligible_dynamic_universe": 114,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 97
+    "vol_24h_ge_1m": 121
   },
-  "updated_utc": "2027-01-01T20:35:54Z"
+  "updated_utc": "2027-01-02T07:16:39Z"
 }
