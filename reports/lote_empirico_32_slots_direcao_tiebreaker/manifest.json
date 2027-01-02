@@ -1,0 +1,54 @@
+{
+  "batch": "lote_empirico_32_slots_direcao_tiebreaker",
+  "git_commit_sha": "b3033116283ee43046d5b8c365db5449f7a89c62",
+  "generated_at_utc": "2027-01-02T11:06:43Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "mc_iterations": 10000,
+  "mc_seed": 320001,
+  "portfolios": [
+    "PORT_ALL_4_PLUS_C01",
+    "PORT_ALL_6_NOTIONAL_1_5X"
+  ],
+  "variants": [
+    "BASELINE_2S_FREE_VOL",
+    "1_SLOT",
+    "3_SLOTS_RAW",
+    "3_SLOTS_SCALED",
+    "MAX_1_PER_SIDE",
+    "HTF_FIRST",
+    "LOW_ATR_PCT"
+  ],
+  "slip_scenarios": [
+    "SLIP_1X",
+    "SLIP_2X",
+    "SLIP_3X"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "utc_clock_ordering: timestamp UTC real (`armed_close_ts`), `taker_taker`, `5x` isolado e m\u00e1x. `1` posi\u00e7\u00e3o/s\u00edmbolo.",
+    "baseline_reuse: `BASELINE_2S_FREE_VOL` equivale simultaneamente a `2_SLOTS` (A), `FREE_SIDE` (B) e `VOLUME_24H` (C).",
+    "slots_3_risk_modes: `3_SLOTS_RAW` mant\u00e9m risco/trade 2.0% e eleva teto agregado para 6.0% (sen\u00e3o o 3\u00ba slot seria bloqueado pelo teto de 4.0%); `3_SLOTS_SCALED` reduz risco/trade para 1.3333% (4/3%) mantendo teto agregado em 4.0%.",
+    "direction_limit: `MAX_1_PER_SIDE` limita a no m\u00e1ximo 1 posi\u00e7\u00e3o LONG e 1 SHORT simult\u00e2neas dentro dos 2 slots globais (rejei\u00e7\u00f5es registradas em `rej_maxSide`).",
+    "tie_breakers_causal: `HTF_FIRST` ordena por `(8H > 6H > 4H > 2H, -volume_24h)`; `LOW_ATR_PCT` ordena por `(atr14 / close_sinal, -volume_24h)` usando apenas barras fechadas.",
+    "slippage_stress: `SLIP_2X` e `SLIP_3X` multiplicam `TAKER_ONE_WAY_SLIP_RATE` apenas na sa\u00edda (n\u00e3o-liquida\u00e7\u00e3o), mantendo entradas e sizing id\u00eanticos ao baseline `SLIP_1X`.",
+    "monte_carlo_bootstrap: 10.000 itera\u00e7\u00f5es com seed fixa `320001`, bootstrap com reposi\u00e7\u00e3o dos pares `(r_multiple, realized_risk_fraction)` realizados."
+  ],
+  "counts": {
+    "portfolio_simulations": 168,
+    "slip_rows": 504,
+    "mc_rows": 168,
+    "total_liquidations": 0
+  }
+}

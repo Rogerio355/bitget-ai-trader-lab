@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""CLI para execução 100% offline do Lote Empírico 32 (Slots, Direção e Tie-Breakers)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from bitget_lab import LIVE_TRADING_ENABLED
+from bitget_lab.research.batch32_slots_tiebreaker import (
+    DEFAULT_MC_ITERATIONS_32,
+    DEFAULT_MC_SEED_32,
+    run_batch32_study,
+)
+
+
+def main() -> None:
+    if LIVE_TRADING_ENABLED:
+        raise RuntimeError("LIVE_TRADING_ENABLED must remain False.")
+    parser = argparse.ArgumentParser(
+        description="Run Empirical Batch 32 offline slots/direction/tie-breaker study."
+    )
+    parser.add_argument("--cache-dir", required=True)
+    parser.add_argument("--output-dir", required=True)
+    parser.add_argument(
+        "--cache-source-label",
+        default="batch13-shard-0..4 (Run 52400568469)",
+    )
+    parser.add_argument("--mc-iterations", type=int, default=DEFAULT_MC_ITERATIONS_32)
+    parser.add_argument("--mc-seed", type=int, default=DEFAULT_MC_SEED_32)
+    args = parser.parse_args()
+
+    manifest = run_batch32_study(
+        cache_dir=Path(args.cache_dir),
+        output_dir=Path(args.output_dir),
+        cache_source_label=args.cache_source_label,
+        mc_iterations=args.mc_iterations,
+        mc_seed=args.mc_seed,
+    )
+    print(json.dumps(manifest["counts"], indent=2))
+
+
+if __name__ == "__main__":
+    main()
