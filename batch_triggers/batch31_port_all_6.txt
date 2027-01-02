@@ -1,0 +1,1 @@
+trigger batch 31 offline PORT_ALL_4 vs PORT_ALL_6 + MAX_NOTIONAL_1_5X_EQUITY (2027-01-02)
