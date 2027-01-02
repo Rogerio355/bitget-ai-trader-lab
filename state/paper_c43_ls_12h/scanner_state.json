@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 8,
-  "last_processed_2h_close_ms": 1798804800000,
+  "cycles_completed": 9,
+  "last_processed_2h_close_ms": 1798848000000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 12.581877,
+      "cash_usdt": 12.580792,
       "closed_trades_count": 3,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -16,7 +16,8 @@
           "applied_funding_ts": [
             1798732800000,
             1798761600000,
-            1798790400000
+            1798790400000,
+            1798819200000
           ],
           "entry_fee": 0.011729,
           "entry_price": 85.364383,
@@ -39,12 +40,15 @@
           "applied_funding_ts": [
             1798761600000,
             1798776000000,
-            1798790400000
+            1798790400000,
+            1798804800000,
+            1798819200000,
+            1798833600000
           ],
           "entry_fee": 0.007123,
           "entry_price": 156.213122,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": 0.000667,
+          "funding_accum_usdt": -0.000418,
           "initial_risk_usdt": 0.36672,
           "liq_price": 186.40811456,
           "margin_usdt": 2.37368,
@@ -65,12 +69,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.090908,
-      "total_real_funding_usdt": 0.006207,
+      "total_real_funding_usdt": 0.005122,
       "total_slippage_usdt": 0.045456,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 31.339481,
+      "cash_usdt": 31.336754,
       "closed_trades_count": 3,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -81,7 +85,8 @@
           "applied_funding_ts": [
             1798732800000,
             1798761600000,
-            1798790400000
+            1798790400000,
+            1798819200000
           ],
           "entry_fee": 0.029348,
           "entry_price": 85.364383,
@@ -104,12 +109,15 @@
           "applied_funding_ts": [
             1798761600000,
             1798776000000,
-            1798790400000
+            1798790400000,
+            1798804800000,
+            1798819200000,
+            1798833600000
           ],
           "entry_fee": 0.017902,
           "entry_price": 156.213122,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": 0.001677,
+          "funding_accum_usdt": -0.00105,
           "initial_risk_usdt": 0.921626,
           "liq_price": 186.40811456,
           "margin_usdt": 5.965432,
@@ -130,12 +138,12 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.231814,
-      "total_real_funding_usdt": 0.015531,
+      "total_real_funding_usdt": 0.012804,
       "total_slippage_usdt": 0.115915,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 40.484956,
+      "cash_usdt": 40.483543,
       "closed_trades_count": 3,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -146,7 +154,8 @@
           "applied_funding_ts": [
             1798732800000,
             1798761600000,
-            1798790400000
+            1798790400000,
+            1798819200000
           ],
           "entry_fee": 0.014956,
           "entry_price": 85.364383,
@@ -169,12 +178,15 @@
           "applied_funding_ts": [
             1798761600000,
             1798776000000,
-            1798790400000
+            1798790400000,
+            1798804800000,
+            1798819200000,
+            1798833600000
           ],
           "entry_fee": 0.009279,
           "entry_price": 156.213122,
           "entry_ts": 1798761600000,
-          "funding_accum_usdt": 0.000869,
+          "funding_accum_usdt": -0.000544,
           "initial_risk_usdt": 0.477701,
           "liq_price": 186.40811456,
           "margin_usdt": 3.09203,
@@ -195,13 +207,13 @@
       "recent_closed_trades": [],
       "rejections": {},
       "total_fees_usdt": 0.11519,
-      "total_real_funding_usdt": 0.00783,
+      "total_real_funding_usdt": 0.006417,
       "total_slippage_usdt": 0.057597,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "f03013baad93a14ef5e11d2fb7dfd7c52c46c60ed1c6e6af3db07e61b5248d94",
+  "state_sha256": "8e04360bb4426d8c3ec2b5068ac658e0e0897a7194044e7592b140ab606ede90",
   "strategy": "C43_LS_3_5R",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"
