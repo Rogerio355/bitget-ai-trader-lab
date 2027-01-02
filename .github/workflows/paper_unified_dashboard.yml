@@ -1,8 +1,8 @@
 name: Paper Trading Unified Dashboard (Read-Only)
 
-# Painel global SOMENTE LEITURA consolidando todas as 17 branches paper-state/* em
+# Painel global SOMENTE LEITURA consolidando todas as 19 branches paper-state/* em
 # `reports/paper_unified/COMPARATIVO_GLOBAL.md` e `comparativo_global.json`
-# (inclui C43_LS_2R_CAP50 | 2H em `paper-state/c43-ls-cap50-2h`).
+# (inclui C01_LONG_8H em `paper-state/c01-long-8h` e S54_LONG_8H em `paper-state/s54-long-8h`).
 # Persiste EXCLUSIVAMENTE na branch dedicada `paper-state/unified-dashboard`.
 # Zero API keys; zero ordens reais; LIVE_TRADING_ENABLED = False.
 on:
@@ -18,6 +18,7 @@ on:
       - feat/scanner-e2-htf-only-shadow
       - feat/unified-dashboard-add-c05-swing5
       - feat/unified-dashboard-add-c43-cap50
+      - feat/paper-c01-s54-8h-scanners
     paths:
       - batch_triggers/paper_unified_smoke.txt
       - batch_triggers/paper_unified_lote13_smoke.txt
@@ -26,6 +27,7 @@ on:
       - batch_triggers/paper_unified_e2_shadow_smoke.txt
       - batch_triggers/paper_unified_c05_swing5_smoke.txt
       - batch_triggers/paper_unified_c43_cap50_smoke.txt
+      - batch_triggers/paper_unified_c01_s54_8h_smoke.txt
 
 permissions:
   contents: write

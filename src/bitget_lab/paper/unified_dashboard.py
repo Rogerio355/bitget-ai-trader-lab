@@ -173,6 +173,22 @@ DEFAULT_SCANNER_SPECS: tuple[ScannerBranchSpec, ...] = (
         "CANDLES_LS_CAP50_SHADOW",
         "2H",
     ),
+    ScannerBranchSpec(
+        "paper-state/c01-long-8h",
+        "reports/paper_c01_long_8h",
+        "state/paper_c01_long_8h",
+        "11 */8 * * *",
+        "CANDLES_LONG_8H_SHADOW",
+        "8H",
+    ),
+    ScannerBranchSpec(
+        "paper-state/s54-long-8h",
+        "reports/paper_s54_long_8h",
+        "state/paper_s54_long_8h",
+        "23 */8 * * *",
+        "VOLATILITY_LONG_8H_SHADOW",
+        "8H",
+    ),
 )
 
 
