@@ -1,0 +1,136 @@
+{
+  "batch": "lote_empirico_33_portfolio_htf_novos",
+  "git_commit_sha": "5d8ef93320ab3a0f14bc094c90637d5c407df759",
+  "generated_at_utc": "2027-01-02T12:33:37Z",
+  "live_trading_enabled": false,
+  "bitget_api_calls": 0,
+  "cache_source": "batch13-shard-0..4 (Run 52400568469)",
+  "holdout_unlocked": false,
+  "baseline_rule": "CAP_MARGIN_50PCT",
+  "side_policy": "FREE_SIDE",
+  "tie_breaker": "VOLUME_24H",
+  "mc_iterations": 10000,
+  "mc_seed": 330001,
+  "n_subperiods": 3,
+  "timeframes": [
+    "2H",
+    "4H",
+    "6H",
+    "8H",
+    "12H",
+    "1D"
+  ],
+  "portfolios": [
+    {
+      "portfolio_id": "PORT_ALL_4_PLUS_C01",
+      "group": "BENCHMARK",
+      "member_ids": [
+        "C43_LS_2R",
+        "C05_LONG_HYBRID_SWING5",
+        "S32_LS_HYBRID",
+        "S14_LS_2R",
+        "C01_LONG_8H"
+      ],
+      "max_notional_equity_mult": null
+    },
+    {
+      "portfolio_id": "PORT_ALL_6_NOTIONAL_1_5X",
+      "group": "BENCHMARK",
+      "member_ids": [
+        "C43_LS_2R",
+        "C05_LONG_HYBRID_SWING5",
+        "S32_LS_HYBRID",
+        "S14_LS_2R",
+        "C01_LONG_8H",
+        "S54_LONG_8H"
+      ],
+      "max_notional_equity_mult": 1.5
+    },
+    {
+      "portfolio_id": "PORT_NEW_HTF_4",
+      "group": "NEW_HTF_NO_2H",
+      "member_ids": [
+        "C42_SHORT_12H",
+        "S54_LONG_8H",
+        "C44_LONG_12H",
+        "C20_LONG_1D"
+      ],
+      "max_notional_equity_mult": null
+    },
+    {
+      "portfolio_id": "PORT_NEW_HTF_5",
+      "group": "NEW_HTF_NO_2H",
+      "member_ids": [
+        "C42_SHORT_12H",
+        "S54_LONG_8H",
+        "C44_LONG_12H",
+        "C20_LONG_1D",
+        "C01_LONG_8H"
+      ],
+      "max_notional_equity_mult": null
+    },
+    {
+      "portfolio_id": "PORT_NEW_HTF_5_NOTIONAL_1_5X",
+      "group": "NEW_HTF_NO_2H",
+      "member_ids": [
+        "C42_SHORT_12H",
+        "S54_LONG_8H",
+        "C44_LONG_12H",
+        "C20_LONG_1D",
+        "C01_LONG_8H"
+      ],
+      "max_notional_equity_mult": 1.5
+    },
+    {
+      "portfolio_id": "PORT_HYBRID_S54_C42",
+      "group": "NEW_HTF_NO_2H",
+      "member_ids": [
+        "S54_LONG_8H",
+        "C42_SHORT_12H"
+      ],
+      "max_notional_equity_mult": null
+    },
+    {
+      "portfolio_id": "PORT_HYBRID_C01_C42",
+      "group": "NEW_HTF_NO_2H",
+      "member_ids": [
+        "C01_LONG_8H",
+        "C42_SHORT_12H"
+      ],
+      "max_notional_equity_mult": null
+    }
+  ],
+  "slip_scenarios": [
+    "SLIP_1X",
+    "SLIP_2X",
+    "SLIP_3X"
+  ],
+  "windows": [
+    "W1_2025_2026_BEAR_MIX",
+    "W2_2024_BULL_MIX"
+  ],
+  "profiles": [
+    "reference_50_5x",
+    "reference_20_5x"
+  ],
+  "caveats": [
+    "offline_cache_only: zero chamadas HTTP (`_forbid_http`); cache SHA-256 do Lote 13 (batch13-shard-0..4, Run 52400568469).",
+    "zero_imputation: INITUSDT, HOMEUSDT e SKYAIUSDT inexistem em W2_2024_BULL_MIX (17 moedas).",
+    "utc_clock_ordering: todas as simula\u00e7\u00f5es usam timestamp UTC real (`armed_close_ts`), `taker_taker`, 5x isolado, 2 slots globais, `FREE_SIDE`, m\u00e1x. 1 posi\u00e7\u00e3o/s\u00edmbolo, `CAP_MARGIN_50PCT` e `tie_breaker=\"volume_24h\"`.",
+    "notional_cap_1_5x_equity: `PORT_ALL_6_NOTIONAL_1_5X` e `PORT_NEW_HTF_5_NOTIONAL_1_5X` limitam `qty * entry_price <= 1.5 * equity` via teto equivalente de margem sem alterar stop.",
+    "no_2h_candidates: `PORT_NEW_HTF_4`, `PORT_NEW_HTF_5`, `PORT_NEW_HTF_5_NOTIONAL_1_5X`, `PORT_HYBRID_S54_C42` e `PORT_HYBRID_C01_C42` excluem `C43_LS_2R` (2H).",
+    "htf_signal_spec: `C42_SHORT_12H`, `S54_LONG_8H`, `C44_LONG_12H`, `C20_LONG_1D` e `C01_LONG_8H` usam stop ATR 2.0x nativo, alvo fixo 2.0R e filtro `4H_EMA200_CAUSAL`.",
+    "slippage_stress: `SLIP_2X` e `SLIP_3X` multiplicam `TAKER_ONE_WAY_SLIP_RATE` apenas na sa\u00edda (n\u00e3o-liquida\u00e7\u00e3o), mantendo entradas e sizing id\u00eanticos ao baseline `SLIP_1X`.",
+    "walk_forward_subperiods: 3 sub-per\u00edodos cronol\u00f3gicos iguais (`P1`, `P2`, `P3`) com equity reiniciado e corte estrito `ts_open >= sub_start_ms` e `ts_close <= sub_end_ms`.",
+    "monte_carlo_bootstrap: 10.000 itera\u00e7\u00f5es com seed fixa `330001`, bootstrap com reposi\u00e7\u00e3o dos pares `(r_multiple, realized_risk_fraction)` realizados (`eq *= max(0.0, 1.0 + r * f)`).",
+    "selection_bias_note: `C42`, `S54`, `C44`, `C20` e `C01` foram selecionados como sobreviventes no Lote 29 nas mesmas janelas W1/W2; resultados exigem valida\u00e7\u00e3o futura fora da amostra (paper trading)."
+  ],
+  "counts": {
+    "portfolio_simulations": 84,
+    "slip_rows": 252,
+    "wf_subperiod_runs": 84,
+    "wf_summary_rows": 28,
+    "mc_rows": 84,
+    "total_liquidations": 0
+  }
+}
