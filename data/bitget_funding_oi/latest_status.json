@@ -1,22 +1,22 @@
 {
-  "collected_at_utc": "2027-01-02T01:43:33Z",
-  "cycles_completed": 3,
+  "collected_at_utc": "2027-01-02T11:48:13Z",
+  "cycles_completed": 4,
   "data_source": "bitget_real",
   "errors_count": 0,
-  "funding_new_rows": 131,
-  "funding_total_rows": 383,
+  "funding_new_rows": 149,
+  "funding_total_rows": 532,
   "live_trading_enabled": false,
-  "manifest_sha256": "6374d00a17c61869a4b02256696ee13e431e83cac4381e09242071852521eebe",
+  "manifest_sha256": "04797be510c011b76850b0bc2642418e7a73ddcd4112045f4d8bfe0fc5ab7bec",
   "min_volume_24h_usdt": 1000000.0,
   "missing_funding_count": 0,
   "missing_oi_count": 0,
-  "oi_new_rows": 131,
-  "oi_total_rows": 383,
+  "oi_new_rows": 149,
+  "oi_total_rows": 532,
   "partitions_count": 2,
   "state_branch": "data-state/bitget-funding-oi",
   "universe_funnel": {
     "active_usdt_perpetuals": 927,
-    "eligible_vol_ge_threshold": 131,
+    "eligible_vol_ge_threshold": 149,
     "missing_ticker_volume": 0
   }
 }
