@@ -1,0 +1,2 @@
+closed_utc,profile_id,symbol,side,entry_utc,entry_price,exit_price,qty,exit_reason,net_pnl_usdt,r_multiple,real_funding_usdt,fees_usdt
+2027-01-02T06:00:00Z,reference_50_5x,BLESSUSDT,SHORT,2026-12-31T08:00:00Z,0.01110667,0.00892668,899.0,TAKE_PROFIT,1.953735,1.9544,0.004727,0.010806
