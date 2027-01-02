@@ -1,0 +1,73 @@
+{
+  "already_processed_bar": false,
+  "cap_margin_applied_count": 0,
+  "cycles_completed": 1,
+  "exit_mode": "fixed_2_0r",
+  "forming_bars_discarded": 0,
+  "incomplete_htf_windows_discarded": 3,
+  "last_closed_2h_close_utc": "2027-01-02T08:00:00Z",
+  "last_closed_bar_close_utc": "2027-01-02T08:00:00Z",
+  "live_trading_enabled": false,
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "margin_cap_rule": "CAP_MARGIN_50PCT",
+  "max_margin_fraction_of_cash": 0.5,
+  "misaligned_1h_bars_discarded": 0,
+  "profiles_summary": {
+    "reference_20_5x": {
+      "cash_usdt": 20.0,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.0,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 0,
+      "total_real_funding_usdt": 0.0
+    },
+    "reference_50_5x": {
+      "cash_usdt": 48.636014,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.01,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 1,
+      "total_real_funding_usdt": 0.0
+    },
+    "reference_50_5x_1pct": {
+      "cash_usdt": 50.0,
+      "closed_trades_count": 0,
+      "max_drawdown_pct": 0.0,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions_count": 0,
+      "total_real_funding_usdt": 0.0
+    }
+  },
+  "side_mode": "LONG",
+  "signals_detected_count": 1,
+  "signals_top5": [
+    {
+      "atr14": 0.003924,
+      "bar_close": 0.05436,
+      "bar_open_utc": "2027-01-02T00:00:00Z",
+      "cycle_close_utc": "2027-01-02T08:00:00Z",
+      "explicit_stop_price": null,
+      "observed_last_px": 0.0527,
+      "observed_mark_px": 0.05276,
+      "side": "LONG",
+      "stop_mode": "atr",
+      "strategy": "S54_LONG_8H",
+      "symbol": "AVNTUSDT",
+      "volume_24h_usdt": 6926722.5
+    }
+  ],
+  "state_sha256": "0c9e78654e38cb5ddac1d1959ffd189bee604ca86fb9b7347fefec5a95b82ff7",
+  "strategy": "S54_LONG_8H",
+  "strategy_id": "S54",
+  "symbols_scanned_with_closed_2h": 119,
+  "symbols_scanned_with_closed_bar": 119,
+  "tie_breaker": "volume_24h",
+  "timeframe": "8H",
+  "universe_funnel": {
+    "clean_crypto_perpetuals": 904,
+    "eligible_dynamic_universe": 119,
+    "total_active_usdt_futures": 927,
+    "vol_24h_ge_1m": 126
+  },
+  "updated_utc": "2027-01-02T10:45:12Z"
+}
