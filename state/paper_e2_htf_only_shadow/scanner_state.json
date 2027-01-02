@@ -1,11 +1,11 @@
 {
-  "cycles_completed": 6,
-  "last_processed_2h_close_ms": 1798819200000,
+  "cycles_completed": 7,
+  "last_processed_2h_close_ms": 1798840800000,
   "live_trading_enabled": false,
   "macro_filter": "4H_EMA200_CAUSAL",
   "profiles": {
     "reference_20_5x": {
-      "cash_usdt": 16.731623,
+      "cash_usdt": 16.731617,
       "closed_trades_count": 0,
       "initial_capital_usdt": 20.0,
       "liquidations_count": 0,
@@ -21,13 +21,15 @@
             1798761600000,
             1798776000000,
             1798790400000,
-            1798804800000
+            1798804800000,
+            1798819200000,
+            1798833600000
           ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.003782,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": -0.002278,
+          "funding_accum_usdt": -0.002284,
           "initial_risk_usdt": 0.362749,
           "liq_price": 56.34030571,
           "margin_usdt": 1.260936,
@@ -79,7 +81,7 @@
       "side_attribution": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.001591,
+          "funding_usdt": 0.001585,
           "net_pnl_usdt": 0.0,
           "wins": 0
         },
@@ -105,18 +107,18 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.002278,
+          "funding_usdt": -0.002284,
           "net_pnl_usdt": 0.0,
           "wins": 0
         }
       },
       "total_fees_usdt": 0.009778,
-      "total_real_funding_usdt": 0.001591,
+      "total_real_funding_usdt": 0.001585,
       "total_slippage_usdt": 0.004887,
       "winning_trades_count": 0
     },
     "reference_50_5x": {
-      "cash_usdt": 43.646498,
+      "cash_usdt": 43.645475,
       "closed_trades_count": 1,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -132,13 +134,15 @@
             1798761600000,
             1798776000000,
             1798790400000,
-            1798804800000
+            1798804800000,
+            1798819200000,
+            1798833600000
           ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.010084,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": -0.006075,
+          "funding_accum_usdt": -0.006092,
           "initial_risk_usdt": 0.967329,
           "liq_price": 56.34030571,
           "margin_usdt": 3.362496,
@@ -155,13 +159,14 @@
         },
         {
           "applied_funding_ts": [
-            1798790400000
+            1798790400000,
+            1798819200000
           ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.006053,
           "entry_price": 1008.912583,
           "entry_ts": 1798783200000,
-          "funding_accum_usdt": -0.001023,
+          "funding_accum_usdt": -0.002029,
           "initial_risk_usdt": 0.964009,
           "liq_price": 811.67337088,
           "margin_usdt": 2.018425,
@@ -185,7 +190,7 @@
       "side_attribution": {
         "LONG": {
           "closed_count": 1,
-          "funding_usdt": 0.039767,
+          "funding_usdt": 0.038744,
           "net_pnl_usdt": -0.991257,
           "wins": 0
         },
@@ -211,18 +216,18 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.007098,
+          "funding_usdt": -0.008121,
           "net_pnl_usdt": 0.0,
           "wins": 0
         }
       },
       "total_fees_usdt": 0.025449,
-      "total_real_funding_usdt": 0.039767,
+      "total_real_funding_usdt": 0.038744,
       "total_slippage_usdt": 0.012723,
       "winning_trades_count": 0
     },
     "reference_50_5x_1pct": {
-      "cash_usdt": 45.73747,
+      "cash_usdt": 45.737461,
       "closed_trades_count": 0,
       "initial_capital_usdt": 50.0,
       "liquidations_count": 0,
@@ -238,13 +243,15 @@
             1798761600000,
             1798776000000,
             1798790400000,
-            1798804800000
+            1798804800000,
+            1798819200000,
+            1798833600000
           ],
           "component_id": "S32_LS_HYBRID",
           "entry_fee": 0.005042,
           "entry_price": 70.031003,
           "entry_ts": 1798696800000,
-          "funding_accum_usdt": -0.003036,
+          "funding_accum_usdt": -0.003045,
           "initial_risk_usdt": 0.483665,
           "liq_price": 56.34030571,
           "margin_usdt": 1.681248,
@@ -296,7 +303,7 @@
       "side_attribution": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.001938,
+          "funding_usdt": 0.001929,
           "net_pnl_usdt": 0.0,
           "wins": 0
         },
@@ -322,19 +329,19 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.003036,
+          "funding_usdt": -0.003045,
           "net_pnl_usdt": 0.0,
           "wins": 0
         }
       },
       "total_fees_usdt": 0.012751,
-      "total_real_funding_usdt": 0.001938,
+      "total_real_funding_usdt": 0.001929,
       "total_slippage_usdt": 0.006373,
       "winning_trades_count": 0
     }
   },
   "schema_version": 1,
-  "state_sha256": "9a61e467a6fbc67c4219f0753df05a3bf851b83f8005189ce772b06a9262df81",
+  "state_sha256": "9fde1bda9a00276e3ab812411910940a328ee72fe8e8cdbd76a6256585f7aef4",
   "strategy": "E2_HTF_ONLY_SHADOW",
   "tie_breaker": "volume_24h",
   "timeframe": "2H"

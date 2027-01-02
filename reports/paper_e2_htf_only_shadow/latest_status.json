@@ -6,7 +6,7 @@
       "by_side": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.001591,
+          "funding_usdt": 0.001585,
           "net_pnl_usdt": 0.0,
           "open_count": 2,
           "wins": 0
@@ -36,7 +36,7 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.002278,
+          "funding_usdt": -0.002284,
           "net_pnl_usdt": 0.0,
           "open_count": 1,
           "wins": 0
@@ -48,7 +48,7 @@
       "by_side": {
         "LONG": {
           "closed_count": 1,
-          "funding_usdt": 0.039767,
+          "funding_usdt": 0.038744,
           "net_pnl_usdt": -0.991257,
           "open_count": 2,
           "wins": 0
@@ -78,7 +78,7 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.007098,
+          "funding_usdt": -0.008121,
           "net_pnl_usdt": 0.0,
           "open_count": 2,
           "wins": 0
@@ -90,7 +90,7 @@
       "by_side": {
         "LONG": {
           "closed_count": 0,
-          "funding_usdt": 0.001938,
+          "funding_usdt": 0.001929,
           "net_pnl_usdt": 0.0,
           "open_count": 2,
           "wins": 0
@@ -120,7 +120,7 @@
         },
         "S32_LS_HYBRID": {
           "closed_count": 0,
-          "funding_usdt": -0.003036,
+          "funding_usdt": -0.003045,
           "net_pnl_usdt": 0.0,
           "open_count": 1,
           "wins": 0
@@ -128,7 +128,7 @@
       }
     }
   },
-  "cycles_completed": 6,
+  "cycles_completed": 7,
   "ensemble_components": [
     {
       "component_id": "C05_LONG_HYBRID",
@@ -152,19 +152,19 @@
       "timeframe": "6H"
     }
   ],
-  "forming_bars_discarded": 0,
+  "forming_bars_discarded": 96,
   "incomplete_htf_windows_discarded": {
-    "2H": 1,
-    "4H": 1,
-    "6H": 190
+    "2H": 2,
+    "4H": 202,
+    "6H": 202
   },
-  "last_closed_2h_close_utc": "2027-01-01T16:00:00Z",
-  "last_closed_bar_close_utc": "2027-01-01T16:00:00Z",
+  "last_closed_2h_close_utc": "2027-01-01T22:00:00Z",
+  "last_closed_bar_close_utc": "2027-01-01T22:00:00Z",
   "live_trading_enabled": false,
   "lookback_1h_hours": 1800,
   "macro_filter": "4H_EMA200_CAUSAL",
   "misaligned_1h_bars_discarded": 0,
-  "nan_convergence_skipped": 1,
+  "nan_convergence_skipped": 2,
   "profile_aliases": {
     "reference_20_5x": "reference_20_5x_2pct",
     "reference_50_5x": "reference_50_5x_2pct",
@@ -173,45 +173,45 @@
   "profiles_summary": {
     "reference_20_5x": {
       "alias": "reference_20_5x_2pct",
-      "cash_usdt": 16.731623,
+      "cash_usdt": 16.731617,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.05,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.001591
+      "total_real_funding_usdt": 0.001585
     },
     "reference_50_5x": {
       "alias": "reference_50_5x_2pct",
-      "cash_usdt": 43.646498,
+      "cash_usdt": 43.645475,
       "closed_trades_count": 1,
       "max_drawdown_pct": 1.95,
       "net_realized_pnl_usdt": -0.991257,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.039767
+      "total_real_funding_usdt": 0.038744
     },
     "reference_50_5x_1pct": {
       "alias": "reference_50_5x_1pct",
-      "cash_usdt": 45.73747,
+      "cash_usdt": 45.737461,
       "closed_trades_count": 0,
       "max_drawdown_pct": 0.03,
       "net_realized_pnl_usdt": 0.0,
       "open_positions_count": 2,
-      "total_real_funding_usdt": 0.001938
+      "total_real_funding_usdt": 0.001929
     }
   },
   "signals_detected_count": 0,
   "signals_top5": [],
-  "state_sha256": "9a61e467a6fbc67c4219f0753df05a3bf851b83f8005189ce772b06a9262df81",
+  "state_sha256": "9fde1bda9a00276e3ab812411910940a328ee72fe8e8cdbd76a6256585f7aef4",
   "strategy": "E2_HTF_ONLY_SHADOW",
-  "symbols_scanned_with_closed_2h": 95,
-  "symbols_scanned_with_closed_bar": 95,
+  "symbols_scanned_with_closed_2h": 101,
+  "symbols_scanned_with_closed_bar": 101,
   "tie_breaker": "volume_24h",
   "timeframe": "4H+6H",
   "universe_funnel": {
     "clean_crypto_perpetuals": 904,
-    "eligible_dynamic_universe": 95,
+    "eligible_dynamic_universe": 101,
     "total_active_usdt_futures": 927,
-    "vol_24h_ge_1m": 102
+    "vol_24h_ge_1m": 108
   },
-  "updated_utc": "2027-01-01T16:53:11Z"
+  "updated_utc": "2027-01-01T23:59:18Z"
 }
