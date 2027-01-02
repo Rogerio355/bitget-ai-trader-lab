@@ -1,0 +1,366 @@
+{
+  "cycles_completed": 1,
+  "last_processed_2h_close_ms": 1798891200000,
+  "live_trading_enabled": false,
+  "macro_filter": "4H_EMA200_CAUSAL",
+  "margin_cap_rule": "CAP_MARGIN_50PCT",
+  "max_margin_fraction_of_cash": 0.5,
+  "profiles": {
+    "reference_20_5x": {
+      "cash_usdt": 7.847487,
+      "closed_trades_count": 0,
+      "initial_capital_usdt": 20.0,
+      "liquidations_count": 0,
+      "max_drawdown_pct": 0.18,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions": [
+        {
+          "applied_funding_ts": [],
+          "component_id": "C43_LS_2R",
+          "entry_fee": 0.013139,
+          "entry_price": 912.413642,
+          "entry_ts": 1798891200000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.399092,
+          "liq_price": 734.03861625,
+          "margin_cap_applied": false,
+          "margin_cap_rule": "CAP_MARGIN_50PCT",
+          "margin_usdt": 4.380882,
+          "notional_cap_applied": false,
+          "notional_cap_rule": "",
+          "notional_usdt": 21.897927,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 0.024,
+          "risk_usdt": 0.399092,
+          "side": "LONG",
+          "stop_price": 897.41,
+          "symbol": "ZECUSDT",
+          "target_price": 942.43,
+          "timeframe": "2H",
+          "trailing_activated": false
+        },
+        {
+          "applied_funding_ts": [],
+          "component_id": "C43_LS_2R",
+          "entry_fee": 0.023213,
+          "entry_price": 31.200637,
+          "entry_ts": 1798891200000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.218572,
+          "liq_price": 37.23150358,
+          "margin_cap_applied": true,
+          "margin_cap_rule": "CAP_MARGIN_50PCT",
+          "margin_usdt": 7.735279,
+          "notional_cap_applied": false,
+          "notional_cap_rule": "",
+          "notional_usdt": 38.68879,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 1.24,
+          "risk_usdt": 0.218572,
+          "side": "SHORT",
+          "stop_price": 31.32,
+          "symbol": "SOXLUSDT",
+          "target_price": 30.96,
+          "timeframe": "2H",
+          "trailing_activated": false
+        }
+      ],
+      "peak_equity_usdt": 20.0,
+      "profile_id": "reference_20_5x",
+      "real_funding_events_applied": 0,
+      "recent_closed_trades": [],
+      "rejections": {},
+      "side_attribution": {
+        "LONG": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "SHORT": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        }
+      },
+      "strategy_attribution": {
+        "C01_LONG_8H": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "C05_LONG_HYBRID_SWING5": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "C43_LS_2R": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "S14_LS_2R": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "S32_LS_HYBRID": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        }
+      },
+      "total_fees_usdt": 0.036352,
+      "total_real_funding_usdt": 0.0,
+      "total_slippage_usdt": 0.018177,
+      "winning_trades_count": 0
+    },
+    "reference_50_5x": {
+      "cash_usdt": 19.55615,
+      "closed_trades_count": 0,
+      "initial_capital_usdt": 50.0,
+      "liquidations_count": 0,
+      "max_drawdown_pct": 0.18,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions": [
+        {
+          "applied_funding_ts": [],
+          "component_id": "C43_LS_2R",
+          "entry_fee": 0.032847,
+          "entry_price": 912.413642,
+          "entry_ts": 1798891200000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.99773,
+          "liq_price": 734.03861625,
+          "margin_cap_applied": false,
+          "margin_cap_rule": "CAP_MARGIN_50PCT",
+          "margin_usdt": 10.952205,
+          "notional_cap_applied": false,
+          "notional_cap_rule": "",
+          "notional_usdt": 54.744819,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 0.06,
+          "risk_usdt": 0.99773,
+          "side": "LONG",
+          "stop_price": 897.41,
+          "symbol": "ZECUSDT",
+          "target_price": 942.43,
+          "timeframe": "2H",
+          "trailing_activated": false
+        },
+        {
+          "applied_funding_ts": [],
+          "component_id": "C43_LS_2R",
+          "entry_fee": 0.05822,
+          "entry_price": 31.200637,
+          "entry_ts": 1798891200000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.548194,
+          "liq_price": 37.23150358,
+          "margin_cap_applied": true,
+          "margin_cap_rule": "CAP_MARGIN_50PCT",
+          "margin_usdt": 19.400578,
+          "notional_cap_applied": false,
+          "notional_cap_rule": "",
+          "notional_usdt": 97.033981,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 3.11,
+          "risk_usdt": 0.548194,
+          "side": "SHORT",
+          "stop_price": 31.32,
+          "symbol": "SOXLUSDT",
+          "target_price": 30.96,
+          "timeframe": "2H",
+          "trailing_activated": false
+        }
+      ],
+      "peak_equity_usdt": 50.0,
+      "profile_id": "reference_50_5x",
+      "real_funding_events_applied": 0,
+      "recent_closed_trades": [],
+      "rejections": {},
+      "side_attribution": {
+        "LONG": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "SHORT": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        }
+      },
+      "strategy_attribution": {
+        "C01_LONG_8H": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "C05_LONG_HYBRID_SWING5": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "C43_LS_2R": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "S14_LS_2R": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "S32_LS_HYBRID": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        }
+      },
+      "total_fees_usdt": 0.091067,
+      "total_real_funding_usdt": 0.0,
+      "total_slippage_usdt": 0.045538,
+      "winning_trades_count": 0
+    },
+    "reference_50_5x_1pct": {
+      "cash_usdt": 26.800593,
+      "closed_trades_count": 0,
+      "initial_capital_usdt": 50.0,
+      "liquidations_count": 0,
+      "max_drawdown_pct": 0.14,
+      "net_realized_pnl_usdt": 0.0,
+      "open_positions": [
+        {
+          "applied_funding_ts": [],
+          "component_id": "C43_LS_2R",
+          "entry_fee": 0.016423,
+          "entry_price": 912.413642,
+          "entry_ts": 1798891200000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.498865,
+          "liq_price": 734.03861625,
+          "margin_cap_applied": false,
+          "margin_cap_rule": "CAP_MARGIN_50PCT",
+          "margin_usdt": 5.476102,
+          "notional_cap_applied": false,
+          "notional_cap_rule": "",
+          "notional_usdt": 27.372409,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 0.03,
+          "risk_usdt": 0.498865,
+          "side": "LONG",
+          "stop_price": 897.41,
+          "symbol": "ZECUSDT",
+          "target_price": 942.43,
+          "timeframe": "2H",
+          "trailing_activated": false
+        },
+        {
+          "applied_funding_ts": [],
+          "component_id": "C43_LS_2R",
+          "entry_fee": 0.052979,
+          "entry_price": 31.200637,
+          "entry_ts": 1798891200000,
+          "funding_accum_usdt": 0.0,
+          "initial_risk_usdt": 0.498839,
+          "liq_price": 37.23150358,
+          "margin_cap_applied": false,
+          "margin_cap_rule": "CAP_MARGIN_50PCT",
+          "margin_usdt": 17.653902,
+          "notional_cap_applied": false,
+          "notional_cap_rule": "",
+          "notional_usdt": 88.297803,
+          "partial_executed": false,
+          "partial_target_price": null,
+          "qty": 2.83,
+          "risk_usdt": 0.498839,
+          "side": "SHORT",
+          "stop_price": 31.32,
+          "symbol": "SOXLUSDT",
+          "target_price": 30.96,
+          "timeframe": "2H",
+          "trailing_activated": false
+        }
+      ],
+      "peak_equity_usdt": 50.0,
+      "profile_id": "reference_50_5x_1pct",
+      "real_funding_events_applied": 0,
+      "recent_closed_trades": [],
+      "rejections": {},
+      "side_attribution": {
+        "LONG": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "SHORT": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        }
+      },
+      "strategy_attribution": {
+        "C01_LONG_8H": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "C05_LONG_HYBRID_SWING5": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "C43_LS_2R": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "S14_LS_2R": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        },
+        "S32_LS_HYBRID": {
+          "closed_count": 0,
+          "funding_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "wins": 0
+        }
+      },
+      "total_fees_usdt": 0.069402,
+      "total_real_funding_usdt": 0.0,
+      "total_slippage_usdt": 0.034706,
+      "winning_trades_count": 0
+    }
+  },
+  "schema_version": 1,
+  "state_sha256": "3f7a7210a58170b60c1902d025dc4a2150da34158c1a0bbba307c40b8fb940a6",
+  "strategy": "PORT_ALL_4_PLUS_C01",
+  "tie_breaker": "volume_24h",
+  "timeframe": "2H-8H"
+}
