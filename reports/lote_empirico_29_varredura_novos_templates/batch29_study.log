@@ -1,0 +1,63 @@
+[Lote 29] Templates: 107 avaliáveis | 10 promovidos excluídos | 5 MTF pulados | workers=4
+[Lote 29] W1_2025_2026_BEAR_MIX | 1D: 25/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 12H: 25/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1D: 50/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 8H: 25/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1D: 75/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 12H: 50/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1D: 100/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1D: 107/107 templates
+[Lote 29] Scan W1_2025_2026_BEAR_MIX | 1D concluído (642 linhas).
+[Lote 29] W1_2025_2026_BEAR_MIX | 8H: 50/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 12H: 75/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 12H: 100/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 8H: 75/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 12H: 107/107 templates
+[Lote 29] Scan W1_2025_2026_BEAR_MIX | 12H concluído (642 linhas).
+[Lote 29] W1_2025_2026_BEAR_MIX | 8H: 100/107 templates
+[Lote 29] W2_2024_BULL_MIX | 8H: 25/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 8H: 107/107 templates
+[Lote 29] Scan W1_2025_2026_BEAR_MIX | 8H concluído (642 linhas).
+[Lote 29] W2_2024_BULL_MIX | 8H: 50/107 templates
+[Lote 29] W2_2024_BULL_MIX | 8H: 75/107 templates
+[Lote 29] W2_2024_BULL_MIX | 12H: 25/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1H: 25/107 templates
+[Lote 29] W2_2024_BULL_MIX | 8H: 100/107 templates
+[Lote 29] W2_2024_BULL_MIX | 12H: 50/107 templates
+[Lote 29] W2_2024_BULL_MIX | 8H: 107/107 templates
+[Lote 29] Scan W2_2024_BULL_MIX | 8H concluído (642 linhas).
+[Lote 29] W2_2024_BULL_MIX | 12H: 75/107 templates
+[Lote 29] W2_2024_BULL_MIX | 12H: 100/107 templates
+[Lote 29] W2_2024_BULL_MIX | 12H: 107/107 templates
+[Lote 29] Scan W2_2024_BULL_MIX | 12H concluído (642 linhas).
+[Lote 29] W2_2024_BULL_MIX | 1D: 25/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1D: 50/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1D: 75/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1H: 25/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1D: 100/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1D: 107/107 templates
+[Lote 29] Scan W2_2024_BULL_MIX | 1D concluído (642 linhas).
+[Lote 29] W2_2024_BULL_MIX | 1H: 50/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1H: 75/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1H: 50/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1H: 100/107 templates
+[Lote 29] W2_2024_BULL_MIX | 1H: 107/107 templates
+[Lote 29] Scan W2_2024_BULL_MIX | 1H concluído (642 linhas).
+[Lote 29] W1_2025_2026_BEAR_MIX | 1H: 75/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1H: 100/107 templates
+[Lote 29] W1_2025_2026_BEAR_MIX | 1H: 107/107 templates
+[Lote 29] Scan W1_2025_2026_BEAR_MIX | 1H concluído (642 linhas).
+[Lote 29] PORT_ALL_4 + Top-5 | W1_2025_2026_BEAR_MIX concluído.
+[Lote 29] PORT_ALL_4 + Top-5 | W2_2024_BULL_MIX concluído.
+{
+  "templates_evaluated": 107,
+  "templates_excluded_promoted": 10,
+  "templates_skipped_mtf": 5,
+  "combinations_per_profile": 1284,
+  "scan_simulations": 5136,
+  "survivors_ref50": 64,
+  "survivors_ref20": 38,
+  "top5_portfolio_tested": 5,
+  "port_simulations": 24,
+  "total_liquidations_port": 0
+}
