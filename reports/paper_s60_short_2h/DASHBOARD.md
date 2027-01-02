@@ -1,20 +1,20 @@
 # Paper Trading Scanner — `S60_SHORT_ATR2R | 2H` (Read-Only)
 
-- **Última atualização (UTC):** `2027-01-01T23:55:13Z`
-- **Último candle 2H fechado avaliado (UTC):** `2027-01-01T22:00:00Z`
-- **Ciclos concluídos:** `16`
+- **Última atualização (UTC):** `2027-01-02T06:52:20Z`
+- **Último candle 2H fechado avaliado (UTC):** `2027-01-02T06:00:00Z`
+- **Ciclos concluídos:** `17`
 - **Trava de segurança:** `LIVE_TRADING_ENABLED = False` (somente leitura, zero ordens reais)
 - **Estratégia congelada:** `S60_SHORT_ATR2R | 2H` + `4H_EMA200_CAUSAL` + `tie_breaker = volume_24h`
-- **Universo dinâmico:** `101` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
-- **State SHA-256:** `0c6dfd7b8b4f0326...`
+- **Universo dinâmico:** `114` moedas elegíveis (de `927` contratos ativos; `vol24h >= US$ 1M`, `min_notional <= US$ 5,00`)
+- **State SHA-256:** `657e427597f82f94...`
 
 ## Evolução das 3 Bancas Virtuais (Máx. 2 Posições Simultâneas)
 
 | Perfil | Capital Inicial | Equity Atual | Ret. Líq. | Trades | Win Rate | Max DD | Posições Abertas | Funding Real | Taxas + Slip | Liq. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `reference_50_5x` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0000 | 0.0297 | 0 |
-| `reference_20_5x` | US\$ 20.00 | US\$ 20.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0000 | 0.0116 | 0 |
-| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 50.00 | +0.00% | 0 | 0.0% | 0.00% | 2/2 | +0.0000 | 0.0147 | 0 |
+| `reference_50_5x` | US\$ 50.00 | US\$ 49.98 | -0.04% | 0 | 0.0% | 0.04% | 2/2 | -0.0177 | 0.0297 | 0 |
+| `reference_20_5x` | US\$ 20.00 | US\$ 19.99 | -0.04% | 0 | 0.0% | 0.04% | 2/2 | -0.0071 | 0.0116 | 0 |
+| `reference_50_5x_1pct` | US\$ 50.00 | US\$ 49.99 | -0.02% | 0 | 0.0% | 0.02% | 2/2 | -0.0088 | 0.0147 | 0 |
 
 ## Posições Abertas Atualmente
 
@@ -29,5 +29,4 @@
 
 | Rank | Símbolo | Volume 24h (US\$) | Close 2H | ATR(14) | Last Pr | Mark Pr |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | `KORUUSDT` | 10,848,101 | 5.697 | 0.0797581 | 5.625 | 5.625 |
-| 2 | `SKHYUSDT` | 4,581,742 | 115.18 | 0.771457 | 114.51 | 114.51 |
+| 1 | `ATHUSDT` | 1,720,811 | 0.002604 | 9.925e-05 | 0.002661 | 0.002662 |
